@@ -6,10 +6,10 @@ Bem-vindo à documentação técnica e funcional consolidada da plataforma multi
 
 ## Mapa do Portal
 
-- **Plataforma Multiagente:** conheça os 8 agentes ativos em [Catálogo de Agentes](agents/catalogo-agentes.md), o [Protocolo de Handoff](agents/protocolo-handoff.md) e a [Estratégia de Contexto, Memória e RAG](agents/estrategia-contexto-memoria-rag.md).
-- **Memória Persistente:** consulte as diretrizes globais em [Memória Global (Nível 1)](memory/global-memory.md) e o histórico em [Log de Decisões e Marcos](memory/decisions-log.md).
-- **Arquitetura:** especificações técnicas, ADRs e diagramas (fonte única C4 em `docs/architecture/diagrams/c4/workspace.dsl`).
-- **Documentação Funcional:** guias de negócio e jornadas em [Visão Geral Funcional](functional/README.md).
+- **Plataforma Multiagente (12 Agentes Ativos):** conheça os 12 papéis em [Catálogo de Agentes](agents/catalogo-agentes.md), o [Protocolo de Handoff](agents/protocolo-handoff.md) e a [Estratégia de Contexto, Memória e RAG](agents/estrategia-contexto-memoria-rag.md).
+- **Memória Persistente e RAG:** consulte [Memória Global (Nível 1)](memory/global-memory.md), [Log de Decisões](memory/decisions-log.md), [Base de Conhecimento (RAG)](knowledge/README.md) e [Relatório de Otimização de Tokens](knowledge/token-optimization-report.md).
+- **Arquitetura, Dados e Design:** especificações/ADRs/C4 (`docs/architecture/`), [Persistência e Banco de Dados](database/README.md) e [UX/UI e Design System](design/README.md).
+- **Documentação Funcional:** guias de negócio e jornadas pós-entrega em [Visão Geral Funcional](functional/README.md).
 
 ---
 

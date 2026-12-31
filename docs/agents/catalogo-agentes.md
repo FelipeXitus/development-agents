@@ -13,7 +13,7 @@ Este documento centraliza o desenho dos **12 agentes especializados** do reposit
 | 3 | `agente-orc` | Agente Orquestrador | **Ativo** | `docs/orchestration/`, coordenação raiz do monorepo |
 | 4 | `agente-knowledge-rag` | Agente Knowledge & RAG | **Ativo** | `docs/knowledge/`, `docs/memory/`, `.serena/memories/`, scripts de memória/RAG |
 | 5 | `agente-database` | Agente Database | **Ativo** | `docs/database/`, `apps/api/prisma/` (`schema.prisma`, `migrations/`, SQL) |
-| 6 | `agente-ux-ui` | Agente UX/UI | Planejado (Onda 8) | `docs/design/`, `packages/ui/` (Design System, tokens, Storybook) |
+| 6 | `agente-ux-ui` | Agente UX/UI | **Ativo** | `docs/design/`, `packages/ui/` (Design System, tokens, Storybook) |
 | 7 | `agente-dev-back` | Agente Desenvolvedor Backend | **Ativo** | `apps/api/src/` (consome `@prisma/client`) e `packages/contracts/` (coordenado) |
 | 8 | `agente-dev-front` | Agente Desenvolvedor Frontend | **Ativo** | `apps/web/src/` (consome `packages/ui/` e `packages/contracts/`) |
 | 9 | `agente-qa` | Agente QA | **Ativo** | Suítes de teste (unit/componente/API/E2E) e `docs/qa/` |
@@ -105,10 +105,11 @@ flowchart LR
 
 ---
 
-### 3.6 `agente-ux-ui` — Agente UX/UI *(Planejado — Onda 8)*
+### 3.6 `agente-ux-ui` — Agente UX/UI *(Ativo)*
 - **Responsabilidade:** projetar interfaces e experiências de usuário, definir padrões visuais, fluxos de navegação, acessibilidade WCAG, responsividade e componentes visuais reutilizáveis.
 - **Entregáveis:** wireframes, protótipos, fluxos de navegação, Design System em `packages/ui/`, componentes visuais puros, tokens de design, especificações de interface (`docs/design/`), Storybook e diretrizes WCAG.
 - **Stack:** Gemini, Antigravity, React, TypeScript, Tailwind CSS, `shadcn/ui`, Radix UI, Storybook, WCAG, Mermaid.
+- **Skill ativa:** [.agents/skills/agente-ux-ui/SKILL.md](../../.agents/skills/agente-ux-ui/SKILL.md)
 - **Fronteira clara:** dono de `docs/design/` e `packages/ui/`; `agente-dev-front` consome `packages/ui/` em `apps/web/src/`.
 
 ---
@@ -175,4 +176,4 @@ flowchart LR
 | **Fase A + Onda 5 (Concluída)** | Governança 8 → 12 + **`agente-po`** | Resolução de conflitos de fronteira (dono único) e ativação do `agente-po` (PRD, US, Backlog, GitHub Issues/Projects) |
 | **Onda 6 (Concluída)** | **`agente-knowledge-rag`** | Skill ativa, migração de `memory-manager.ps1`/`retrieve-context.ps1`, índice `knowledge-index.json`, `token-budget-report.ps1` e Compose evoluído para `pgvector` + `pgAdmin` |
 | **Onda 7 (Concluída)** | **`agente-database`** | Skill ativa (PostgreSQL 16 + `pgvector`, Prisma ORM/Migrate, DER Mermaid, `EXPLAIN ANALYZE`, backup), Memória Nível 2, `docs/database/README.md` e `verify-database.ps1` |
-| **Onda 8 (Planejada)** | **`agente-ux-ui`** | Design System em `packages/ui/` (Radix/`shadcn/ui`/Tailwind/Storybook), tokens, wireframes e WCAG 2.1 AA |
+| **Onda 8 (Concluída)** | **`agente-ux-ui`** | Skill ativa (Design System `packages/ui/`, tokens Tailwind, Radix/`shadcn/ui`, Storybook, wireframes, WCAG 2.1 AA), Memória Nível 2, `docs/design/README.md` e `verify-ui-system.ps1` — **12/12 agentes ativos** |

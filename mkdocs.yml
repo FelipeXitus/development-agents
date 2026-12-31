@@ -63,5 +63,7 @@ nav:
       - ADR-004 Eventos Transacionais: architecture/adr/ADR-004-comunicacao-interna-eventos-transacionais-spring-modulith.md
   - Banco de Dados:
       - Visão Geral de Persistência: database/README.md
+  - UX/UI e Design System:
+      - Visão Geral de UX/UI: design/README.md
   - Documentação Funcional:
       - Visão Geral Funcional: functional/README.md
