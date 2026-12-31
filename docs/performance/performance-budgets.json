@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "status": "baseline_premissa",
+  "note": "Metas iniciais de referência; ajustar conforme RNFs confirmados em cada PRD.",
+  "frontend": {
+    "lcpMs": 2500,
+    "inpMs": 200,
+    "cls": 0.1,
+    "ttfbMs": 800,
+    "lighthousePerformanceMinScore": 85
+  },
+  "backend": {
+    "p95Ms": 300,
+    "p99Ms": 800,
+    "maxErrorRatePct": 1.0
+  },
+  "database": {
+    "slowQueryWarnMs": 100,
+    "maxSeqScansOnLargeTables": 0
+  }
+}

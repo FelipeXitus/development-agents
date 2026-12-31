@@ -20,6 +20,7 @@ Plataforma de engenharia assistida por agentes em **Antigravity + Gemini + MCPs 
 | `agente-devsecops` | DevSecOps & Infra | `infra/`, `Dockerfile*`, `.github/workflows/`, `docs/security/` | **Ativo** |
 | `agente-tech-health` | Saúde Tecnológica & CVEs | `docs/tech-health/` (somente leitura em código/pipelines) | **Ativo** |
 | `agente-governance` | Governança & Releases | `docs/governance/`, `CHANGELOG.md`, `.changeset/` (somente leitura em código) | **Ativo** |
+| `agente-performance` | Performance & Carga | `docs/performance/`, `tests/performance/` (somente leitura em código/DDL/infra) | **Ativo** |
 
 > Detalhes de stack, fluxo e roadmap (incluindo expansão para 15 agentes): [docs/agents/catalogo-agentes.md](docs/agents/catalogo-agentes.md).
 
@@ -32,7 +33,7 @@ Plataforma de engenharia assistida por agentes em **Antigravity + Gemini + MCPs 
 
 ## Regras Permanentes Inegociáveis
 
-1. **Dono único:** `agente-po`, `agente-arquiteto`, `agente-knowledge-rag`, `agente-review`, `agente-doc`, `agente-tech-health` e `agente-governance` não alteram código de produção (`apps/`).
+1. **Dono único:** `agente-po`, `agente-arquiteto`, `agente-knowledge-rag`, `agente-review`, `agente-doc`, `agente-tech-health`, `agente-governance` e `agente-performance` não alteram código de produção (`apps/`).
 2. **Sem invenção:** marcar qualquer lacuna ou suposição como `Premissa` ou `Em Aberto`.
 3. **Validação real:** nunca declarar validação sem execução real (`Validado`, `Falhou`, `Pendente`, `Não aplicável`).
 4. **Comunicação formal:** mensagens/handoffs seguem `protocolo-comunicacao.md` e `agent-message.schema.json`.

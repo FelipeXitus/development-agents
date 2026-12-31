@@ -63,6 +63,7 @@ nav:
       - Quality Gates Automatizados: governance/quality-gates.md
       - Saúde Tecnológica (Tech-Health): tech-health/README.md
       - Calendário EOL: tech-health/eol-calendar.md
+      - Performance e Escalabilidade: performance/README.md
       - Sistema de Avaliação de Agentes: evals/README.md
       - Scorecard Baseline: evals/scorecards/EVAL-baseline.md
   - Arquitetura (Exemplo Piloto):

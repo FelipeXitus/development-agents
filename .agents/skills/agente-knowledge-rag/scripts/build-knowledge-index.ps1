@@ -16,6 +16,10 @@ $targets = @(
     @{ Path = "docs\database"; Domain = "database" },
     @{ Path = "docs\design"; Domain = "design" },
     @{ Path = "docs\orchestration"; Domain = "orchestration" },
+    @{ Path = "docs\governance"; Domain = "governance" },
+    @{ Path = "docs\tech-health"; Domain = "tech-health" },
+    @{ Path = "docs\performance"; Domain = "performance" },
+    @{ Path = "docs\evals"; Domain = "evals" },
     @{ Path = "docs\functional"; Domain = "functional" }
 )
 

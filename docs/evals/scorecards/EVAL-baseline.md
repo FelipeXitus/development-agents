@@ -14,6 +14,7 @@
 | `agente-governance` | **100/100** | PASS | ~1364 | ~416 | Sim |
 | `agente-knowledge-rag` | **100/100** | PASS | ~1624 | ~400 | Sim |
 | `agente-orc` | **100/100** | PASS | ~1704 | ~382 | Planejado |
+| `agente-performance` | **100/100** | PASS | ~1312 | ~384 | Sim |
 | `agente-po` | **100/100** | PASS | ~1508 | ~383 | Sim |
 | `agente-qa` | **100/100** | PASS | ~1116 | ~358 | Planejado |
 | `agente-review` | **100/100** | PASS | ~996 | ~366 | Sim |

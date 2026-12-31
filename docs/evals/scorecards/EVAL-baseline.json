@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  "1.0",
-    "generatedAtUtc":  "2026-12-31T13:43:47Z",
+    "generatedAtUtc":  "2026-12-31T13:46:55Z",
     "passingScore":  80,
     "averageScore":  100,
     "agents":  [
@@ -163,6 +163,25 @@
                        "skillTokens":  1704,
                        "agentMemoryTokens":  382,
                        "hasGoldenScenario":  false,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-performance",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1312,
+                       "agentMemoryTokens":  384,
+                       "hasGoldenScenario":  true,
                        "boundaryViolations":  [
 
                                               ],

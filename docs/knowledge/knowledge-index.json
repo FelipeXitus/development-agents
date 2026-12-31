@@ -1,9 +1,9 @@
 ﻿{
     "schemaVersion":  "1.0",
-    "generatedAtUtc":  "2026-12-31T13:43:48Z",
+    "generatedAtUtc":  "2026-12-31T13:46:56Z",
     "generator":  "agente-knowledge-rag/scripts/build-knowledge-index.ps1",
-    "documentCount":  23,
-    "totalEstTokens":  25352,
+    "documentCount":  30,
+    "totalEstTokens":  28503,
     "cacheStrategy":  "sha256-content-hash",
     "ragLayers":  [
                       "context7-external-docs",
@@ -15,25 +15,25 @@
                       {
                           "path":  "AGENTS.md",
                           "domain":  "governance",
-                          "lines":  41,
-                          "chars":  3481,
-                          "estimatedTokens":  871,
-                          "sha256":  "b105b1fa7833ba0df1742d1becc506d980b2acf7def1524aef48925805137b1d",
+                          "lines":  42,
+                          "chars":  3644,
+                          "estimatedTokens":  911,
+                          "sha256":  "a23f5bea12e6f37efb5432df2f0875fc09f17952dbd0ff26aa81781c21c6217e",
                           "headings":  [
                                            "AGENTS.md — Governança do Workspace Multiagente",
                                            "Agentes e Escopo Exclusivo (Dono Único)",
                                            "Referências Centrais",
                                            "Regras Permanentes Inegociáveis"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:43:27Z"
+                          "lastModifiedUtc":  "2026-12-31T13:46:37Z"
                       },
                       {
                           "path":  "docs/agents/catalogo-agentes.md",
                           "domain":  "agents",
-                          "lines":  211,
-                          "chars":  16951,
-                          "estimatedTokens":  4238,
-                          "sha256":  "cb73bda81f21fcc753ca47dae45dbd66f7bb08470b616a0da66a74bd1f4521be",
+                          "lines":  214,
+                          "chars":  17648,
+                          "estimatedTokens":  4412,
+                          "sha256":  "1a6d9a3d7e57ef413d98a407f141f9bdab6784df8009215cd885e4d84dd49a69",
                           "headings":  [
                                            "Catálogo da Plataforma Multiagente (15 Agentes)",
                                            "1. Visão Geral do Ecossistema",
@@ -44,7 +44,7 @@
                                            "3.3 `agente-orc` — Agente Orquestrador *(Ativo)*",
                                            "3.4 `agente-knowledge-rag` — Agente Knowledge \u0026 RAG *(Ativo)*"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:43:27Z"
+                          "lastModifiedUtc":  "2026-12-31T13:46:37Z"
                       },
                       {
                           "path":  "docs/agents/estrategia-contexto-memoria-rag.md",
@@ -261,6 +261,32 @@
                           "lastModifiedUtc":  "2026-12-31T12:53:43Z"
                       },
                       {
+                          "path":  "docs/evals/README.md",
+                          "domain":  "evals",
+                          "lines":  36,
+                          "chars":  2109,
+                          "estimatedTokens":  528,
+                          "sha256":  "bd6e299a96b2aab64874ef00a29be01d1592e446d34ecfb9b50774de109d6069",
+                          "headings":  [
+                                           "Sistema de Avaliação dos Agentes (`docs/evals/`)",
+                                           "1. Rubrica Oficial (0–100 Pontos)",
+                                           "2. Cenários Golden e Execução",
+                                           "Avaliar prontidão estrutural de todos os agentes ativos e gerar scorecard",
+                                           "Auditar fronteira de arquivos alterados por um agente específico"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T13:34:02Z"
+                      },
+                      {
+                          "path":  "docs/evals/scorecards/EVAL-baseline.md",
+                          "domain":  "evals",
+                          "lines":  23,
+                          "chars":  1265,
+                          "estimatedTokens":  317,
+                          "sha256":  "e029a7ffe04ef3c6a7050e060488119a54cffacdf30e4fc66968ab1da374c2e5",
+                          "headings":  "Scorecard Baseline de Avaliação dos Agentes",
+                          "lastModifiedUtc":  "2026-12-31T13:46:55Z"
+                      },
+                      {
                           "path":  "docs/functional/README.md",
                           "domain":  "functional",
                           "lines":  9,
@@ -272,6 +298,39 @@
                                            "Status Atual"
                                        ],
                           "lastModifiedUtc":  "2026-12-31T12:26:10Z"
+                      },
+                      {
+                          "path":  "docs/governance/quality-gates.md",
+                          "domain":  "governance",
+                          "lines":  41,
+                          "chars":  3333,
+                          "estimatedTokens":  834,
+                          "sha256":  "3f7ed6a2f1f0a8599477361c97e18a71dc3ed5303b02fae2643f8b8c8e19f132",
+                          "headings":  [
+                                           "Catálogo de Quality Gates Automatizados (QG-01 a QG-08)",
+                                           "1. Matriz de Quality Gates",
+                                           "2. Regra de Classificação Honesta",
+                                           "3. Execução Local",
+                                           "Rodar todos os Quality Gates e gerar relatório JSON",
+                                           "Rodar apenas gates específicos"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T13:33:27Z"
+                      },
+                      {
+                          "path":  "docs/governance/README.md",
+                          "domain":  "governance",
+                          "lines":  22,
+                          "chars":  1105,
+                          "estimatedTokens":  277,
+                          "sha256":  "5b694c983f9ea246cc618dfd37ef2e065f10852d420492b717813c7cc496da52",
+                          "headings":  [
+                                           "Governança de Software e Releases (`docs/governance/`)",
+                                           "Artefatos Gerenciados",
+                                           "Execução Local",
+                                           "Auditoria de governança (commits, SemVer, CHANGELOG, docs-sync e release-ready)",
+                                           "Executar todos os Quality Gates (QG-01..QG-08)"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T13:42:57Z"
                       },
                       {
                           "path":  "docs/knowledge/README.md",
@@ -294,10 +353,10 @@
                       {
                           "path":  "docs/knowledge/token-optimization-report.md",
                           "domain":  "knowledge",
-                          "lines":  46,
-                          "chars":  2045,
-                          "estimatedTokens":  512,
-                          "sha256":  "515f03e945e5abb8eb51f0af1fb166d24e204e5b477962093ee62e45cb112ce4",
+                          "lines":  47,
+                          "chars":  2095,
+                          "estimatedTokens":  524,
+                          "sha256":  "d3fb97f84fd1d074c89366c3497f32bce5f97fb1c0297ef9df44feb63b003e2b",
                           "headings":  [
                                            "Relatório de Otimização de Tokens e Conhecimento",
                                            "1. Consumo Medido por Camada",
@@ -305,17 +364,17 @@
                                            "3. Ganho com Recuperação Seletiva (RAG Local)",
                                            "4. Alertas e Recomendações"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:39:17Z"
+                          "lastModifiedUtc":  "2026-12-31T13:43:49Z"
                       },
                       {
                           "path":  "docs/memory/decisions-log.md",
                           "domain":  "memory",
-                          "lines":  23,
-                          "chars":  5775,
-                          "estimatedTokens":  1444,
-                          "sha256":  "6d8398a1a588c8302ea25d88975311298036e723bdd7aa9f29410a2d0360b90f",
+                          "lines":  24,
+                          "chars":  6184,
+                          "estimatedTokens":  1546,
+                          "sha256":  "eda6ab55fef0c88e2d7b7f5365feb39b743e1ee378a2fee6a51791f93ecfc513",
                           "headings":  "Registro Persistente de Decisões e Resultados",
-                          "lastModifiedUtc":  "2026-12-31T13:43:27Z"
+                          "lastModifiedUtc":  "2026-12-31T13:46:38Z"
                       },
                       {
                           "path":  "docs/memory/global-memory.md",
@@ -373,6 +432,44 @@
                                            "3. Integração com Infraestrutura Local e CI/CD (`agente-devsecops`)"
                                        ],
                           "lastModifiedUtc":  "2026-12-31T12:41:45Z"
+                      },
+                      {
+                          "path":  "docs/performance/README.md",
+                          "domain":  "performance",
+                          "lines":  17,
+                          "chars":  872,
+                          "estimatedTokens":  218,
+                          "sha256":  "6a45891675534175249c8b4370674250cb20f97898419058673230fe0aa79704",
+                          "headings":  [
+                                           "Performance e Escalabilidade (`docs/performance/`)",
+                                           "Artefatos Gerenciados",
+                                           "Execução Local"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T13:46:09Z"
+                      },
+                      {
+                          "path":  "docs/tech-health/eol-calendar.md",
+                          "domain":  "tech-health",
+                          "lines":  18,
+                          "chars":  1760,
+                          "estimatedTokens":  440,
+                          "sha256":  "aa3636fba727c40191a5a16d6fe655f37fe14b24a340ddafee65ab72e26f207d",
+                          "headings":  "Calendário de Fim de Suporte (EOL) — Plataforma `development-agents`",
+                          "lastModifiedUtc":  "2026-12-31T13:38:28Z"
+                      },
+                      {
+                          "path":  "docs/tech-health/README.md",
+                          "domain":  "tech-health",
+                          "lines":  17,
+                          "chars":  836,
+                          "estimatedTokens":  209,
+                          "sha256":  "11c06f5ca09bcb5b05d3b3b0dbbf47208ffc77602b534a2e106c1db1c79ecbae",
+                          "headings":  [
+                                           "Saúde Tecnológica e Vulnerabilidades (`docs/tech-health/`)",
+                                           "Artefatos Gerenciados",
+                                           "Execução Local"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T13:38:28Z"
                       }
                   ]
 }

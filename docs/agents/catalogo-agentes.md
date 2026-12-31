@@ -22,7 +22,7 @@ Este documento centraliza o desenho dos **15 agentes especializados** do reposit
 | 12 | `agente-devsecops` | Agente DevSecOps | **Ativo** | `infra/`, `Dockerfile*`, `docker-compose*`, `.github/workflows/`, `docs/security/` |
 | 13 | `agente-tech-health` | Agente de Evolução Tecnológica e Vulnerabilidades | **Ativo** | `docs/tech-health/` (somente leitura em código/pipelines; recomendações `ADVISORY` ao `agente-po`) |
 | 14 | `agente-governance` | Agente de Governança de Software | **Ativo** | `docs/governance/`, `CHANGELOG.md`, `.changeset/` (somente leitura em código de negócio) |
-| 15 | `agente-performance` | Agente de Performance | Planejado (Bloco 5) | `docs/performance/`, `tests/performance/` (somente leitura em `apps/`, `packages/`, `prisma/` e `infra/`) |
+| 15 | `agente-performance` | Agente de Performance | **Ativo** | `docs/performance/`, `tests/performance/` (somente leitura em `apps/`, `packages/`, `prisma/` e `infra/`) |
 
 ---
 
@@ -185,9 +185,12 @@ flowchart LR
 
 ---
 
-### 3.15 `agente-performance` — Agente de Performance *(Planejado — Bloco 5)*
-- **Responsabilidade:** analisar, monitorar e otimizar desempenho, escalabilidade e consumo de recursos (frontend, backend, banco de dados e infraestrutura), encaminhando correções via `ADVISORY`.
+### 3.15 `agente-performance` — Agente de Performance *(Ativo)*
+- **Responsabilidade:** analisar, monitorar e otimizar desempenho, escalabilidade e consumo de recursos (frontend, backend, banco de dados e infraestrutura), encaminhando correções via `ADVISORY` e validando melhorias antes/depois.
+- **Entregáveis:** budgets (`docs/performance/performance-budgets.json`), benchmarks, testes de carga (`tests/performance/`), relatórios k6/Lighthouse/DevTools, diagnósticos `EXPLAIN ANALYZE`/`pg_stat_statements` e métricas de recursos.
 - **Stack:** Lighthouse, Chrome DevTools, k6 OSS, OpenTelemetry, PostgreSQL `EXPLAIN ANALYZE`, `pg_stat_statements`, Prometheus, Grafana OSS, Docker Compose.
+- **Skill ativa:** [.agents/skills/agente-performance/SKILL.md](../../.agents/skills/agente-performance/SKILL.md)
+- **Fronteira clara:** somente leitura em `apps/`, `packages/`, `apps/api/prisma/` e `infra/`; encaminha índices ao `agente-database`, ajustes de API/UI aos `agente-dev-*`/`agente-ux-ui` e stack Prometheus/Grafana/OTel ao `agente-devsecops`.
 
 ---
 
@@ -207,4 +210,4 @@ flowchart LR
 | **Blocos 1–2 (Concluídos)** | Governança, Evals, Quality Gates e Aprendizagem | Remoção de duplicidades, protocolo formal (`agent-message.schema.json`), enxugamento de memória/tokens, `run-quality-gates.ps1` (`QG-01..08`), `evaluate-agent.ps1` e 4 guardrails de aprendizagem |
 | **Bloco 3 / Onda 9 (Concluída)** | **`agente-tech-health`** | Skill ativa (CVEs, inventário, EOL, riscos, `ADVISORY` ao `agente-po`), Memória Nível 2, `docs/tech-health/` e `check-tech-health.ps1` — **13/15 agentes ativos** |
 | **Bloco 4 / Onda 10 (Concluída)** | **`agente-governance`** | Skill ativa (SemVer, Conventional Commits, Changesets, `CHANGELOG.md`, auditoria, 4 guardrails e checklists de release), Memória Nível 2 e `verify-governance.ps1` ativando `QG-08` — **14/15 agentes ativos** |
-| **Bloco 5 / Onda 11 (Planejada)** | **`agente-performance`** | Benchmarks, testes de carga (k6), Lighthouse/DevTools, `EXPLAIN ANALYZE`/`pg_stat_statements`, Prometheus/Grafana/OpenTelemetry |
+| **Bloco 5 / Onda 11 (Concluída)** | **`agente-performance`** | Skill ativa (Lighthouse, DevTools, k6 OSS, OpenTelemetry, `EXPLAIN ANALYZE`/`pg_stat_statements`, Prometheus, Grafana OSS), budgets, Memória Nível 2 e `run-perf-checks.ps1` integrado ao `QG-08` — **15/15 agentes ativos** |
