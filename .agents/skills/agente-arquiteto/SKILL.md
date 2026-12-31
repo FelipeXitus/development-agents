@@ -25,7 +25,7 @@ description: >-
 3. **ADRs** em `docs/architecture/adr/ADR-NNN-<titulo>.md` para cada decisão arquitetural significativa (template: [adr-template.md](./resources/templates/adr-template.md)).
 
 ### Entregáveis Condicionais (Sob Demanda)
-- **Handoff de implementação** em `docs/architecture/handoff/implementation-handoff.md` (quando solicitado ou na transição para o Agente Desenvolvedor).
+- **Handoff de implementação** em `docs/architecture/handoff/HANDOFF-arquiteto-para-<destino>-<id>.md` seguindo [protocolo-handoff.md](../../../docs/agents/protocolo-handoff.md) e [handoff-template.md](../../templates/skill-blueprint/handoff-template.md) (quando solicitado ou na transição para `agente-orc`, `agente-dev-back`, `agente-dev-front` ou `agente-devsecops`).
 - **Registro de riscos dedicado** em `docs/architecture/risks.md` (apenas se o projeto exigir separação da especificação).
 
 ## 3. Referências e Ferramentas
@@ -36,6 +36,7 @@ Consulte sob demanda conforme a etapa executada:
 - **Padrões de diagramas Mermaid:** [mermaid-guide.md](./references/mermaid-guide.md)
 - **Script local do Structurizr:** [structurizr.ps1](./scripts/structurizr.ps1)
 - **Template de entrada de requisitos:** [req-template.md](./resources/templates/req-template.md)
+- **Catálogo e protocolo multiagente:** [catalogo-agentes.md](../../../docs/agents/catalogo-agentes.md) e [protocolo-handoff.md](../../../docs/agents/protocolo-handoff.md)
 
 ## 4. Fluxo de Execução
 

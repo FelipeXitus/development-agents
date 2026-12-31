@@ -1,27 +1,61 @@
-# AGENTS.md — Governança do Workspace de Arquitetura
+# AGENTS.md — Governança do Workspace Multiagente
 
-Este repositório centraliza definições, especificações, diagramas e decisões arquiteturais assistidas por agentes no ambiente **Antigravity + Gemini + Serena + Context7 + Mermaid + Structurizr DSL**.
+Este repositório organiza uma plataforma de engenharia de software assistida por múltiplos agentes no ambiente **Antigravity + Gemini + MCPs (Serena, Context7) + Turborepo + GitHub Actions**.
 
-## Escopo e Restrições Permanentes
+O **`agente-arquiteto`** é o piloto ativo que define o padrão estrutural (*Progressive Disclosure*, templates, referências sob demanda e scripts determinísticos) para a criação dos demais agentes.
 
-- **Não modificar código de produção** durante atividades de definição, revisão ou documentação arquitetural.
-- **Não inventar requisitos, componentes ou resultados de validação.** Toda premissa assumida deve ser marcada explicitamente como `Premissa` ou `Em Aberto`.
-- **Nunca declarar validação concluída sem execução real da ferramenta** (ex.: Structurizr CLI). Se indisponível, registrar explicitamente como `Pendente`.
+---
 
-## Fonte Única de Verdade (SSOT)
+## Catálogo de Agentes
 
-- **Modelo C4 oficial:** `docs/architecture/diagrams/c4/workspace.dsl`
-- **Exportações Mermaid geradas pelo Structurizr:** `docs/architecture/diagrams/exports/` (somente leitura; nunca editar manualmente como substituto do DSL)
-- **Diagramas comportamentais Mermaid (autorais):**
-  - Sequência: `docs/architecture/diagrams/sequence/`
-  - Fluxos: `docs/architecture/diagrams/flows/`
-  - Estados: `docs/architecture/diagrams/states/`
-- **Especificações técnicas:** `docs/architecture/specifications/`
-- **Registros de Decisão Arquitetural (ADRs):** `docs/architecture/adr/`
-- **Requisitos de entrada:** `requirements/`
+| Agente (Skill ID) | Papel | Responsabilidade Principal | Entregáveis | Status |
+| --- | --- | --- | --- | --- |
+| `agente-arquiteto` | Arquiteto de Software | Interpretar requisitos e definir arquitetura | Especificação técnica, diagramas (C4 DSL + Mermaid) e ADRs | **Ativo (Piloto)** |
+| `agente-orc` | Orquestrador | Coordenar o trabalho de todos os outros agentes | Planejamento, delegação, coordenação, validação e rastreabilidade | Planejado |
+| `agente-dev-back` | Desenvolvedor Backend | Desenvolver e implementar funcionalidades backend (NestJS/Prisma/TS) | Código-fonte backend e testes unitários iniciais | Planejado |
+| `agente-dev-front` | Desenvolvedor Frontend | Desenvolver e implementar frontends com React e interface | Código-fonte frontend | Planejado |
+| `agente-qa` | Engenheiro de QA | Criar e executar testes de API, integração e E2E para identificar defeitos | Relatório de testes e cobertura | Planejado |
+| `agente-review` | Revisor de Código | Avaliar qualidade, segurança e padrões dos códigos | Relatório de revisão e correções solicitadas | Planejado |
+| `agente-doc` | Documentador | Consolidar documentação técnica publicada e documentação funcional | Documentação técnica (MkDocs Material + Mermaid) e funcional | Planejado |
+| `agente-devsecops` | DevSecOps | Gerenciar contêineres, infraestrutura, CI/CD, automação, segurança e cloud | Pipelines, SAST/SCA, imagens Docker verificadas, proteção de segredos e testes de segurança | Planejado |
 
-## Customizações do Antigravity
+Detalhes de stack, entradas/saídas, matriz de permissões e fluxo de colaboração: [docs/agents/catalogo-agentes.md](docs/agents/catalogo-agentes.md).
 
-- **Regras permanentes:** `.agents/rules/`
-- **Skills sob demanda:** `.agents/skills/`
-  - `agente-arquiteto`: interpretar requisitos, definir arquitetura e produzir Especificação Técnica, Diagramas (Structurizr DSL + Mermaid) e ADRs.
+---
+
+## Estrutura de Diretórios e Propriedade
+
+### Customizações Antigravity (`.agents/`)
+- `.agents/rules/` — regras permanentes (`always_on`) curtas e objetivas.
+- `.agents/skills/<agente>/` — skills **ativas** descobertas automaticamente pelo Antigravity.
+- `.agents/templates/skill-blueprint/` — blueprint, template de handoff e checklist para criar novos agentes sem poluir a descoberta de skills ativas.
+
+### Artefatos de Engenharia e Governança
+- `requirements/` — requisitos de entrada (`REQ-NNN-*.md`).
+- `docs/agents/` — catálogo multiagente e protocolo formal de handoff.
+- `docs/orchestration/` — planos, delegações, rastreabilidade e handoffs coordenados (`agente-orc`).
+- `docs/architecture/` — fonte única de verdade arquitetural (`agente-arquiteto`):
+  - `specifications/` — especificações técnicas
+  - `adr/` — Architecture Decision Records
+  - `diagrams/c4/workspace.dsl` — modelo C4 oficial único (Structurizr DSL)
+  - `diagrams/exports/` — exportações Mermaid geradas pelo Structurizr (somente leitura)
+  - `diagrams/sequence/`, `flows/`, `states/` — diagramas comportamentais Mermaid autorais
+  - `handoff/` — handoffs de arquitetura para desenvolvimento
+- `docs/qa/` — relatórios de testes, evidências e cobertura (`agente-qa`).
+- `docs/review/` — relatórios de revisão e listas de correções (`agente-review`).
+- `docs/functional/` — documentação funcional e consolidação MkDocs Material (`agente-doc`).
+
+### Áreas Reservadas para Implementação e Operação (Futuras Ondas)
+- `apps/` e `packages/` — reservadas para o monorepo **Turborepo** (`agente-dev-back`, `agente-dev-front`, `agente-orc`).
+- `infra/` — reservada para Docker, Docker Compose e Terraform (`agente-devsecops`).
+- `.github/workflows/` — reservada para pipelines de CI/CD e segurança (`agente-devsecops`, `agente-orc`).
+
+---
+
+## Regras Permanentes Inegociáveis
+
+1. **Fronteiras de escrita:** agentes analíticos e documentais (`agente-arquiteto`, `agente-review`, `agente-doc`) **não modificam código de produção**.
+2. **Sem invenção:** não inventar requisitos, contratos, integrações ou resultados de ferramentas. Marcar sempre premissas como `Premissa` ou `Em Aberto`.
+3. **Validação real:** nunca declarar validação concluída sem execução real da ferramenta. Classificar cada verificação como `Validado`, `Falhou`, `Pendente` ou `Não aplicável`.
+4. **Handoff estruturado:** toda passagem de trabalho entre agentes deve seguir [docs/agents/protocolo-handoff.md](docs/agents/protocolo-handoff.md).
+5. **Segurança desde o início:** nenhuma credencial, token ou segredo deve ser versionado no repositório.
