@@ -2,8 +2,9 @@
 
 - **Status:** Ativa | Arquivada
 - **Criada em:** AAAA-MM-DD
+- **TTL (dias):** 7
 - **Agente Responsável:** `<agente>`
-- **Plano / Handoff Associado:** `docs/orchestration/...`
+- **Correlation ID / Handoff:** `CORR-...` / `docs/orchestration/...`
 
 ---
 
@@ -30,6 +31,11 @@ Liste **apenas** os arquivos que precisam ser lidos ou alterados:
 
 - Síntese curta (máx. 5 bullets) das decisões já tomadas que restringem esta tarefa, evitando reler históricos completos.
 
+## 6. Síntese de Encerramento (Preencher ao Arquivar)
+
+- **Resultado final:** ...
+- **Lições / candidatas a aprendizagem controlada:** Nenhuma (ou `LPROP-NNN`)
+
 ---
 
-> **Ciclo de vida (Nível 3):** após concluir esta tarefa, execute `memory-manager.ps1 -Action archive -TaskId TASK-<ID>` (ou `-Action discard` se efêmera) para manter o contexto ativo limpo.
+> **Ciclo de vida (Nível 3):** após concluir esta tarefa, execute `.agents/skills/agente-knowledge-rag/scripts/memory-manager.ps1 -Action archive -TaskId TASK-<ID>` (ou `-Action discard` se efêmera).

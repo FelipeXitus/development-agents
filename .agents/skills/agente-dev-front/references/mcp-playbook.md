@@ -1,15 +1,7 @@
-# Playbook MCP — `agente-dev-front` (Serena e Context7)
+# Playbook MCP — `agente-dev-front`
 
-## 1. Serena MCP (Navegação Simbólica)
+Seguir a política compartilhada em [mcp-base-policy.md](../../../../docs/agents/mcp-base-policy.md).
 
-- **Antes de editar:** inspecionar componentes existentes em `components/ui/`, hooks e serviços da feature alvo via busca simbólica, evitando ler arquivos fora do escopo da Memória de Tarefa (Nível 3).
-- **Em cenário pré-código (`apps/web` ausente):** registrar imediatamente que o workspace frontend ainda não foi inicializado e seguir `docs/orchestration/monorepo-blueprint.md` (mediante handoff do `agente-orc`).
-
-## 2. Context7 MCP (Documentação Oficial)
-
-Consultar (`resolve-library-id` → `query-docs`) apenas quando houver dúvida real de API, versão ou migração em:
-- **React** e **Vite**
-- **Tailwind CSS** e **shadcn/ui**
-- **Zod** e **React Hook Form** (`@hookform/resolvers/zod`)
-
-Registrar na entrega qualquer detalhe de versão validado que tenha orientado a implementação.
+## Foco Específico de Frontend
+- **Serena MCP:** inspecionar componentes exportados por `packages/ui/`, hooks, schemas Zod e serviços da feature alvo em `apps/web/src/`.
+- **Context7 MCP:** validar APIs e versões oficiais de React, Vite, Tailwind CSS, Zod e React Hook Form (`@hookform/resolvers/zod`).

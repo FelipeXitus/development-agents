@@ -29,7 +29,10 @@ jobs:
           test -f .agents/rules/governanca-multiagente.md
           test -f docs/agents/catalogo-agentes.md
           test -f docs/agents/protocolo-handoff.md
+          test -f docs/agents/protocolo-comunicacao.md
+          test -f docs/agents/mcp-base-policy.md
           test -f docs/agents/estrategia-contexto-memoria-rag.md
+          test -f .agents/schemas/agent-message.schema.json
           test -f docs/memory/global-memory.md
           test -f docs/memory/decisions-log.md
           test -f .agents/skills/agente-arquiteto/SKILL.md

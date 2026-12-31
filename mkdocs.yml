@@ -46,7 +46,9 @@ nav:
   - Início: index.md
   - Plataforma Multiagente:
       - Catálogo de Agentes: agents/catalogo-agentes.md
+      - Protocolo de Comunicação: agents/protocolo-comunicacao.md
       - Protocolo de Handoff: agents/protocolo-handoff.md
+      - Política Base de MCPs: agents/mcp-base-policy.md
       - Estratégia de Contexto, Memória e RAG: agents/estrategia-contexto-memoria-rag.md
       - Blueprint do Monorepo: orchestration/monorepo-blueprint.md
   - Memória Persistente e Conhecimento (RAG):

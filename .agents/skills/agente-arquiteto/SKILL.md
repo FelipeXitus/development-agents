@@ -36,7 +36,7 @@ Consulte sob demanda conforme a etapa executada:
 - **Modelagem e validação Structurizr DSL:** [structurizr-guide.md](./references/structurizr-guide.md)
 - **Padrões de diagramas Mermaid:** [mermaid-guide.md](./references/mermaid-guide.md)
 - **Script local do Structurizr:** [structurizr.ps1](./scripts/structurizr.ps1)
-- **Template de entrada de requisitos:** [req-template.md](./resources/templates/req-template.md)
+- **Templates de entrada de requisitos (dono: `agente-po`):** [prd-template.md](../agente-po/resources/templates/prd-template.md) e [user-story-template.md](../agente-po/resources/templates/user-story-template.md)
 - **Catálogo e protocolo multiagente:** [catalogo-agentes.md](../../../docs/agents/catalogo-agentes.md) e [protocolo-handoff.md](../../../docs/agents/protocolo-handoff.md)
 
 ## 4. Fluxo de Execução

@@ -9,6 +9,8 @@ param(
 
     [string]$Agent = "agente-orc",
 
+    [int]$TaskTtlDays = 7,
+
     [string]$RepoRoot = (Get-Location).Path
 )
 
@@ -105,6 +107,11 @@ switch ($Action) {
         Write-Host "=== Auditoria de Memoria — 3 Niveis (agente-knowledge-rag) ==="
         $failed = $false
 
+        $skillsDir = Join-Path $RepoRoot ".agents\skills"
+        $skills = Get-ChildItem -Path $skillsDir -Directory -ErrorAction SilentlyContinue | Where-Object {
+            Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md")
+        } | Sort-Object Name
+
         # Nivel 1 — Memoria Global
         $globalMem = Join-Path $RepoRoot "docs\memory\global-memory.md"
         $decisionsLog = Join-Path $RepoRoot "docs\memory\decisions-log.md"
@@ -113,7 +120,7 @@ switch ($Action) {
 
         if (Test-Path -LiteralPath $globalMem) {
             $lines = (Get-Content -LiteralPath $globalMem).Count
-            $warn = if ($lines -gt 160) { " [WARN: excede 160 linhas — revisar contexto minimo]" } else { "" }
+            $warn = if ($lines -gt 120) { " [WARN: excede 120 linhas — revisar contexto minimo]" } else { "" }
             Write-Host "[OK]   Nivel 1 (Global): docs/memory/global-memory.md ($lines linhas)$warn"
         } else {
             Write-Host "[FAIL] Nivel 1 (Global) ausente: docs/memory/global-memory.md"
@@ -121,14 +128,27 @@ switch ($Action) {
         }
 
         if (Test-Path -LiteralPath $decisionsLog) {
-            Write-Host "[OK]   Nivel 1 (Log Persistente): docs/memory/decisions-log.md"
+            $logRows = (Select-String -Path $decisionsLog -Pattern '^\| 20\d\d-' -ErrorAction SilentlyContinue).Count
+            $rotWarn = if ($logRows -gt 50) { " [WARN: >50 marcos — considerar rotacao/arquivamento]" } else { "" }
+            Write-Host "[OK]   Nivel 1 (Log Persistente): docs/memory/decisions-log.md ($logRows marcos)$rotWarn"
         } else {
             Write-Host "[FAIL] Log persistente ausente: docs/memory/decisions-log.md"
             $failed = $true
         }
 
         if (Test-Path -LiteralPath $serenaMem) {
-            Write-Host "[OK]   Nivel 1 (Espelho Serena): .serena/memories/global_context.md"
+            $serenaRaw = Get-Content -LiteralPath $serenaMem -Raw
+            $missingInSerena = @()
+            foreach ($s in $skills) {
+                if ($serenaRaw -notmatch [regex]::Escape($s.Name)) {
+                    $missingInSerena += $s.Name
+                }
+            }
+            if ($missingInSerena.Count -eq 0) {
+                Write-Host "[OK]   Nivel 1 (Espelho Serena): sincronizado com $($skills.Count) skills ativas."
+            } else {
+                Write-Host "[WARN] Espelho Serena desatualizado (skills ausentes: $($missingInSerena -join ', '))."
+            }
         } else {
             Write-Host "[WARN] Espelho Serena ausente: .serena/memories/global_context.md"
         }
@@ -140,10 +160,6 @@ switch ($Action) {
         }
 
         # Nivel 2 — Memoria Especializada por skill ativa
-        $skillsDir = Join-Path $RepoRoot ".agents\skills"
-        $skills = Get-ChildItem -Path $skillsDir -Directory -ErrorAction SilentlyContinue | Where-Object {
-            Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md")
-        }
         Write-Host ""
         Write-Host "Nivel 2 (Especializada por Agente Ativo):"
         foreach ($s in $skills) {
@@ -158,7 +174,7 @@ switch ($Action) {
             }
         }
 
-        # Nivel 3 — Memoria de Tarefa (Ativas vs Arquivadas)
+        # Nivel 3 — Memoria de Tarefa (Ativas, TTL e Arquivadas)
         $activeTasks = if (Test-Path -LiteralPath $activeDir) {
             Get-ChildItem -Path $activeDir -Filter "*.md" -ErrorAction SilentlyContinue
         } else { @() }
@@ -167,11 +183,18 @@ switch ($Action) {
         } else { @() }
 
         Write-Host ""
-        Write-Host "Nivel 3 (Memoria de Tarefa):"
+        Write-Host "Nivel 3 (Memoria de Tarefa — TTL ${TaskTtlDays}d):"
         Write-Host "  [INFO] Tarefas ativas    : $($activeTasks.Count)"
         Write-Host "  [INFO] Tarefas arquivadas: $($archivedTasks.Count)"
         if ($activeTasks.Count -gt 3) {
             Write-Host "  [WARN] Mais de 3 memorias de tarefa ativas; arquive ou descarte tarefas concluidas."
+        }
+        $now = Get-Date
+        foreach ($at in $activeTasks) {
+            $ageDays = [int](($now - $at.LastWriteTime).TotalDays)
+            if ($ageDays -gt $TaskTtlDays) {
+                Write-Host "  [WARN] Tarefa ativa expirada ($ageDays dias > TTL ${TaskTtlDays}d): $($at.Name)"
+            }
         }
         Write-Host ""
 

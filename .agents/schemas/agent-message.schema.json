@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://development-agents.local/schemas/agent-message.schema.json",
+  "title": "Agent Communication Message Envelope",
+  "description": "Contrato estruturado do frontmatter YAML para mensagens e handoffs entre agentes.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "message_id",
+    "correlation_id",
+    "type",
+    "from",
+    "to",
+    "priority",
+    "status",
+    "validation_status",
+    "rework_cycle",
+    "created_at"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "pattern": "^MSG-[0-9]{8}-[0-9]{3,}$"
+    },
+    "correlation_id": {
+      "type": "string",
+      "pattern": "^CORR-[A-Za-z0-9_-]+$"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["DELEGATION", "HANDOFF", "REJECTION", "ADVISORY", "ESCALATION"]
+    },
+    "from": {
+      "type": "string",
+      "enum": [
+        "human",
+        "agente-po",
+        "agente-arquiteto",
+        "agente-orc",
+        "agente-knowledge-rag",
+        "agente-database",
+        "agente-ux-ui",
+        "agente-dev-back",
+        "agente-dev-front",
+        "agente-qa",
+        "agente-review",
+        "agente-doc",
+        "agente-devsecops",
+        "agente-tech-health",
+        "agente-governance",
+        "agente-performance"
+      ]
+    },
+    "to": {
+      "type": "string",
+      "enum": [
+        "human",
+        "agente-po",
+        "agente-arquiteto",
+        "agente-orc",
+        "agente-knowledge-rag",
+        "agente-database",
+        "agente-ux-ui",
+        "agente-dev-back",
+        "agente-dev-front",
+        "agente-qa",
+        "agente-review",
+        "agente-doc",
+        "agente-devsecops",
+        "agente-tech-health",
+        "agente-governance",
+        "agente-performance"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "ready", "in_progress", "blocked", "completed", "rejected"]
+    },
+    "task_memory_ref": {
+      "type": "string"
+    },
+    "artifacts_in": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "artifacts_out": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": ["validated", "failed", "pending", "not_applicable"]
+    },
+    "rework_cycle": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "created_at": {
+      "type": "string"
+    }
+  }
+}

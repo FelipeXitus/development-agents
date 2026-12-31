@@ -37,8 +37,8 @@ Consulte sob demanda conforme a etapa:
 - **Estratégia de contexto mínimo, 3 níveis de memória e RAG:** [estrategia-contexto-memoria-rag.md](../../../docs/agents/estrategia-contexto-memoria-rag.md)
 - **Guia de Turborepo, GitHub Actions e MCP:** [turborepo-and-ci-guide.md](./references/turborepo-and-ci-guide.md)
 - **Catálogo de agentes e matriz de papéis:** [catalogo-agentes.md](../../../docs/agents/catalogo-agentes.md)
-- **Protocolo formal de handoff:** [protocolo-handoff.md](../../../docs/agents/protocolo-handoff.md)
-- **Scripts determinísticos locais:** [check-orchestration.ps1](./scripts/check-orchestration.ps1) (e scripts de memória/RAG mantidos pelo `agente-knowledge-rag` em `.agents/skills/agente-knowledge-rag/scripts/`)
+- **Protocolo formal de comunicação e handoff:** [protocolo-comunicacao.md](../../../docs/agents/protocolo-comunicacao.md) e [protocolo-handoff.md](../../../docs/agents/protocolo-handoff.md)
+- **Scripts determinísticos locais:** [check-orchestration.ps1](./scripts/check-orchestration.ps1), [validate-messages.ps1](./scripts/validate-messages.ps1) (e scripts de memória/RAG mantidos pelo `agente-knowledge-rag` em `.agents/skills/agente-knowledge-rag/scripts/`)
 
 ## 4. Fluxo de Execução
 

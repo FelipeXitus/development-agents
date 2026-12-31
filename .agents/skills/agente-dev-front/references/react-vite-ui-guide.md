@@ -9,13 +9,11 @@ apps/web/
 ├── src/
 │   ├── main.tsx
 │   ├── App.tsx
-│   ├── components/
-│   │   └── ui/                  # Componentes base gerados/gerenciados via shadcn/ui
-│   ├── lib/                     # Utilitários (cn, cliente HTTP/GraphQL, env tipado com Zod)
+│   ├── lib/                     # Utilitários (cliente HTTP/GraphQL, env tipado com Zod)
 │   └── features/
 │       └── <dominio>/
-│           ├── pages/           # Telas/rotas do domínio
-│           ├── components/      # Componentes específicos da feature
+│           ├── pages/           # Telas/rotas do domínio (consomem packages/ui/)
+│           ├── components/      # Composição específica da feature (sem recriar primitivos base)
 │           ├── schemas/         # Schemas Zod compartilhados com formulários/respostas
 │           ├── services/        # Chamadas tipadas à API
 │           └── hooks/           # Hooks customizados da feature
@@ -31,7 +29,7 @@ apps/web/
 
 ## 3. Estilização e Acessibilidade (Tailwind CSS + `shadcn/ui`)
 
-- Priorizar composição sobre customizações rígidas nos componentes de `components/ui/`.
+- Priorizar composição consumindo exclusivamente os componentes e tokens exportados por `packages/ui/` (propriedade de `agente-ux-ui`), sem duplicar primitivos `shadcn/ui` dentro de `apps/web/`.
 - Usar HTML semântico (`<main>`, `<nav>`, `<button>`, `<label htmlFor=...>`) e suporte completo a teclado/foco visível.
 - Garantir layout responsivo (mobile e desktop) e contraste adequado de texto/controles.
 - Fornecer rótulos acessíveis (`aria-label` / roles semânticos) que facilitem tanto usuários quanto testes do `agente-qa` (React Testing Library e Playwright).

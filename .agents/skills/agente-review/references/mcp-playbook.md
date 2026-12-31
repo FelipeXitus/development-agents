@@ -1,13 +1,7 @@
-# Playbook MCP — `agente-review` (Serena e Context7)
+# Playbook MCP — `agente-review`
 
-## 1. Serena MCP (Inspeção Estrutural Somente Leitura)
+Seguir a política compartilhada em [mcp-base-policy.md](../../../../docs/agents/mcp-base-policy.md) (estritamente em **somente leitura**).
 
-- Usar busca simbólica e referências cruzadas para avaliar:
-  - Impacto de alterações em interfaces públicas, DTOs e contratos compartilhados.
-  - Acoplamento indevido entre módulos (`apps/api` ↔ `apps/web` ou imports cruzados quebrando fronteiras).
-  - Chamadores de funções/serviços modificados para detectar regressões sutis.
-- Nunca acionar ferramentas de edição do Serena durante uma revisão de código.
-
-## 2. Context7 MCP (Confirmação de Boas Práticas)
-
-Consultar (`resolve-library-id` → `query-docs`) antes de emitir achados sobre APIs de frameworks (NestJS, Prisma, React, Vite, Zod, ESLint, SonarQube) quando houver dúvida de versão ou depreciação, evitando falsos positivos no relatório de revisão.
+## Foco Específico de Revisão
+- **Serena MCP:** rastrear referências cruzadas de interfaces/DTOs alterados, detectar violações de fronteira entre workspaces (`apps/api`, `apps/web`, `packages/ui`) e identificar regressões em chamadores.
+- **Context7 MCP:** confirmar comportamentos oficiais e depreciações de frameworks (NestJS, Prisma, React, Vite, Zod, ESLint, SonarQube) antes de abrir achados para evitar falsos positivos.

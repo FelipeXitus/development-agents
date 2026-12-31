@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [switch]$WriteReport,
+    [switch]$Strict,
     [string]$ReportPath = "docs\knowledge\token-optimization-report.md",
     [string]$RepoRoot = (Get-Location).Path
 )
@@ -147,5 +148,9 @@ if ($WriteReport) {
     New-Item -ItemType Directory -Path $destDir -Force | Out-Null
     Set-Content -LiteralPath $destFull -Value $sb.ToString().TrimEnd() -Encoding UTF8
     Write-Host "[OK]   Relatorio salvo em: $ReportPath"
+}
+if ($Strict -and $warnings.Count -gt 0) {
+    Write-Host "[FAIL] Modo -Strict ativado: $($warnings.Count) alerta(s) de orcamento de tokens."
+    exit 1
 }
 exit 0

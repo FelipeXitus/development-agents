@@ -32,8 +32,11 @@ $requiredDocs = @(
     "AGENTS.md",
     ".agents\rules\arquitetura.md",
     ".agents\rules\governanca-multiagente.md",
+    ".agents\schemas\agent-message.schema.json",
     "docs\agents\catalogo-agentes.md",
     "docs\agents\protocolo-handoff.md",
+    "docs\agents\protocolo-comunicacao.md",
+    "docs\agents\mcp-base-policy.md",
     "docs\agents\estrategia-contexto-memoria-rag.md",
     "docs\memory\global-memory.md",
     "docs\memory\decisions-log.md"

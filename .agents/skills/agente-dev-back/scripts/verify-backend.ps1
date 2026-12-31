@@ -45,6 +45,7 @@ $pkgPath = Join-Path $fullAppDir "package.json"
 
 if (-not (Test-Path -LiteralPath $pkgPath)) {
     Write-Host "[N/A]  Workspace backend nao inicializado ($AppDir\package.json ausente — pre-codigo)."
+    Write-Host "[INFO] Validacao de schema.prisma e migrations pertence exclusivamente ao agente-database (verify-database.ps1)."
     Write-Host "Resultado final Backend: NAO APLICAVEL (ambiente validado; aguardando scaffolding do projeto)"
     exit 0
 }
@@ -53,16 +54,7 @@ $pkg = Get-Content -LiteralPath $pkgPath -Raw | ConvertFrom-Json
 $scripts = if ($pkg.scripts) { $pkg.scripts.PSObject.Properties.Name } else { @() }
 $failed = $false
 
-# 2. Prisma validate (se schema.prisma existir)
-$prismaSchema = Join-Path $fullAppDir "prisma\schema.prisma"
-if (Test-Path -LiteralPath $prismaSchema) {
-    $c = Invoke-Step -Label "prisma validate" -Exe "npx.cmd" -CmdArgs @("prisma", "validate") -WorkDir $fullAppDir
-    if ($c -ne 0) { $failed = $true }
-} else {
-    Write-Host "[INFO] prisma/schema.prisma nao encontrado; validacao Prisma ignorada."
-}
-
-# 3. Scripts padrao de qualidade
+# 2. Scripts padrao de qualidade backend (sem duplicar validacao DDL do agente-database)
 foreach ($step in @("lint", "typecheck", "test", "build")) {
     if ($scripts -contains $step) {
         $c = Invoke-Step -Label "npm run $step" -Exe "npm.cmd" -CmdArgs @("run", $step) -WorkDir $fullAppDir

@@ -1,9 +1,9 @@
 ﻿{
     "schemaVersion":  "1.0",
-    "generatedAtUtc":  "2026-12-31T12:54:16Z",
+    "generatedAtUtc":  "2026-12-31T13:30:15Z",
     "generator":  "agente-knowledge-rag/scripts/build-knowledge-index.ps1",
-    "documentCount":  19,
-    "totalEstTokens":  23334,
+    "documentCount":  21,
+    "totalEstTokens":  23191,
     "cacheStrategy":  "sha256-content-hash",
     "ragLayers":  [
                       "context7-external-docs",
@@ -15,20 +15,17 @@
                       {
                           "path":  "AGENTS.md",
                           "domain":  "governance",
-                          "lines":  70,
-                          "chars":  7322,
-                          "estimatedTokens":  1831,
-                          "sha256":  "58d36ecbd455fa7f84c9560b55159ccf353e86c855b9b6df2e0aa108f48442cd",
+                          "lines":  39,
+                          "chars":  3174,
+                          "estimatedTokens":  794,
+                          "sha256":  "bc328684efce87d650f63074a9720ef08d1e645c47e442b87028e46ab093491a",
                           "headings":  [
                                            "AGENTS.md — Governança do Workspace Multiagente",
-                                           "Catálogo de Agentes (12 Papéis)",
-                                           "Estrutura de Diretórios e Propriedade Exclusiva",
-                                           "Customizações Antigravity (`.agents/`)",
-                                           "Artefatos de Engenharia, Produto e Governança",
-                                           "Áreas de Implementação e Operação",
+                                           "Agentes e Escopo Exclusivo (Dono Único)",
+                                           "Referências Centrais",
                                            "Regras Permanentes Inegociáveis"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T12:54:03Z"
+                          "lastModifiedUtc":  "2026-12-31T13:29:45Z"
                       },
                       {
                           "path":  "docs/agents/catalogo-agentes.md",
@@ -69,12 +66,43 @@
                           "lastModifiedUtc":  "2026-12-31T12:47:06Z"
                       },
                       {
+                          "path":  "docs/agents/mcp-base-policy.md",
+                          "domain":  "agents",
+                          "lines":  23,
+                          "chars":  1670,
+                          "estimatedTokens":  418,
+                          "sha256":  "6ccb06567d37352a34733e608fcdd9d5b2b34224db1f4d84571df458be98941f",
+                          "headings":  [
+                                           "Política Base de Uso de MCPs (Serena e Context7)",
+                                           "1. Regras Universais",
+                                           "2. Serena MCP (Análise de Repositório)",
+                                           "3. Context7 MCP (Documentação Técnica Oficial)"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T13:28:33Z"
+                      },
+                      {
+                          "path":  "docs/agents/protocolo-comunicacao.md",
+                          "domain":  "agents",
+                          "lines":  60,
+                          "chars":  3238,
+                          "estimatedTokens":  810,
+                          "sha256":  "ec5bd259d542bb55cff9b024146fbbcbd7f97997c2ee49dc05b8f8a2c02c108f",
+                          "headings":  [
+                                           "Protocolo Formal de Comunicação Entre Agentes",
+                                           "1. Taxonomia Oficial de Mensagens (5 Tipos)",
+                                           "2. Envelope Estruturado Obrigatório (YAML Frontmatter)",
+                                           "3. Regras e Guardrails de Comunicação",
+                                           "4. Validação Determinística"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T13:29:05Z"
+                      },
+                      {
                           "path":  "docs/agents/protocolo-handoff.md",
                           "domain":  "agents",
-                          "lines":  47,
-                          "chars":  4351,
-                          "estimatedTokens":  1088,
-                          "sha256":  "4d635c73d2694c8ff1540595658b2b90ce87ebaa30b77045ade8f15b99c4a883",
+                          "lines":  48,
+                          "chars":  4584,
+                          "estimatedTokens":  1146,
+                          "sha256":  "0af4ecbfecb0031691ece7c1286643302eb4854b1e4dd386e9d3a27df1934fe1",
                           "headings":  [
                                            "Protocolo de Handoff Entre Agentes",
                                            "1. Princípios",
@@ -82,7 +110,7 @@
                                            "Estados Permitidos",
                                            "3. Contratos de Transição (Matriz de Gates — 12 Agentes)"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T12:41:45Z"
+                          "lastModifiedUtc":  "2026-12-31T13:29:05Z"
                       },
                       {
                           "path":  "docs/architecture/adr/ADR-001-estilo-arquitetural-monolito-modular.md",
@@ -266,10 +294,10 @@
                       {
                           "path":  "docs/knowledge/token-optimization-report.md",
                           "domain":  "knowledge",
-                          "lines":  44,
-                          "chars":  1948,
-                          "estimatedTokens":  487,
-                          "sha256":  "6040102baed962567b1e0867d610572ff17bd761c6da4465926e96e12cb08696",
+                          "lines":  45,
+                          "chars":  1995,
+                          "estimatedTokens":  499,
+                          "sha256":  "c9e65d5e7714a4713b66f5999b85f461f330e9a236d294b54c51531e595d8e30",
                           "headings":  [
                                            "Relatório de Otimização de Tokens e Conhecimento",
                                            "1. Consumo Medido por Camada",
@@ -277,34 +305,34 @@
                                            "3. Ganho com Recuperação Seletiva (RAG Local)",
                                            "4. Alertas e Recomendações"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T12:52:10Z"
+                          "lastModifiedUtc":  "2026-12-31T12:54:17Z"
                       },
                       {
                           "path":  "docs/memory/decisions-log.md",
                           "domain":  "memory",
-                          "lines":  19,
-                          "chars":  3994,
-                          "estimatedTokens":  999,
-                          "sha256":  "46278d5d7f31d7d59e6e8049281da8a938d2b71fcbc1bbf0e609b35696a9d3bb",
+                          "lines":  20,
+                          "chars":  4447,
+                          "estimatedTokens":  1112,
+                          "sha256":  "c502cebff051cb9eb898ad51c1f8c4955fd9c34d16da87e8200b6d2c24c2b973",
                           "headings":  "Registro Persistente de Decisões e Resultados",
-                          "lastModifiedUtc":  "2026-12-31T12:54:03Z"
+                          "lastModifiedUtc":  "2026-12-31T13:30:01Z"
                       },
                       {
                           "path":  "docs/memory/global-memory.md",
                           "domain":  "memory",
-                          "lines":  57,
-                          "chars":  4412,
-                          "estimatedTokens":  1103,
-                          "sha256":  "b620ee81e787a2e5038c24a8a8332db8761db111e2e6b3eea06216f5a607f199",
+                          "lines":  37,
+                          "chars":  2342,
+                          "estimatedTokens":  586,
+                          "sha256":  "665ab93a8bf3e9fdf26917773fa92b6142b8ea40ba659b790938271f5e7779be",
                           "headings":  [
                                            "Memória Global do Projeto (Nível 1)",
-                                           "1. Stack Tecnológica Oficial da Plataforma",
-                                           "2. Padrões Arquiteturais",
-                                           "3. Convenções de Código e Repositório",
-                                           "4. Regras de Segurança (*Security by Design*)",
-                                           "5. Critérios Gerais de Qualidade"
+                                           "1. Stack Macro da Plataforma",
+                                           "2. Padrões Arquiteturais e Dono Único",
+                                           "3. Convenções Globais",
+                                           "4. Segurança (*Security by Design*)",
+                                           "5. Qualidade e Ciclo de Memória"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T12:54:03Z"
+                          "lastModifiedUtc":  "2026-12-31T13:29:45Z"
                       },
                       {
                           "path":  "docs/orchestration/monorepo-blueprint.md",
