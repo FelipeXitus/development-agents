@@ -21,7 +21,7 @@ Este documento centraliza o desenho dos **15 agentes especializados** do reposit
 | 11 | `agente-doc` | Agente Documentador | **Ativo** | `mkdocs.yml`, `docs/index.md`, `docs/functional/` e guias publicados |
 | 12 | `agente-devsecops` | Agente DevSecOps | **Ativo** | `infra/`, `Dockerfile*`, `docker-compose*`, `.github/workflows/`, `docs/security/` |
 | 13 | `agente-tech-health` | Agente de Evolução Tecnológica e Vulnerabilidades | **Ativo** | `docs/tech-health/` (somente leitura em código/pipelines; recomendações `ADVISORY` ao `agente-po`) |
-| 14 | `agente-governance` | Agente de Governança de Software | Planejado (Bloco 4) | `docs/governance/`, `CHANGELOG.md`, `.changeset/` (somente leitura em código de negócio) |
+| 14 | `agente-governance` | Agente de Governança de Software | **Ativo** | `docs/governance/`, `CHANGELOG.md`, `.changeset/` (somente leitura em código de negócio) |
 | 15 | `agente-performance` | Agente de Performance | Planejado (Bloco 5) | `docs/performance/`, `tests/performance/` (somente leitura em `apps/`, `packages/`, `prisma/` e `infra/`) |
 
 ---
@@ -176,9 +176,12 @@ flowchart LR
 
 ---
 
-### 3.14 `agente-governance` — Agente de Governança de Software *(Planejado — Bloco 4)*
-- **Responsabilidade:** garantir governança do ciclo de vida, SemVer, Conventional Commits (`commitlint`), Changesets, rastreabilidade requisito↔código, conformidade documental/arquitetural e checklists de release.
+### 3.14 `agente-governance` — Agente de Governança de Software *(Ativo)*
+- **Responsabilidade:** garantir governança do ciclo de vida, SemVer 2.0, Conventional Commits (`commitlint`), Changesets, rastreabilidade requisito↔código, conformidade documental/arquitetural, auditoria dos 4 guardrails de aprendizagem e checklists Go/No-Go de release.
+- **Entregáveis:** relatórios de governança (`docs/governance/`), `CHANGELOG.md`, histórico de versões, matrizes de auditoria, checklists de release e registros de aprovação.
 - **Stack:** Gemini, Antigravity, Git, GitHub, GitHub Actions, Conventional Commits, Semantic Versioning, Changesets, `commitlint`, Turborepo, Markdown, OpenAPI/Swagger, JSON, YAML.
+- **Skill ativa:** [.agents/skills/agente-governance/SKILL.md](../../.agents/skills/agente-governance/SKILL.md)
+- **Fronteira clara:** somente leitura em código de negócio (`apps/`, `packages/`); distinto de `agente-orc` (coordenação tática), `agente-review` (code review de PR) e `agente-doc` (portal MkDocs).
 
 ---
 
@@ -203,5 +206,5 @@ flowchart LR
 | **Onda 8 (Concluída)** | **`agente-ux-ui`** | Skill ativa (Design System `packages/ui/`, tokens Tailwind, Radix/`shadcn/ui`, Storybook, wireframes, WCAG 2.1 AA), Memória Nível 2, `docs/design/README.md` e `verify-ui-system.ps1` — 12/12 agentes ativos |
 | **Blocos 1–2 (Concluídos)** | Governança, Evals, Quality Gates e Aprendizagem | Remoção de duplicidades, protocolo formal (`agent-message.schema.json`), enxugamento de memória/tokens, `run-quality-gates.ps1` (`QG-01..08`), `evaluate-agent.ps1` e 4 guardrails de aprendizagem |
 | **Bloco 3 / Onda 9 (Concluída)** | **`agente-tech-health`** | Skill ativa (CVEs, inventário, EOL, riscos, `ADVISORY` ao `agente-po`), Memória Nível 2, `docs/tech-health/` e `check-tech-health.ps1` — **13/15 agentes ativos** |
-| **Bloco 4 / Onda 10 (Planejada)** | **`agente-governance`** | Governança de ciclo de vida, SemVer, Conventional Commits, Changesets, `CHANGELOG.md`, auditoria e checklists de release |
+| **Bloco 4 / Onda 10 (Concluída)** | **`agente-governance`** | Skill ativa (SemVer, Conventional Commits, Changesets, `CHANGELOG.md`, auditoria, 4 guardrails e checklists de release), Memória Nível 2 e `verify-governance.ps1` ativando `QG-08` — **14/15 agentes ativos** |
 | **Bloco 5 / Onda 11 (Planejada)** | **`agente-performance`** | Benchmarks, testes de carga (k6), Lighthouse/DevTools, `EXPLAIN ANALYZE`/`pg_stat_statements`, Prometheus/Grafana/OpenTelemetry |

@@ -59,6 +59,7 @@ nav:
       - Base de Conhecimento (RAG): knowledge/README.md
       - Relatório de Otimização de Tokens: knowledge/token-optimization-report.md
   - Qualidade, Gates e Avaliação:
+      - Governança e Releases: governance/README.md
       - Quality Gates Automatizados: governance/quality-gates.md
       - Saúde Tecnológica (Tech-Health): tech-health/README.md
       - Calendário EOL: tech-health/eol-calendar.md

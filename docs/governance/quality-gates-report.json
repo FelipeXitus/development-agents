@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  "1.0",
-    "generatedAtUtc":  "2026-12-31T13:39:56Z",
+    "generatedAtUtc":  "2026-12-31T13:44:33Z",
     "overallStatus":  "passed",
     "blockingFailures":  0,
     "gates":  [
@@ -57,8 +57,8 @@
                       "gate":  "QG-08",
                       "name":  "Governanca de Release e Performance",
                       "policy":  "advisory",
-                      "status":  "not_applicable",
-                      "summary":  "Aguardando ativacao de agente-governance (Bloco 4) e agente-performance (Bloco 5)"
+                      "status":  "passed",
+                      "summary":  "Checks de governanca/performance aprovados"
                   }
               ]
 }

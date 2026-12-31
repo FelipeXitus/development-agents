@@ -11,6 +11,7 @@
 | `agente-dev-front` | **100/100** | PASS | ~1262 | ~360 | Planejado |
 | `agente-devsecops` | **100/100** | PASS | ~1457 | ~338 | Planejado |
 | `agente-doc` | **100/100** | PASS | ~1275 | ~381 | Planejado |
+| `agente-governance` | **100/100** | PASS | ~1364 | ~416 | Sim |
 | `agente-knowledge-rag` | **100/100** | PASS | ~1624 | ~400 | Sim |
 | `agente-orc` | **100/100** | PASS | ~1704 | ~382 | Planejado |
 | `agente-po` | **100/100** | PASS | ~1508 | ~383 | Sim |

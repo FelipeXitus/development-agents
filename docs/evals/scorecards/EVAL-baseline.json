@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  "1.0",
-    "generatedAtUtc":  "2026-12-31T13:39:16Z",
+    "generatedAtUtc":  "2026-12-31T13:43:47Z",
     "passingScore":  80,
     "averageScore":  100,
     "agents":  [
@@ -106,6 +106,25 @@
                        "skillTokens":  1275,
                        "agentMemoryTokens":  381,
                        "hasGoldenScenario":  false,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-governance",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1364,
+                       "agentMemoryTokens":  416,
+                       "hasGoldenScenario":  true,
                        "boundaryViolations":  [
 
                                               ],

@@ -1,9 +1,9 @@
 ﻿{
     "schemaVersion":  "1.0",
-    "generatedAtUtc":  "2026-12-31T13:39:17Z",
+    "generatedAtUtc":  "2026-12-31T13:43:48Z",
     "generator":  "agente-knowledge-rag/scripts/build-knowledge-index.ps1",
     "documentCount":  23,
-    "totalEstTokens":  25056,
+    "totalEstTokens":  25352,
     "cacheStrategy":  "sha256-content-hash",
     "ragLayers":  [
                       "context7-external-docs",
@@ -15,25 +15,25 @@
                       {
                           "path":  "AGENTS.md",
                           "domain":  "governance",
-                          "lines":  40,
-                          "chars":  3320,
-                          "estimatedTokens":  830,
-                          "sha256":  "bd38a9f5db5a9b8863cb1b4bce65b04079ec665e766b53878d7b0b342906bc4e",
+                          "lines":  41,
+                          "chars":  3481,
+                          "estimatedTokens":  871,
+                          "sha256":  "b105b1fa7833ba0df1742d1becc506d980b2acf7def1524aef48925805137b1d",
                           "headings":  [
                                            "AGENTS.md — Governança do Workspace Multiagente",
                                            "Agentes e Escopo Exclusivo (Dono Único)",
                                            "Referências Centrais",
                                            "Regras Permanentes Inegociáveis"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:39:00Z"
+                          "lastModifiedUtc":  "2026-12-31T13:43:27Z"
                       },
                       {
                           "path":  "docs/agents/catalogo-agentes.md",
                           "domain":  "agents",
-                          "lines":  208,
-                          "chars":  16346,
-                          "estimatedTokens":  4087,
-                          "sha256":  "b7b8810d7f96cd7305d1957b0c65f506cbc2714f4590cd10e5a4fe5f84442cdf",
+                          "lines":  211,
+                          "chars":  16951,
+                          "estimatedTokens":  4238,
+                          "sha256":  "cb73bda81f21fcc753ca47dae45dbd66f7bb08470b616a0da66a74bd1f4521be",
                           "headings":  [
                                            "Catálogo da Plataforma Multiagente (15 Agentes)",
                                            "1. Visão Geral do Ecossistema",
@@ -44,7 +44,7 @@
                                            "3.3 `agente-orc` — Agente Orquestrador *(Ativo)*",
                                            "3.4 `agente-knowledge-rag` — Agente Knowledge \u0026 RAG *(Ativo)*"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:39:00Z"
+                          "lastModifiedUtc":  "2026-12-31T13:43:27Z"
                       },
                       {
                           "path":  "docs/agents/estrategia-contexto-memoria-rag.md",
@@ -294,10 +294,10 @@
                       {
                           "path":  "docs/knowledge/token-optimization-report.md",
                           "domain":  "knowledge",
-                          "lines":  45,
-                          "chars":  1994,
-                          "estimatedTokens":  499,
-                          "sha256":  "4a474ddfaa7d8b326201af98a0e815885262f00ccaa911d7217b8a1f75897070",
+                          "lines":  46,
+                          "chars":  2045,
+                          "estimatedTokens":  512,
+                          "sha256":  "515f03e945e5abb8eb51f0af1fb166d24e204e5b477962093ee62e45cb112ce4",
                           "headings":  [
                                            "Relatório de Otimização de Tokens e Conhecimento",
                                            "1. Consumo Medido por Camada",
@@ -305,17 +305,17 @@
                                            "3. Ganho com Recuperação Seletiva (RAG Local)",
                                            "4. Alertas e Recomendações"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:34:57Z"
+                          "lastModifiedUtc":  "2026-12-31T13:39:17Z"
                       },
                       {
                           "path":  "docs/memory/decisions-log.md",
                           "domain":  "memory",
-                          "lines":  22,
-                          "chars":  5412,
-                          "estimatedTokens":  1353,
-                          "sha256":  "b6cb5bc838dd8a1a57dd6b9b446e9ad22b718f418486602a265d9989a7448cbf",
+                          "lines":  23,
+                          "chars":  5775,
+                          "estimatedTokens":  1444,
+                          "sha256":  "6d8398a1a588c8302ea25d88975311298036e723bdd7aa9f29410a2d0360b90f",
                           "headings":  "Registro Persistente de Decisões e Resultados",
-                          "lastModifiedUtc":  "2026-12-31T13:39:00Z"
+                          "lastModifiedUtc":  "2026-12-31T13:43:27Z"
                       },
                       {
                           "path":  "docs/memory/global-memory.md",

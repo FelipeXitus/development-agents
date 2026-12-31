@@ -16,6 +16,7 @@ Antes de acionar múltiplos agentes, classifique a demanda e execute apenas o su
 | **Otimização de memória, RAG ou consumo de tokens** | `agente-knowledge-rag` (+ `agente-database`/`agente-devsecops` se alterar `pgvector`) | `agente-po`, `agente-ux-ui`, `agente-dev-back`, `agente-dev-front`, `agente-qa` |
 | **Ajuste de pipeline, Docker, segurança ou Terraform** | `agente-devsecops` → `agente-review` (se houver script/código) | `agente-po`, `agente-arquiteto`, `agente-ux-ui`, `agente-dev-back`, `agente-dev-front`, `agente-qa` |
 | **Auditoria de vulnerabilidades, dependências ou EOL** | `agente-tech-health` → `agente-po` (priorização via `ADVISORY`) → agentes de execução se aprovado | `agente-ux-ui`, `agente-doc` (até atualização real) |
+| **Auditoria de release, changelog, SemVer ou conformidade** | `agente-governance` (+ `agente-doc` se houver lacuna documental) | `agente-po`, `agente-database`, `agente-ux-ui`, `agente-dev-back`, `agente-dev-front`, `agente-qa` |
 | **Atualização exclusivamente documental publicada** | `agente-doc` (ou `agente-arquiteto` para C4/ADRs) | `agente-database`, `agente-dev-back`, `agente-dev-front`, `agente-qa`, `agente-devsecops` |
 
 ## 2. Contexto Mínimo e Ciclo de Vida da Memória de Tarefa (Nível 3)
