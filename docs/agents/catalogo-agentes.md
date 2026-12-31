@@ -9,13 +9,13 @@ Este documento centraliza o desenho dos **8 agentes especializados** do reposit�
 | # | Skill ID | Nome | Status | Escopo de Escrita Principal |
 | --- | --- | --- | --- | --- |
 | 1 | `agente-arquiteto` | Agente Arquiteto | **Ativo (Piloto)** | `docs/architecture/` |
-| 2 | `agente-orc` | Agente Orquestrador | Planejado | `docs/orchestration/`, configuração de coordenação |
+| 2 | `agente-orc` | Agente Orquestrador | **Ativo** | `docs/orchestration/`, configuração de coordenação |
 | 3 | `agente-dev-back` | Agente Desenvolvedor Backend | Planejado | `apps/api/` (ou backend no monorepo), `packages/` compartilhados |
 | 4 | `agente-dev-front` | Agente Desenvolvedor Frontend | Planejado | `apps/web/` (ou frontend no monorepo), `packages/` compartilhados |
 | 5 | `agente-qa` | Agente QA | Planejado | Suítes de teste (integração/API/E2E) e `docs/qa/` |
 | 6 | `agente-review` | Agente Revisor | Planejado | `docs/review/` (somente leitura em código) |
 | 7 | `agente-doc` | Agente Documentador | Planejado | `docs/functional/`, configuração e build MkDocs Material |
-| 8 | `agente-devsecops` | Agente DevSecOps | Planejado | `infra/`, `Dockerfile*`, `docker-compose*`, `.github/workflows/` |
+| 8 | `agente-devsecops` | Agente DevSecOps | **Ativo** | `infra/`, `Dockerfile*`, `docker-compose*`, `.github/workflows/`, `docs/security/` |
 
 ---
 
@@ -106,19 +106,21 @@ flowchart LR
 
 ---
 
-### 3.7 `agente-devsecops` — Agente DevSecOps *(Planejado)*
+### 3.7 `agente-devsecops` — Agente DevSecOps *(Ativo)*
 - **Responsabilidade:** gerenciar contêineres, infraestrutura como código, CI/CD, automação, segurança, ambiente de desenvolvimento e evolução para Cloud.
 - **Entregáveis:** pipelines automatizados, análise estática de segurança, análise de dependências, imagens Docker verificadas, detecção e proteção de credenciais e testes de segurança automatizados.
 - **Stack:** Docker, `npm audit`, ESLint, GitHub Actions, Terraform, Docker Compose.
+- **Skill ativa:** [.agents/skills/agente-devsecops/SKILL.md](../../.agents/skills/agente-devsecops/SKILL.md)
 - **Entradas:** arquitetura alvo, requisitos não funcionais (disponibilidade, segurança, observabilidade), estrutura do monorepo e políticas de ambiente.
-- **Saídas:** `Dockerfile*`, `docker-compose*.yml`, `infra/` (Terraform), `.github/workflows/` e relatórios de auditoria/segurança.
+- **Saídas:** `Dockerfile*`, `infra/docker/docker-compose*.yml`, `infra/terraform/`, `.github/workflows/`, `.env.example` e relatórios em `docs/security/`.
 
 ---
 
-### 3.8 `agente-orc` — Agente Orquestrador *(Planejado)*
+### 3.8 `agente-orc` — Agente Orquestrador *(Ativo)*
 - **Responsabilidade:** coordenar o trabalho de todos os demais agentes ao longo do ciclo completo de entrega.
 - **Entregáveis:** planejamento, delegação, coordenação, validação entre etapas e rastreabilidade ponta a ponta.
 - **Stack:** GitHub Actions, Turborepo, MCP.
+- **Skill ativa:** [.agents/skills/agente-orc/SKILL.md](../../.agents/skills/agente-orc/SKILL.md)
 - **Entradas:** requisitos de negócio, backlog/demandas e handoffs de saída de cada agente especialista.
 - **Saídas:** planos de execução, matriz de delegação, status consolidado e rastreabilidade em `docs/orchestration/`.
 
@@ -131,7 +133,7 @@ Para minimizar retrabalho e validar integrações incrementalmente:
 | Onda | Agentes | Objetivo da Onda |
 | --- | --- | --- |
 | **Onda 0 (Concluída)** | `agente-arquiteto` (Piloto) | Validar padrão Antigravity (`.agents/`, *Progressive Disclosure*, templates, validação local) |
-| **Onda 1 (Coordenação + Base)** | `agente-orc` + `agente-devsecops` (base local/CI) | Estabelecer orquestração, estrutura Turborepo, Docker Compose local e CI inicial |
+| **Onda 1 (Concluída)** | `agente-orc` + `agente-devsecops` (base local/CI) | Estabelecer orquestração, blueprint Turborepo, Docker Compose local e CI inicial |
 | **Onda 2 (Implementação)** | `agente-dev-back` + `agente-dev-front` | Implementar funcionalidades backend (NestJS/Prisma) e frontend (React/Vite/shadcn/ui) a partir de handoffs arquiteturais |
 | **Onda 3 (Qualidade & Segurança)** | `agente-qa` + `agente-review` + `agente-devsecops` (hardening/cloud) | Automatizar testes, cobertura, revisão com ESLint/SonarQube, SAST/SCA e evolução para Cloud/Terraform |
 | **Onda 4 (Consolidação)** | `agente-doc` | Publicar documentação técnica e funcional consolidada em MkDocs Material + Mermaid |

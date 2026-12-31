@@ -11,13 +11,13 @@ O **`agente-arquiteto`** é o piloto ativo que define o padrão estrutural (*Pro
 | Agente (Skill ID) | Papel | Responsabilidade Principal | Entregáveis | Status |
 | --- | --- | --- | --- | --- |
 | `agente-arquiteto` | Arquiteto de Software | Interpretar requisitos e definir arquitetura | Especificação técnica, diagramas (C4 DSL + Mermaid) e ADRs | **Ativo (Piloto)** |
-| `agente-orc` | Orquestrador | Coordenar o trabalho de todos os outros agentes | Planejamento, delegação, coordenação, validação e rastreabilidade | Planejado |
+| `agente-orc` | Orquestrador | Coordenar o trabalho de todos os outros agentes | Planejamento, delegação, coordenação, validação e rastreabilidade | **Ativo** |
 | `agente-dev-back` | Desenvolvedor Backend | Desenvolver e implementar funcionalidades backend (NestJS/Prisma/TS) | Código-fonte backend e testes unitários iniciais | Planejado |
 | `agente-dev-front` | Desenvolvedor Frontend | Desenvolver e implementar frontends com React e interface | Código-fonte frontend | Planejado |
 | `agente-qa` | Engenheiro de QA | Criar e executar testes de API, integração e E2E para identificar defeitos | Relatório de testes e cobertura | Planejado |
 | `agente-review` | Revisor de Código | Avaliar qualidade, segurança e padrões dos códigos | Relatório de revisão e correções solicitadas | Planejado |
 | `agente-doc` | Documentador | Consolidar documentação técnica publicada e documentação funcional | Documentação técnica (MkDocs Material + Mermaid) e funcional | Planejado |
-| `agente-devsecops` | DevSecOps | Gerenciar contêineres, infraestrutura, CI/CD, automação, segurança e cloud | Pipelines, SAST/SCA, imagens Docker verificadas, proteção de segredos e testes de segurança | Planejado |
+| `agente-devsecops` | DevSecOps | Gerenciar contêineres, infraestrutura, CI/CD, automação, segurança e cloud | Pipelines, SAST/SCA, imagens Docker verificadas, proteção de segredos e testes de segurança | **Ativo** |
 
 Detalhes de stack, entradas/saídas, matriz de permissões e fluxo de colaboração: [docs/agents/catalogo-agentes.md](docs/agents/catalogo-agentes.md).
 
@@ -43,12 +43,13 @@ Detalhes de stack, entradas/saídas, matriz de permissões e fluxo de colaboraç
   - `handoff/` — handoffs de arquitetura para desenvolvimento
 - `docs/qa/` — relatórios de testes, evidências e cobertura (`agente-qa`).
 - `docs/review/` — relatórios de revisão e listas de correções (`agente-review`).
+- `docs/security/` — relatórios de auditoria, SAST/SCA e segurança (`agente-devsecops`).
 - `docs/functional/` — documentação funcional e consolidação MkDocs Material (`agente-doc`).
 
-### Áreas Reservadas para Implementação e Operação (Futuras Ondas)
-- `apps/` e `packages/` — reservadas para o monorepo **Turborepo** (`agente-dev-back`, `agente-dev-front`, `agente-orc`).
-- `infra/` — reservada para Docker, Docker Compose e Terraform (`agente-devsecops`).
-- `.github/workflows/` — reservada para pipelines de CI/CD e segurança (`agente-devsecops`, `agente-orc`).
+### Áreas de Implementação e Operação
+- `apps/` e `packages/` — reservadas para o monorepo **Turborepo** (Onda 2: `agente-dev-back`, `agente-dev-front`, `agente-orc`).
+- `infra/` — Docker Compose local (`infra/docker/`) e estrutura Terraform (`infra/terraform/`) (`agente-devsecops`).
+- `.github/workflows/` — pipelines de governança, CI/CD e segurança (`agente-devsecops`, `agente-orc`).
 
 ---
 

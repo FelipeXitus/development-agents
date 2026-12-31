@@ -1,0 +1,33 @@
+# Ambiente local de desenvolvimento (Onda 1 — agente-devsecops)
+# Uso:
+#   1. Copie .env.example na raiz para .env e defina valores locais.
+#   2. Execute: docker compose --env-file .env -f infra/docker/docker-compose.local.yml up -d
+
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    container_name: dev-agents-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-app_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-app_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - dev_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-app_user} -d $${POSTGRES_DB:-app_dev}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data:
+
+networks:
+  dev_net:
+    driver: bridge
