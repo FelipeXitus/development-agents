@@ -14,8 +14,8 @@ O **`agente-arquiteto`** é o piloto ativo que define o padrão estrutural (*Pro
 | `agente-orc` | Orquestrador | Coordenar o trabalho de todos os outros agentes | Planejamento, delegação, coordenação, validação e rastreabilidade | **Ativo** |
 | `agente-dev-back` | Desenvolvedor Backend | Desenvolver e implementar funcionalidades backend (NestJS/Prisma/TS) | Código-fonte backend e testes unitários iniciais | **Ativo** |
 | `agente-dev-front` | Desenvolvedor Frontend | Desenvolver e implementar frontends com React e interface | Código-fonte frontend | **Ativo** |
-| `agente-qa` | Engenheiro de QA | Criar e executar testes de API, integração e E2E para identificar defeitos | Relatório de testes e cobertura | Planejado |
-| `agente-review` | Revisor de Código | Avaliar qualidade, segurança e padrões dos códigos | Relatório de revisão e correções solicitadas | Planejado |
+| `agente-qa` | Engenheiro de QA | Criar e executar testes de API, integração e E2E para identificar defeitos | Relatório de testes e cobertura | **Ativo** |
+| `agente-review` | Revisor de Código | Avaliar qualidade, segurança e padrões dos códigos | Relatório de revisão e correções solicitadas | **Ativo** |
 | `agente-doc` | Documentador | Consolidar documentação técnica publicada e documentação funcional | Documentação técnica (MkDocs Material + Mermaid) e funcional | Planejado |
 | `agente-devsecops` | DevSecOps | Gerenciar contêineres, infraestrutura, CI/CD, automação, segurança e cloud | Pipelines, SAST/SCA, imagens Docker verificadas, proteção de segredos e testes de segurança | **Ativo** |
 

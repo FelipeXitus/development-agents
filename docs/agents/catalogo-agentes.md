@@ -12,8 +12,8 @@ Este documento centraliza o desenho dos **8 agentes especializados** do reposit�
 | 2 | `agente-orc` | Agente Orquestrador | **Ativo** | `docs/orchestration/`, configuração de coordenação |
 | 3 | `agente-dev-back` | Agente Desenvolvedor Backend | **Ativo** | `apps/api/` (ou backend no monorepo), `packages/` compartilhados |
 | 4 | `agente-dev-front` | Agente Desenvolvedor Frontend | **Ativo** | `apps/web/` (ou frontend no monorepo), `packages/` compartilhados |
-| 5 | `agente-qa` | Agente QA | Planejado | Suítes de teste (integração/API/E2E) e `docs/qa/` |
-| 6 | `agente-review` | Agente Revisor | Planejado | `docs/review/` (somente leitura em código) |
+| 5 | `agente-qa` | Agente QA | **Ativo** | Suítes de teste (integração/API/E2E) e `docs/qa/` |
+| 6 | `agente-review` | Agente Revisor | **Ativo** | `docs/review/` (somente leitura em código) |
 | 7 | `agente-doc` | Agente Documentador | Planejado | `docs/functional/`, configuração e build MkDocs Material |
 | 8 | `agente-devsecops` | Agente DevSecOps | **Ativo** | `infra/`, `Dockerfile*`, `docker-compose*`, `.github/workflows/`, `docs/security/` |
 
@@ -81,19 +81,21 @@ flowchart LR
 
 ---
 
-### 3.4 `agente-qa` — Agente QA *(Planejado)*
+### 3.4 `agente-qa` — Agente QA *(Ativo)*
 - **Responsabilidade:** criar e executar testes para garantir o funcionamento das APIs e interfaces e identificar defeitos.
 - **Entregáveis:** relatório de testes e cobertura.
 - **Stack:** Vitest, React Testing Library, MSW, `jest-dom`, Jest, Playwright, Newman.
+- **Skill ativa:** [.agents/skills/agente-qa/SKILL.md](../../.agents/skills/agente-qa/SKILL.md)
 - **Entradas:** código implementado (`agente-dev-back`, `agente-dev-front`), contratos de API, especificação técnica e critérios de aceite.
 - **Saídas:** suítes automatizadas (unit/componente/API/E2E) e relatórios em `docs/qa/`.
 
 ---
 
-### 3.5 `agente-review` — Agente Revisor *(Planejado)*
+### 3.5 `agente-review` — Agente Revisor *(Ativo)*
 - **Responsabilidade:** avaliar qualidade, segurança, aderência arquitetural e padrões dos códigos produzidos.
 - **Entregáveis:** relatório de revisão e lista priorizada de correções solicitadas.
 - **Stack:** Serena, Context7, ESLint, SonarQube Community Build.
+- **Skill ativa:** [.agents/skills/agente-review/SKILL.md](../../.agents/skills/agente-review/SKILL.md)
 - **Entradas:** pull requests / diffs de código, especificação técnica, ADRs e resultados de análise estática.
 - **Saídas:** relatório estruturado em `docs/review/` (classificando achados por severidade: Bloqueante, Alto, Médio, Baixo) sem editar código de produção diretamente.
 
@@ -137,7 +139,7 @@ Para minimizar retrabalho e validar integrações incrementalmente:
 | **Onda 0 (Concluída)** | `agente-arquiteto` (Piloto) | Validar padrão Antigravity (`.agents/`, *Progressive Disclosure*, templates, validação local) |
 | **Onda 1 (Concluída)** | `agente-orc` + `agente-devsecops` (base local/CI) | Estabelecer orquestração, blueprint Turborepo, Docker Compose local e CI inicial |
 | **Onda 2 (Concluída)** | `agente-dev-back` + `agente-dev-front` | Skills de implementação backend (NestJS/Prisma) e frontend (React/Vite/shadcn/ui) ativas com Memória Nível 2 e scripts de verificação |
-| **Onda 3 (Qualidade & Segurança)** | `agente-qa` + `agente-review` + `agente-devsecops` (hardening/cloud) | Automatizar testes, cobertura, revisão com ESLint/SonarQube, SAST/SCA e evolução para Cloud/Terraform |
+| **Onda 3 (Concluída)** | `agente-qa` + `agente-review` | Skills de QA (Vitest/RTL/MSW/Jest/Playwright/Newman) e Review somente leitura (Serena/Context7/ESLint/SonarQube) ativas com Memória Nível 2 e scripts de verificação |
 | **Onda 4 (Consolidação)** | `agente-doc` | Publicar documentação técnica e funcional consolidada em MkDocs Material + Mermaid |
 
 ---
