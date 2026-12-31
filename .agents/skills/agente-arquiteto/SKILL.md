@@ -31,6 +31,7 @@ description: >-
 ## 3. Referências e Ferramentas
 
 Consulte sob demanda conforme a etapa executada:
+- **Memória especializada (`agente-arquiteto` — Nível 2):** [agent-memory.md](./references/agent-memory.md)
 - **Serena MCP & Context7 MCP:** [mcp-playbook.md](./references/mcp-playbook.md)
 - **Modelagem e validação Structurizr DSL:** [structurizr-guide.md](./references/structurizr-guide.md)
 - **Padrões de diagramas Mermaid:** [mermaid-guide.md](./references/mermaid-guide.md)

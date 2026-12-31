@@ -33,7 +33,10 @@ $requiredDocs = @(
     ".agents\rules\arquitetura.md",
     ".agents\rules\governanca-multiagente.md",
     "docs\agents\catalogo-agentes.md",
-    "docs\agents\protocolo-handoff.md"
+    "docs\agents\protocolo-handoff.md",
+    "docs\agents\estrategia-contexto-memoria-rag.md",
+    "docs\memory\global-memory.md",
+    "docs\memory\decisions-log.md"
 )
 $missingDocs = @()
 foreach ($rel in $requiredDocs) {
@@ -55,7 +58,7 @@ $docFiles = @()
 if (Test-Path -LiteralPath (Join-Path $RepoRoot "AGENTS.md")) {
     $docFiles += Get-Item -LiteralPath (Join-Path $RepoRoot "AGENTS.md")
 }
-foreach ($folder in @(".agents\rules", ".agents\skills", "docs\agents", "docs\orchestration")) {
+foreach ($folder in @(".agents\rules", ".agents\skills", "docs\agents", "docs\memory", "docs\orchestration")) {
     $full = Join-Path $RepoRoot $folder
     if (Test-Path -LiteralPath $full) {
         $docFiles += Get-ChildItem -Path $full -Recurse -Filter "*.md" | Where-Object {

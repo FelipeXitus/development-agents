@@ -205,4 +205,5 @@ read_only_memory_patterns: []
 # To access ignored memory files, use the read_file tool on the raw file path.
 # Extends the list from the global configuration, merging the two lists.
 # Example: ["_archive/.*", "_episodes/.*"]
-ignored_memory_patterns: []
+ignored_memory_patterns:
+  - "_archive/.*"

@@ -29,10 +29,16 @@ jobs:
           test -f .agents/rules/governanca-multiagente.md
           test -f docs/agents/catalogo-agentes.md
           test -f docs/agents/protocolo-handoff.md
+          test -f docs/agents/estrategia-contexto-memoria-rag.md
+          test -f docs/memory/global-memory.md
+          test -f docs/memory/decisions-log.md
           test -f .agents/skills/agente-arquiteto/SKILL.md
+          test -f .agents/skills/agente-arquiteto/references/agent-memory.md
           test -f .agents/skills/agente-orc/SKILL.md
+          test -f .agents/skills/agente-orc/references/agent-memory.md
           test -f .agents/skills/agente-devsecops/SKILL.md
-          echo "Governanca e skills da Onda 0 + Onda 1 verificadas."
+          test -f .agents/skills/agente-devsecops/references/agent-memory.md
+          echo "Governanca, 3 niveis de memoria e skills da Onda 0 + Onda 1 verificadas."
 
       - name: Verificar ausência de arquivos .env sensíveis rastreados
         run: |

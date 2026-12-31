@@ -26,6 +26,7 @@ description: >-
 ## 3. Referências, Templates e Scripts
 
 Carregar sob demanda conforme a etapa:
+- **Memória especializada (Nível 2):** `./references/agent-memory.md`
 - **Playbook de ferramentas/MCPs:** `./references/tooling-guide.md`
 - **Padrões técnicos da stack:** `./references/standards.md`
 - **Templates de saída:** `./resources/templates/`

@@ -1,6 +1,30 @@
 # Playbook de Orquestração Multiagente
 
-## 1. Regras de Sequenciamento e Paralelismo Seguro
+## 1. Matriz de Delegação Inteligente (Acionar Somente Agentes Necessários)
+
+Antes de acionar múltiplos agentes, classifique a demanda e execute apenas o subconjunto mínimo:
+
+| Tipo de Demanda | Agentes Acionados | Agentes Dispensados |
+| --- | --- | --- |
+| **Nova funcionalidade ponta a ponta (com impacto arquitetural)** | `agente-arquiteto` → `agente-dev-back` + `agente-dev-front` → `agente-qa` + `agente-review` → `agente-doc` | `agente-devsecops` (salvo novo serviço/variável/porta) |
+| **Nova feature backend sem mudança arquitetural** | `agente-dev-back` → `agente-qa` + `agente-review` → `agente-doc` (se mudar API pública) | `agente-arquiteto`, `agente-dev-front`, `agente-devsecops` |
+| **Ajuste isolado de UI/Frontend (contrato inalterado)** | `agente-dev-front` → `agente-qa` + `agente-review` | `agente-arquiteto`, `agente-dev-back`, `agente-devsecops` |
+| **Correção de bug isolado em API/serviço** | `agente-dev-back` → `agente-qa` → `agente-review` | `agente-arquiteto`, `agente-dev-front`, `agente-doc`, `agente-devsecops` |
+| **Ajuste de pipeline, Docker, segurança ou Terraform** | `agente-devsecops` → `agente-review` (se houver script/código) | `agente-arquiteto`, `agente-dev-back`, `agente-dev-front`, `agente-qa` |
+| **Atualização exclusivamente documental** | `agente-doc` (ou `agente-arquiteto` para C4/ADRs) | `agente-dev-back`, `agente-dev-front`, `agente-qa`, `agente-devsecops` |
+| **Definição arquitetural / ADR / C4** | `agente-arquiteto` | Todos os demais até aprovação/handoff |
+
+## 2. Contexto Mínimo e Ciclo de Vida da Memória de Tarefa (Nível 3)
+
+1. Antes de delegar, criar a Memória Nível 3 em `docs/memory/tasks/active/` com `scripts/memory-manager.ps1 -Action create`.
+2. Usar `scripts/retrieve-context.ps1` (RAG local) para localizar **apenas** os trechos e arquivos exatos a incluir em **Arquivos Relevantes** e **Resumo das Decisões Anteriores**.
+3. Não colar históricos completos ou documentos extensos no handoff — referenciar caminhos e linhas.
+4. Ao concluir a tarefa:
+   - Se tiver valor histórico de auditoria → `memory-manager.ps1 -Action archive -TaskId ...`
+   - Se for tarefa efêmera/corriqueira → `memory-manager.ps1 -Action discard -TaskId ...`
+   - Registrar decisões estruturais ou marcos em `docs/memory/decisions-log.md`.
+
+## 3. Regras de Sequenciamento e Paralelismo Seguro
 
 ### Fluxo Padrão de Entrega
 1. **Arquitetura (`agente-arquiteto`):** requisitos → especificação técnica, `workspace.dsl`, diagramas Mermaid e ADRs.

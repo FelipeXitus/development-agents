@@ -1,0 +1,178 @@
+[CmdletBinding()]
+param(
+    [ValidateSet("create", "archive", "discard", "audit")]
+    [string]$Action = "audit",
+
+    [string]$TaskId,
+
+    [string]$Title = "Tarefa",
+
+    [string]$Agent = "agente-orc",
+
+    [string]$RepoRoot = (Get-Location).Path
+)
+
+$ErrorActionPreference = "Stop"
+
+$activeDir = Join-Path $RepoRoot "docs\memory\tasks\active"
+$archiveDir = Join-Path $RepoRoot "docs\memory\tasks\archive"
+$templatePath = Join-Path $RepoRoot ".agents\templates\skill-blueprint\task-memory.template.md"
+
+function Get-Slug {
+    param([string]$Text)
+    $s = $Text.ToLowerInvariant()
+    $s = [regex]::Replace($s, '[^a-z0-9]+', '-')
+    return $s.Trim('-')
+}
+
+function Normalize-TaskId {
+    param([string]$Id)
+    if ($Id -match '^TASK-') { return $Id.ToUpperInvariant() }
+    return "TASK-$($Id.ToUpperInvariant())"
+}
+
+switch ($Action) {
+    "create" {
+        if ([string]::IsNullOrWhiteSpace($TaskId)) {
+            Write-Error "Informe -TaskId (ex.: 001 ou TASK-001)."
+            exit 1
+        }
+        if (-not (Test-Path -LiteralPath $templatePath)) {
+            Write-Error "Template nao encontrado em: $templatePath"
+            exit 1
+        }
+        New-Item -ItemType Directory -Path $activeDir -Force | Out-Null
+        $normId = Normalize-TaskId $TaskId
+        $slug = Get-Slug $Title
+        if ([string]::IsNullOrWhiteSpace($slug)) { $slug = "tarefa" }
+        $fileName = "$normId-$slug.md"
+        $destPath = Join-Path $activeDir $fileName
+        if (Test-Path -LiteralPath $destPath) {
+            Write-Error "Memoria de tarefa ja existe: $destPath"
+            exit 1
+        }
+        $today = Get-Date -Format "yyyy-MM-dd"
+        $content = Get-Content -LiteralPath $templatePath -Raw
+        $content = $content.Replace("TASK-<ID>: <Título Curto da Tarefa>", "${normId}: ${Title}")
+        $content = $content.Replace("Ativa | Arquivada", "Ativa")
+        $content = $content.Replace("AAAA-MM-DD", $today)
+        $content = $content.Replace("<agente>", $Agent)
+        $content = $content.Replace("TASK-<ID>", $normId)
+        Set-Content -LiteralPath $destPath -Value $content -Encoding UTF8
+        Write-Host "[OK] Memoria de tarefa (Nivel 3) criada: docs/memory/tasks/active/$fileName"
+        exit 0
+    }
+
+    "archive" {
+        if ([string]::IsNullOrWhiteSpace($TaskId)) {
+            Write-Error "Informe -TaskId para arquivar."
+            exit 1
+        }
+        $normId = Normalize-TaskId $TaskId
+        $match = Get-ChildItem -Path $activeDir -Filter "$normId*.md" -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $match) {
+            Write-Error "Nenhuma memoria ativa encontrada para $normId em $activeDir"
+            exit 1
+        }
+        New-Item -ItemType Directory -Path $archiveDir -Force | Out-Null
+        $today = Get-Date -Format "yyyy-MM-dd"
+        $content = Get-Content -LiteralPath $match.FullName -Raw
+        $content = [regex]::Replace($content, '(?m)^\- \*\*Status:\*\* .*$', "- **Status:** Arquivada ($today)")
+        $destPath = Join-Path $archiveDir $match.Name
+        Set-Content -LiteralPath $destPath -Value $content -Encoding UTF8
+        Remove-Item -LiteralPath $match.FullName -Force
+        Write-Host "[OK] Memoria de tarefa arquivada: docs/memory/tasks/archive/$($match.Name)"
+        exit 0
+    }
+
+    "discard" {
+        if ([string]::IsNullOrWhiteSpace($TaskId)) {
+            Write-Error "Informe -TaskId para descartar."
+            exit 1
+        }
+        $normId = Normalize-TaskId $TaskId
+        $match = Get-ChildItem -Path $activeDir -Filter "$normId*.md" -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $match) {
+            Write-Error "Nenhuma memoria ativa encontrada para $normId em $activeDir"
+            exit 1
+        }
+        Remove-Item -LiteralPath $match.FullName -Force
+        Write-Host "[OK] Memoria de tarefa efemera descartada: $($match.Name)"
+        exit 0
+    }
+
+    "audit" {
+        Write-Host "=== Auditoria de Memoria (3 Niveis) ==="
+        $failed = $false
+
+        # Nivel 1 — Memoria Global
+        $globalMem = Join-Path $RepoRoot "docs\memory\global-memory.md"
+        $decisionsLog = Join-Path $RepoRoot "docs\memory\decisions-log.md"
+        $serenaMem = Join-Path $RepoRoot ".serena\memories\global_context.md"
+
+        if (Test-Path -LiteralPath $globalMem) {
+            $lines = (Get-Content -LiteralPath $globalMem).Count
+            $warn = if ($lines -gt 160) { " [WARN: excede 160 linhas — revisar contexto minimo]" } else { "" }
+            Write-Host "[OK]   Nivel 1 (Global): docs/memory/global-memory.md ($lines linhas)$warn"
+        } else {
+            Write-Host "[FAIL] Nivel 1 (Global) ausente: docs/memory/global-memory.md"
+            $failed = $true
+        }
+
+        if (Test-Path -LiteralPath $decisionsLog) {
+            Write-Host "[OK]   Nivel 1 (Log Persistente): docs/memory/decisions-log.md"
+        } else {
+            Write-Host "[FAIL] Log persistente ausente: docs/memory/decisions-log.md"
+            $failed = $true
+        }
+
+        if (Test-Path -LiteralPath $serenaMem) {
+            Write-Host "[OK]   Nivel 1 (Espelho Serena): .serena/memories/global_context.md"
+        } else {
+            Write-Host "[WARN] Espelho Serena ausente: .serena/memories/global_context.md"
+        }
+
+        # Nivel 2 — Memoria Especializada por skill ativa
+        $skillsDir = Join-Path $RepoRoot ".agents\skills"
+        $skills = Get-ChildItem -Path $skillsDir -Directory -ErrorAction SilentlyContinue | Where-Object {
+            Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md")
+        }
+        Write-Host ""
+        Write-Host "Nivel 2 (Especializada por Agente Ativo):"
+        foreach ($s in $skills) {
+            $am = Join-Path $s.FullName "references\agent-memory.md"
+            if (Test-Path -LiteralPath $am) {
+                $cnt = (Get-Content -LiteralPath $am).Count
+                Write-Host "  [OK]   $($s.Name): references/agent-memory.md ($cnt linhas)"
+            } else {
+                Write-Host "  [FAIL] $($s.Name): references/agent-memory.md AUSENTE"
+                $failed = $true
+            }
+        }
+
+        # Nivel 3 — Memoria de Tarefa (Ativas vs Arquivadas)
+        $activeTasks = if (Test-Path -LiteralPath $activeDir) {
+            Get-ChildItem -Path $activeDir -Filter "*.md" -ErrorAction SilentlyContinue
+        } else { @() }
+        $archivedTasks = if (Test-Path -LiteralPath $archiveDir) {
+            Get-ChildItem -Path $archiveDir -Filter "*.md" -ErrorAction SilentlyContinue
+        } else { @() }
+
+        Write-Host ""
+        Write-Host "Nivel 3 (Memoria de Tarefa):"
+        Write-Host "  [INFO] Tarefas ativas    : $($activeTasks.Count)"
+        Write-Host "  [INFO] Tarefas arquivadas: $($archivedTasks.Count)"
+        if ($activeTasks.Count -gt 3) {
+            Write-Host "  [WARN] Mais de 3 memorias de tarefa ativas; arquive ou descarte tarefas concluidas."
+        }
+        Write-Host ""
+
+        if ($failed) {
+            Write-Host "Resultado final Memoria: FALHOU"
+            exit 1
+        } else {
+            Write-Host "Resultado final Memoria: VALIDADO"
+            exit 0
+        }
+    }
+}

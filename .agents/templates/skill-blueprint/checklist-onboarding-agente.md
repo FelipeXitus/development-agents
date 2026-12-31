@@ -13,7 +13,8 @@ Use este checklist para promover um agente planejado (`docs/agents/catalogo-agen
 - [ ] Diretório criado apenas quando a skill estiver pronta para uso (evitar stubs incompletos).
 - [ ] `SKILL.md` baseado em `.agents/templates/skill-blueprint/SKILL.template.md` (~100–250 linhas, *Progressive Disclosure*).
 - [ ] Frontmatter YAML com `name` (lowercase, hifenizado) e `description` clara com gatilhos de ativação.
-- [ ] Subdiretório `references/` criado para guias extensos da stack e políticas de MCPs.
+- [ ] Subdiretório `references/` criado com `agent-memory.md` (Memória Nível 2 baseada em `agent-memory.template.md`), guias da stack e políticas de MCPs.
+- [ ] Aderência às 7 estratégias de otimização (`docs/agents/estrategia-contexto-memoria-rag.md`) verificada (contexto mínimo, especialização, memória Nível 2/3 e scripts determinísticos).
 - [ ] Subdiretório `resources/templates/` criado para templates dos entregáveis do agente.
 - [ ] Subdiretório `scripts/` criado para validações locais determinísticas (quando aplicável).
 

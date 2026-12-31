@@ -25,6 +25,12 @@ description: Regras permanentes de governança, fronteiras e handoff para a plat
 - Seguir obrigatoriamente o modelo *Progressive Disclosure* do piloto `agente-arquiteto` (ver `.agents/templates/skill-blueprint/`): `SKILL.md` conciso + `references/`, `resources/templates/` e `scripts/` sob demanda.
 - Manter cada regra `always_on` curta e sem sobreposição com o conteúdo das skills.
 
+## Contexto Mínimo, Memória em 3 Níveis e Delegação Inteligente
+
+- **Contexto mínimo:** carregar apenas arquivos e trechos relevantes; evitar histórico bruto em handoffs (usar `retrieve-context.ps1`, Context7 e Serena sob demanda).
+- **3 níveis de memória:** Nível 1 global (`docs/memory/global-memory.md`), Nível 2 especializada (`.agents/skills/<agente>/references/agent-memory.md`) e Nível 3 de tarefa (`docs/memory/tasks/active/`, obrigatoriamente arquivada ou descartada após conclusão via `memory-manager.ps1`).
+- **Delegação inteligente:** acionar somente os agentes estritamente necessários para a demanda.
+
 ## Integridade e Segurança
 
 - Nunca declarar validações (Structurizr, ESLint, testes, SonarQube, `npm audit`, pipelines) sem execução real da ferramenta.

@@ -35,6 +35,7 @@ description: >-
 ## 3. Referências e Ferramentas
 
 Consulte sob demanda conforme a atividade:
+- **Memória especializada (`agente-devsecops` — Nível 2):** [agent-memory.md](./references/agent-memory.md)
 - **Contêineres Docker e Compose local:** [containers-and-compose.md](./references/containers-and-compose.md)
 - **Pipelines GitHub Actions, SAST, SCA e segredos:** [cicd-and-security-gates.md](./references/cicd-and-security-gates.md)
 - **Terraform e evolução para Cloud:** [terraform-and-cloud.md](./references/terraform-and-cloud.md)

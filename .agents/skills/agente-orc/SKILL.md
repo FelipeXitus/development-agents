@@ -32,11 +32,13 @@ description: >-
 ## 3. Referências e Ferramentas
 
 Consulte sob demanda conforme a etapa:
-- **Playbook de coordenação e loops de correção:** [orchestration-playbook.md](./references/orchestration-playbook.md)
+- **Playbook de coordenação, delegação inteligente e loops:** [orchestration-playbook.md](./references/orchestration-playbook.md)
+- **Memória especializada (`agente-orc` — Nível 2):** [agent-memory.md](./references/agent-memory.md)
+- **Estratégia de contexto mínimo, 3 níveis de memória e RAG:** [estrategia-contexto-memoria-rag.md](../../../docs/agents/estrategia-contexto-memoria-rag.md)
 - **Guia de Turborepo, GitHub Actions e MCP:** [turborepo-and-ci-guide.md](./references/turborepo-and-ci-guide.md)
 - **Catálogo de agentes e matriz de papéis:** [catalogo-agentes.md](../../../docs/agents/catalogo-agentes.md)
 - **Protocolo formal de handoff:** [protocolo-handoff.md](../../../docs/agents/protocolo-handoff.md)
-- **Script de verificação local:** [check-orchestration.ps1](./scripts/check-orchestration.ps1)
+- **Scripts determinísticos locais:** [check-orchestration.ps1](./scripts/check-orchestration.ps1), [memory-manager.ps1](./scripts/memory-manager.ps1), [retrieve-context.ps1](./scripts/retrieve-context.ps1)
 
 ## 4. Fluxo de Execução
 
@@ -50,9 +52,10 @@ Consulte sob demanda conforme a etapa:
 2. Definir ordem sequencial obrigatória e oportunidades de paralelismo seguro conforme [orchestration-playbook.md](./references/orchestration-playbook.md).
 3. Inicializar a matriz em `docs/orchestration/TRACE-<id>-<slug>.md` ligando `REQ/RF/RNF` aos entregáveis esperados.
 
-### Etapa 3 — Delegação Estruturada
-1. Gerar handoff em `docs/orchestration/handoffs/` para cada transição com escopo, entradas exatas, restrições e critérios de aceite (*Definition of Done*).
-2. Verificar o gate de entrada correspondente em [protocolo-handoff.md](../../../docs/agents/protocolo-handoff.md) antes de marcar o handoff como `Pronto para Execução`.
+### Etapa 3 — Delegação Estruturada e Contexto Mínimo
+1. Aplicar a matriz de delegação inteligente em [orchestration-playbook.md](./references/orchestration-playbook.md) para acionar **somente** os agentes necessários.
+2. Criar a Memória de Tarefa (Nível 3) via `memory-manager.ps1 -Action create` e usar `retrieve-context.ps1` para selecionar apenas os arquivos e trechos estritamente relevantes.
+3. Gerar handoff em `docs/orchestration/handoffs/` com escopo, entradas exatas, restrições e critérios de aceite (*Definition of Done*), verificando o gate em [protocolo-handoff.md](../../../docs/agents/protocolo-handoff.md).
 
 ### Etapa 4 — Coordenação e Gestão de Loops (`qa` / `review` / `devsecops`)
 1. Ao receber devolução (`Reprovado` ou `Bloqueado`) de `agente-qa`, `agente-review` ou `agente-devsecops`:
@@ -60,13 +63,15 @@ Consulte sob demanda conforme a etapa:
    - Abrir handoff de correção direcionado ao agente responsável, preservando rastreabilidade.
    - Reexigir validação completa do gate antes de avançar.
 
-### Etapa 5 — Validação Consolidada (Obrigatória)
-1. Executar o script de auditoria de orquestração:
+### Etapa 5 — Validação Consolidada e Higiene de Memória (Obrigatória)
+1. Executar os scripts de auditoria local:
    ```powershell
    powershell -ExecutionPolicy Bypass -File ".agents/skills/agente-orc/scripts/check-orchestration.ps1"
+   powershell -ExecutionPolicy Bypass -File ".agents/skills/agente-orc/scripts/memory-manager.ps1" -Action audit
    ```
-2. Quando o monorepo Turborepo estiver ativo, verificar execução dos pipelines (`lint`, `typecheck`, `test`, `build`) e status dos workflows do GitHub Actions.
-3. Classificar cada verificação como `Validado`, `Falhou`, `Pendente` ou `Não aplicável`.
+2. Arquivar ou descartar a Memória de Tarefa (Nível 3) concluída e registrar decisões/marcos em `docs/memory/decisions-log.md`.
+3. Quando o monorepo Turborepo estiver ativo, verificar execução dos pipelines (`lint`, `typecheck`, `test`, `build`) e status dos workflows do GitHub Actions.
+4. Classificar cada verificação como `Validado`, `Falhou`, `Pendente` ou `Não aplicável`.
 
 ### Etapa 6 — Consolidação e Entrega
 Apresentar relatório executivo objetivo contendo:

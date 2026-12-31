@@ -1,0 +1,11 @@
+# Registro Persistente de Decisões e Resultados
+
+Log compacto e cronológico das decisões estruturais e validações consolidadas entre sessões/ondas.
+**Regra:** manter entradas breves (1 linha por marco) apontando para o artefato completo.
+
+| Data | Onda / Escopo | Decisão ou Marco Validado | Evidência / Artefato | Status |
+| --- | --- | --- | --- | --- |
+| 2026-12-31 | Onda 0 (Piloto) | `agente-arquiteto` migrado para `.agents/skills/` com *Progressive Disclosure* e wrapper local `structurizr.ps1` (Java 26 + Structurizr `2026.10.26`) | `.agents/skills/agente-arquiteto/SKILL.md`, `docs/architecture/diagrams/c4/workspace.dsl` | Validado |
+| 2026-12-31 | Governança | Catálogo de 8 agentes, regra `governanca-multiagente.md`, protocolo de handoff e blueprint em `.agents/templates/skill-blueprint/` | `AGENTS.md`, `docs/agents/catalogo-agentes.md`, `docs/agents/protocolo-handoff.md` | Validado |
+| 2026-12-31 | Onda 1 | Skills `agente-orc` e `agente-devsecops` ativadas; CI `ci-governance.yml`, `docker-compose.local.yml` (validado) e blueprint Turborepo criados | `.github/workflows/ci-governance.yml`, `infra/docker/docker-compose.local.yml`, `docs/orchestration/monorepo-blueprint.md` | Validado |
+| 2026-12-31 | Otimização Pré-Onda 2 | Arquitetura de 3 níveis de memória (Global, Especializada, Tarefa), protocolo de contexto mínimo, delegação inteligente e RAG em 3 camadas implementados | `docs/agents/estrategia-contexto-memoria-rag.md`, `docs/memory/global-memory.md`, `memory-manager.ps1`, `retrieve-context.ps1` | Validado |
