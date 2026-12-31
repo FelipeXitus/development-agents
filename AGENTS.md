@@ -12,8 +12,8 @@ O **`agente-arquiteto`** é o piloto ativo que define o padrão estrutural (*Pro
 | --- | --- | --- | --- | --- |
 | `agente-arquiteto` | Arquiteto de Software | Interpretar requisitos e definir arquitetura | Especificação técnica, diagramas (C4 DSL + Mermaid) e ADRs | **Ativo (Piloto)** |
 | `agente-orc` | Orquestrador | Coordenar o trabalho de todos os outros agentes | Planejamento, delegação, coordenação, validação e rastreabilidade | **Ativo** |
-| `agente-dev-back` | Desenvolvedor Backend | Desenvolver e implementar funcionalidades backend (NestJS/Prisma/TS) | Código-fonte backend e testes unitários iniciais | Planejado |
-| `agente-dev-front` | Desenvolvedor Frontend | Desenvolver e implementar frontends com React e interface | Código-fonte frontend | Planejado |
+| `agente-dev-back` | Desenvolvedor Backend | Desenvolver e implementar funcionalidades backend (NestJS/Prisma/TS) | Código-fonte backend e testes unitários iniciais | **Ativo** |
+| `agente-dev-front` | Desenvolvedor Frontend | Desenvolver e implementar frontends com React e interface | Código-fonte frontend | **Ativo** |
 | `agente-qa` | Engenheiro de QA | Criar e executar testes de API, integração e E2E para identificar defeitos | Relatório de testes e cobertura | Planejado |
 | `agente-review` | Revisor de Código | Avaliar qualidade, segurança e padrões dos códigos | Relatório de revisão e correções solicitadas | Planejado |
 | `agente-doc` | Documentador | Consolidar documentação técnica publicada e documentação funcional | Documentação técnica (MkDocs Material + Mermaid) e funcional | Planejado |

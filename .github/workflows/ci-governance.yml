@@ -38,7 +38,11 @@ jobs:
           test -f .agents/skills/agente-orc/references/agent-memory.md
           test -f .agents/skills/agente-devsecops/SKILL.md
           test -f .agents/skills/agente-devsecops/references/agent-memory.md
-          echo "Governanca, 3 niveis de memoria e skills da Onda 0 + Onda 1 verificadas."
+          test -f .agents/skills/agente-dev-back/SKILL.md
+          test -f .agents/skills/agente-dev-back/references/agent-memory.md
+          test -f .agents/skills/agente-dev-front/SKILL.md
+          test -f .agents/skills/agente-dev-front/references/agent-memory.md
+          echo "Governanca, 3 niveis de memoria e skills das Ondas 0, 1 e 2 verificadas."
 
       - name: Verificar ausência de arquivos .env sensíveis rastreados
         run: |

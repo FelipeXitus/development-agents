@@ -10,8 +10,8 @@ Este documento centraliza o desenho dos **8 agentes especializados** do reposit�
 | --- | --- | --- | --- | --- |
 | 1 | `agente-arquiteto` | Agente Arquiteto | **Ativo (Piloto)** | `docs/architecture/` |
 | 2 | `agente-orc` | Agente Orquestrador | **Ativo** | `docs/orchestration/`, configuração de coordenação |
-| 3 | `agente-dev-back` | Agente Desenvolvedor Backend | Planejado | `apps/api/` (ou backend no monorepo), `packages/` compartilhados |
-| 4 | `agente-dev-front` | Agente Desenvolvedor Frontend | Planejado | `apps/web/` (ou frontend no monorepo), `packages/` compartilhados |
+| 3 | `agente-dev-back` | Agente Desenvolvedor Backend | **Ativo** | `apps/api/` (ou backend no monorepo), `packages/` compartilhados |
+| 4 | `agente-dev-front` | Agente Desenvolvedor Frontend | **Ativo** | `apps/web/` (ou frontend no monorepo), `packages/` compartilhados |
 | 5 | `agente-qa` | Agente QA | Planejado | Suítes de teste (integração/API/E2E) e `docs/qa/` |
 | 6 | `agente-review` | Agente Revisor | Planejado | `docs/review/` (somente leitura em código) |
 | 7 | `agente-doc` | Agente Documentador | Planejado | `docs/functional/`, configuração e build MkDocs Material |
@@ -61,21 +61,23 @@ flowchart LR
 
 ---
 
-### 3.2 `agente-dev-back` — Agente Desenvolvedor Backend *(Planejado)*
+### 3.2 `agente-dev-back` — Agente Desenvolvedor Backend *(Ativo)*
 - **Responsabilidade:** desenvolver e implementar funcionalidades backend conforme especificação técnica, ADRs e contratos definidos.
 - **Entregáveis:** código-fonte backend e testes unitários iniciais.
 - **Stack:** Serena, Context7, Node.js, NestJS, TypeScript, Prisma, JWT, RBAC, ESLint, Prettier, REST + OpenAPI/Swagger, GraphQL, `class-validator`, `class-transformer`.
+- **Skill ativa:** [.agents/skills/agente-dev-back/SKILL.md](../../.agents/skills/agente-dev-back/SKILL.md)
 - **Entradas:** handoff do `agente-arquiteto` / `agente-orc`, especificação técnica, contratos OpenAPI/GraphQL, schema de dados e ADRs aprovados.
-- **Saídas:** código backend em `apps/<backend>/`, migrações Prisma, testes unitários e evidência de lint/build/testes.
+- **Saídas:** código backend em `apps/api/`, migrações Prisma, testes unitários e evidência de lint/typecheck/build/testes.
 
 ---
 
-### 3.3 `agente-dev-front` — Agente Desenvolvedor Frontend *(Planejado)*
+### 3.3 `agente-dev-front` — Agente Desenvolvedor Frontend *(Ativo)*
 - **Responsabilidade:** desenvolver e implementar interfaces e aplicações frontend com React.
 - **Entregáveis:** código-fonte frontend.
 - **Stack:** Serena, Context7, React, TypeScript, Vite, Tailwind CSS, shadcn/ui, ESLint, Prettier, Zod, React Hook Form.
+- **Skill ativa:** [.agents/skills/agente-dev-front/SKILL.md](../../.agents/skills/agente-dev-front/SKILL.md)
 - **Entradas:** handoff do `agente-arquiteto` / `agente-orc`, contratos de API (OpenAPI/GraphQL), fluxos de usuário e critérios de aceite.
-- **Saídas:** código frontend em `apps/<frontend>/`, validações de formulário (Zod + React Hook Form) e evidência de lint/typecheck/build.
+- **Saídas:** código frontend em `apps/web/`, validações de formulário (Zod + React Hook Form) e evidência de lint/typecheck/build.
 
 ---
 
@@ -134,7 +136,7 @@ Para minimizar retrabalho e validar integrações incrementalmente:
 | --- | --- | --- |
 | **Onda 0 (Concluída)** | `agente-arquiteto` (Piloto) | Validar padrão Antigravity (`.agents/`, *Progressive Disclosure*, templates, validação local) |
 | **Onda 1 (Concluída)** | `agente-orc` + `agente-devsecops` (base local/CI) | Estabelecer orquestração, blueprint Turborepo, Docker Compose local e CI inicial |
-| **Onda 2 (Implementação)** | `agente-dev-back` + `agente-dev-front` | Implementar funcionalidades backend (NestJS/Prisma) e frontend (React/Vite/shadcn/ui) a partir de handoffs arquiteturais |
+| **Onda 2 (Concluída)** | `agente-dev-back` + `agente-dev-front` | Skills de implementação backend (NestJS/Prisma) e frontend (React/Vite/shadcn/ui) ativas com Memória Nível 2 e scripts de verificação |
 | **Onda 3 (Qualidade & Segurança)** | `agente-qa` + `agente-review` + `agente-devsecops` (hardening/cloud) | Automatizar testes, cobertura, revisão com ESLint/SonarQube, SAST/SCA e evolução para Cloud/Terraform |
 | **Onda 4 (Consolidação)** | `agente-doc` | Publicar documentação técnica e funcional consolidada em MkDocs Material + Mermaid |
 
