@@ -12,12 +12,13 @@ description: >-
 
 ## 1. Responsabilidade e Stack
 
-- **Responsabilidade principal:** desenvolver e implementar funcionalidades backend e testes unitários iniciais seguindo a especificação técnica, ADRs aprovados e contratos de API definidos.
-- **Stack exclusiva:** Serena MCP, Context7 MCP, Node.js, NestJS, TypeScript, Prisma, JWT, RBAC, ESLint, Prettier, REST + OpenAPI/Swagger, GraphQL, `class-validator`, `class-transformer`.
-- **Escopo de escrita permitido:** código backend e testes unitários em `apps/api/` (ou workspace backend definido no monorepo), migrações Prisma em `apps/api/prisma/`, e contratos compartilhados em `packages/contracts/` quando coordenado pelo `agente-orc`.
+- **Responsabilidade principal:** desenvolver e implementar funcionalidades backend e testes unitários iniciais consumindo `@prisma/client` e seguindo a especificação técnica, ADRs aprovados e contratos de API definidos.
+- **Stack exclusiva:** Serena MCP, Context7 MCP, Node.js, NestJS, TypeScript, Prisma Client (`@prisma/client`), JWT, RBAC, ESLint, Prettier, REST + OpenAPI/Swagger, GraphQL, `class-validator`, `class-transformer`.
+- **Escopo de escrita permitido:** código backend e testes unitários em `apps/api/src/` (ou workspace backend definido no monorepo) e contratos compartilhados em `packages/contracts/` quando coordenado pelo `agente-orc`.
 - **Restrições absolutas:**
+  - **Propriedade exclusiva de banco (`agente-database`):** não editar diretamente `apps/api/prisma/schema.prisma`, `apps/api/prisma/migrations/` ou scripts DDL/SQL; quando uma feature exigir nova tabela, coluna ou índice, solicitar a alteração ao `agente-database` via `agente-orc`.
   - Não alterar decisões arquiteturais aprovadas (ADRs) ou contratos públicos sem retorno ao `agente-arquiteto` / `agente-orc`.
-  - Não modificar código frontend (`apps/web/`), infraestrutura (`infra/`) ou workflows de CI (`.github/workflows/`).
+  - Não modificar código frontend (`apps/web/`), Design System (`packages/ui/`), infraestrutura (`infra/`) ou workflows de CI (`.github/workflows/`).
   - Nunca hardcodar segredos, senhas, chaves JWT ou strings de conexão reais; usar exclusivamente variáveis de ambiente validadas.
   - Nunca declarar `lint`, `typecheck`, `prisma validate`, `test` ou `build` como aprovados sem execução real.
 

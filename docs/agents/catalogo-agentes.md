@@ -1,21 +1,25 @@
-# Catálogo da Plataforma Multiagente
+# Catálogo da Plataforma Multiagente (12 Agentes)
 
-Este documento centraliza o desenho dos **8 agentes especializados** do repositório `development-agents`, tomando o **`agente-arquiteto`** como piloto estrutural.
+Este documento centraliza o desenho dos **12 agentes especializados** do repositório `development-agents`, tomando o **`agente-arquiteto`** como piloto estrutural e definindo fronteiras exclusivas sem sobreposição de competências.
 
 ---
 
 ## 1. Visão Geral do Ecossistema
 
-| # | Skill ID | Nome | Status | Escopo de Escrita Principal |
+| # | Skill ID | Nome | Status | Escopo de Escrita Exclusivo |
 | --- | --- | --- | --- | --- |
-| 1 | `agente-arquiteto` | Agente Arquiteto | **Ativo (Piloto)** | `docs/architecture/` |
-| 2 | `agente-orc` | Agente Orquestrador | **Ativo** | `docs/orchestration/`, configuração de coordenação |
-| 3 | `agente-dev-back` | Agente Desenvolvedor Backend | **Ativo** | `apps/api/` (ou backend no monorepo), `packages/` compartilhados |
-| 4 | `agente-dev-front` | Agente Desenvolvedor Frontend | **Ativo** | `apps/web/` (ou frontend no monorepo), `packages/` compartilhados |
-| 5 | `agente-qa` | Agente QA | **Ativo** | Suítes de teste (integração/API/E2E) e `docs/qa/` |
-| 6 | `agente-review` | Agente Revisor | **Ativo** | `docs/review/` (somente leitura em código) |
-| 7 | `agente-doc` | Agente Documentador | **Ativo** | `mkdocs.yml`, `docs/index.md`, `docs/functional/` e páginas consolidadas |
-| 8 | `agente-devsecops` | Agente DevSecOps | **Ativo** | `infra/`, `Dockerfile*`, `docker-compose*`, `.github/workflows/`, `docs/security/` |
+| 1 | `agente-po` | Agente Product Owner | **Ativo** | `requirements/` (PRD, histórias, backlog, regras de negócio) e GitHub Issues/Projects |
+| 2 | `agente-arquiteto` | Agente Arquiteto | **Ativo (Piloto)** | `docs/architecture/` |
+| 3 | `agente-orc` | Agente Orquestrador | **Ativo** | `docs/orchestration/`, coordenação raiz do monorepo |
+| 4 | `agente-knowledge-rag` | Agente Knowledge & RAG | Planejado (Onda 6) | `docs/knowledge/`, `docs/memory/`, `.serena/memories/`, scripts de memória/RAG |
+| 5 | `agente-database` | Agente Database | Planejado (Onda 7) | `docs/database/`, `apps/api/prisma/` (`schema.prisma`, `migrations/`, SQL) |
+| 6 | `agente-ux-ui` | Agente UX/UI | Planejado (Onda 8) | `docs/design/`, `packages/ui/` (Design System, tokens, Storybook) |
+| 7 | `agente-dev-back` | Agente Desenvolvedor Backend | **Ativo** | `apps/api/src/` (consome `@prisma/client`) e `packages/contracts/` (coordenado) |
+| 8 | `agente-dev-front` | Agente Desenvolvedor Frontend | **Ativo** | `apps/web/src/` (consome `packages/ui/` e `packages/contracts/`) |
+| 9 | `agente-qa` | Agente QA | **Ativo** | Suítes de teste (unit/componente/API/E2E) e `docs/qa/` |
+| 10 | `agente-review` | Agente Revisor | **Ativo** | `docs/review/` (somente leitura em código) |
+| 11 | `agente-doc` | Agente Documentador | **Ativo** | `mkdocs.yml`, `docs/index.md`, `docs/functional/` e guias publicados |
+| 12 | `agente-devsecops` | Agente DevSecOps | **Ativo** | `infra/`, `Dockerfile*`, `docker-compose*`, `.github/workflows/`, `docs/security/` |
 
 ---
 
@@ -23,129 +27,150 @@ Este documento centraliza o desenho dos **8 agentes especializados** do reposit�
 
 ```mermaid
 flowchart LR
-    REQ["requirements/<br/>Requisitos de Entrada"] --> ORC["agente-orc<br/>Planejamento & Delegação"]
+    BIZ["Demanda de Negócio"] --> PO["agente-po<br/>PRD, US, Backlog, Regras"]
+    PO --> ORC["agente-orc<br/>Plano, Delegação, Gates"]
 
-    ORC --> ARQ["agente-arquiteto (Piloto)<br/>Spec + C4 DSL + Mermaid + ADRs"]
-    ARQ -->|"Handoff Arquitetural"| ORC
+    KRAG["agente-knowledge-rag<br/>Memória 3 Níveis, RAG, Tokens"] -. "Contexto Mínimo" .-> ORC
 
-    ORC --> BACK["agente-dev-back<br/>NestJS + Prisma + Testes Unit."]
-    ORC --> FRONT["agente-dev-front<br/>React + Vite + Tailwind + shadcn/ui"]
-    ORC --> SEC["agente-devsecops<br/>Docker + CI/CD + Terraform + Sec"]
+    ORC --> ARQ["agente-arquiteto (Piloto)<br/>Spec Técnica, C4, ADRs"]
+    ORC --> UX["agente-ux-ui<br/>Wireframes, Design System, packages/ui"]
+    ARQ --> DB["agente-database<br/>DER, Prisma Schema, Migrations"]
 
-    BACK --> REV["agente-review<br/>ESLint + SonarQube + Qualidade"]
-    FRONT --> REV
+    ARQ --> ORC
+    UX --> ORC
+    DB --> ORC
 
-    BACK --> QA["agente-qa<br/>Vitest/Jest/RTL/MSW/Playwright/Newman"]
+    ORC --> BACK["agente-dev-back<br/>NestJS, API, RBAC"]
+    ORC --> FRONT["agente-dev-front<br/>React/Vite, Zod/RHF"]
+    ORC --> SEC["agente-devsecops<br/>Docker, CI/CD, Terraform, Sec"]
+
+    BACK --> QA["agente-qa"]
     FRONT --> QA
+    BACK --> REV["agente-review"]
+    FRONT --> REV
+    DB --> REV
+    UX --> REV
 
-    REV -->|"Correções solicitadas"| ORC
-    QA -->|"Defeitos / Evidências"| ORC
-
-    REV -->|"Aprovado"| DOC["agente-doc<br/>MkDocs Material + Mermaid"]
-    QA -->|"Aprovado"| DOC
-    SEC -->|"Pipeline & Segurança OK"| ORC
-    DOC -->|"Documentação Publicada"| ORC
+    QA --> DOC["agente-doc<br/>MkDocs Material"]
+    REV --> DOC
+    DOC --> KRAG
 ```
 
 ---
 
 ## 3. Ficha Técnica dos Agentes
 
-### 3.1 `agente-arquiteto` — Agente Arquiteto *(Ativo — Piloto)*
-- **Responsabilidade:** interpretar requisitos funcionais e não funcionais e definir a arquitetura do sistema.
+### 3.1 `agente-po` — Agente Product Owner *(Ativo)*
+- **Responsabilidade:** transformar necessidades de negócio em requisitos funcionais e não funcionais, definir histórias de usuário, critérios de aceite, regras de negócio, prioridades de negócio e dependências funcionais.
+- **Entregáveis:** PRD, histórias de usuário, backlog priorizado, critérios de aceite, regras de negócio e especificações funcionais pré-implementação.
+- **Stack:** Gemini, Antigravity, GitHub Issues, GitHub Projects, Markdown, Mermaid, JSON, YAML.
+- **Skill ativa:** [.agents/skills/agente-po/SKILL.md](../../.agents/skills/agente-po/SKILL.md)
+- **Fronteira clara:** define *o quê* e *por quê* em `requirements/`; não prescreve arquitetura interna nem edita código de produção; a documentação funcional pós-entrega pertence ao `agente-doc`.
+
+---
+
+### 3.2 `agente-arquiteto` — Agente Arquiteto *(Ativo — Piloto)*
+- **Responsabilidade:** interpretar requisitos formalizados pelo `agente-po`, definir a arquitetura macro e produzir especificação técnica, diagramas C4/Mermaid e ADRs.
 - **Entregáveis:** Especificação técnica, diagramas (Structurizr DSL C1/C2/C3 + Mermaid comportamental) e ADRs.
 - **Stack:** Antigravity, Gemini, Serena, Context7, Mermaid, Structurizr DSL.
 - **Skill ativa:** [.agents/skills/agente-arquiteto/SKILL.md](../../.agents/skills/agente-arquiteto/SKILL.md)
-- **Entradas:** `requirements/REQ-*.md` ou enunciado do usuário; repositório existente (via Serena).
-- **Saídas:** `docs/architecture/specifications/`, `docs/architecture/diagrams/c4/workspace.dsl`, `docs/architecture/diagrams/{exports,sequence,flows,states}/`, `docs/architecture/adr/`, `docs/architecture/handoff/`.
+- **Fronteira clara:** define decisões macro de persistência em ADR e delega modelagem física/Prisma ao `agente-database`.
 
 ---
 
-### 3.2 `agente-dev-back` — Agente Desenvolvedor Backend *(Ativo)*
-- **Responsabilidade:** desenvolver e implementar funcionalidades backend conforme especificação técnica, ADRs e contratos definidos.
-- **Entregáveis:** código-fonte backend e testes unitários iniciais.
-- **Stack:** Serena, Context7, Node.js, NestJS, TypeScript, Prisma, JWT, RBAC, ESLint, Prettier, REST + OpenAPI/Swagger, GraphQL, `class-validator`, `class-transformer`.
-- **Skill ativa:** [.agents/skills/agente-dev-back/SKILL.md](../../.agents/skills/agente-dev-back/SKILL.md)
-- **Entradas:** handoff do `agente-arquiteto` / `agente-orc`, especificação técnica, contratos OpenAPI/GraphQL, schema de dados e ADRs aprovados.
-- **Saídas:** código backend em `apps/api/`, migrações Prisma, testes unitários e evidência de lint/typecheck/build/testes.
-
----
-
-### 3.3 `agente-dev-front` — Agente Desenvolvedor Frontend *(Ativo)*
-- **Responsabilidade:** desenvolver e implementar interfaces e aplicações frontend com React.
-- **Entregáveis:** código-fonte frontend.
-- **Stack:** Serena, Context7, React, TypeScript, Vite, Tailwind CSS, shadcn/ui, ESLint, Prettier, Zod, React Hook Form.
-- **Skill ativa:** [.agents/skills/agente-dev-front/SKILL.md](../../.agents/skills/agente-dev-front/SKILL.md)
-- **Entradas:** handoff do `agente-arquiteto` / `agente-orc`, contratos de API (OpenAPI/GraphQL), fluxos de usuário e critérios de aceite.
-- **Saídas:** código frontend em `apps/web/`, validações de formulário (Zod + React Hook Form) e evidência de lint/typecheck/build.
-
----
-
-### 3.4 `agente-qa` — Agente QA *(Ativo)*
-- **Responsabilidade:** criar e executar testes para garantir o funcionamento das APIs e interfaces e identificar defeitos.
-- **Entregáveis:** relatório de testes e cobertura.
-- **Stack:** Vitest, React Testing Library, MSW, `jest-dom`, Jest, Playwright, Newman.
-- **Skill ativa:** [.agents/skills/agente-qa/SKILL.md](../../.agents/skills/agente-qa/SKILL.md)
-- **Entradas:** código implementado (`agente-dev-back`, `agente-dev-front`), contratos de API, especificação técnica e critérios de aceite.
-- **Saídas:** suítes automatizadas (unit/componente/API/E2E) e relatórios em `docs/qa/`.
-
----
-
-### 3.5 `agente-review` — Agente Revisor *(Ativo)*
-- **Responsabilidade:** avaliar qualidade, segurança, aderência arquitetural e padrões dos códigos produzidos.
-- **Entregáveis:** relatório de revisão e lista priorizada de correções solicitadas.
-- **Stack:** Serena, Context7, ESLint, SonarQube Community Build.
-- **Skill ativa:** [.agents/skills/agente-review/SKILL.md](../../.agents/skills/agente-review/SKILL.md)
-- **Entradas:** pull requests / diffs de código, especificação técnica, ADRs e resultados de análise estática.
-- **Saídas:** relatório estruturado em `docs/review/` (classificando achados por severidade: Bloqueante, Alto, Médio, Baixo) sem editar código de produção diretamente.
-
----
-
-### 3.6 `agente-doc` — Agente Documentador *(Ativo)*
-- **Responsabilidade:** consolidar a documentação técnica publicada e a documentação funcional da implementação.
-- **Entregáveis:** documentação técnica publicada e documentação funcional.
-- **Stack:** Mermaid, MkDocs Material.
-- **Skill ativa:** [.agents/skills/agente-doc/SKILL.md](../../.agents/skills/agente-doc/SKILL.md)
-- **Entradas:** especificações técnicas, ADRs, contratos OpenAPI/GraphQL, diagramas exportados/autorais, código implementado e relatórios de QA.
-- **Saídas:** portal/documentação em `docs/functional/` e estrutura MkDocs Material (`mkdocs.yml`, `requirements-docs.txt`, `docs/index.md`, páginas técnicas e guias funcionais).
-
----
-
-### 3.7 `agente-devsecops` — Agente DevSecOps *(Ativo)*
-- **Responsabilidade:** gerenciar contêineres, infraestrutura como código, CI/CD, automação, segurança, ambiente de desenvolvimento e evolução para Cloud.
-- **Entregáveis:** pipelines automatizados, análise estática de segurança, análise de dependências, imagens Docker verificadas, detecção e proteção de credenciais e testes de segurança automatizados.
-- **Stack:** Docker, `npm audit`, ESLint, GitHub Actions, Terraform, Docker Compose.
-- **Skill ativa:** [.agents/skills/agente-devsecops/SKILL.md](../../.agents/skills/agente-devsecops/SKILL.md)
-- **Entradas:** arquitetura alvo, requisitos não funcionais (disponibilidade, segurança, observabilidade), estrutura do monorepo e políticas de ambiente.
-- **Saídas:** `Dockerfile*`, `infra/docker/docker-compose*.yml`, `infra/terraform/`, `.github/workflows/`, `.env.example` e relatórios em `docs/security/`.
-
----
-
-### 3.8 `agente-orc` — Agente Orquestrador *(Ativo)*
-- **Responsabilidade:** coordenar o trabalho de todos os demais agentes ao longo do ciclo completo de entrega.
-- **Entregáveis:** planejamento, delegação, coordenação, validação entre etapas e rastreabilidade ponta a ponta.
+### 3.3 `agente-orc` — Agente Orquestrador *(Ativo)*
+- **Responsabilidade:** coordenar o trabalho de todos os demais agentes (planejamento técnico, delegação inteligente, paralelismo seguro, validação de gates e rastreabilidade ponta a ponta).
+- **Entregáveis:** planos de execução, delegação via handoffs, coordenação, validação consolidada e matriz de rastreabilidade.
 - **Stack:** GitHub Actions, Turborepo, MCP.
 - **Skill ativa:** [.agents/skills/agente-orc/SKILL.md](../../.agents/skills/agente-orc/SKILL.md)
-- **Entradas:** requisitos de negócio, backlog/demandas e handoffs de saída de cada agente especialista.
-- **Saídas:** planos de execução, matriz de delegação, status consolidado e rastreabilidade em `docs/orchestration/`.
+- **Fronteira clara:** converte prioridades de negócio (`agente-po`) em execução técnica; consome o contexto mínimo e a memória gerenciados pelo `agente-knowledge-rag`.
 
 ---
 
-## 4. Ordem Recomendada de Construção (Ondas)
+### 3.4 `agente-knowledge-rag` — Agente Knowledge & RAG *(Planejado — Onda 6)*
+- **Responsabilidade:** gerenciar a memória técnica compartilhada (3 níveis), organizar e recuperar conhecimento, indexar/preservar decisões arquiteturais (somente leitura em ADRs) e otimizar o consumo de tokens dos agentes.
+- **Entregáveis:** base de conhecimento estruturada (`docs/knowledge/`), memória persistente (`docs/memory/`, `.serena/memories/`), índices de documentação, busca semântica e híbrida (`pgvector` + embeddings locais), cache e relatórios de otimização de tokens.
+- **Stack:** Gemini, Antigravity, MCP, PostgreSQL, `pgvector`, RAG, Embeddings locais, Markdown, Git, JSON.
+- **Fronteira clara:** conhecimento *agent-first* (diferente do portal humano MkDocs do `agente-doc`); somente leitura em ADRs e código de produção.
 
-Para minimizar retrabalho e validar integrações incrementalmente:
+---
 
-| Onda | Agentes | Objetivo da Onda |
+### 3.5 `agente-database` — Agente Database *(Planejado — Onda 7)*
+- **Responsabilidade:** projetar, implementar e otimizar a arquitetura de persistência de dados, garantindo integridade, consistência, segurança, desempenho e escalabilidade.
+- **Entregáveis:** modelos de dados, `apps/api/prisma/schema.prisma`, migrations, DER (Mermaid), índices, scripts SQL, relatórios `EXPLAIN ANALYZE`, estratégias de backup e documentação em `docs/database/`.
+- **Stack:** Serena, Context7, PostgreSQL, Prisma ORM, Prisma Migrate, SQL, Docker, Docker Compose, pgAdmin, `EXPLAIN ANALYZE`.
+- **Fronteira clara:** dono único de `schema.prisma`, `migrations/` e SQL; `agente-dev-back` consome `@prisma/client`; `agente-devsecops` gerencia `infra/docker/` e `infra/terraform/`.
+
+---
+
+### 3.6 `agente-ux-ui` — Agente UX/UI *(Planejado — Onda 8)*
+- **Responsabilidade:** projetar interfaces e experiências de usuário, definir padrões visuais, fluxos de navegação, acessibilidade WCAG, responsividade e componentes visuais reutilizáveis.
+- **Entregáveis:** wireframes, protótipos, fluxos de navegação, Design System em `packages/ui/`, componentes visuais puros, tokens de design, especificações de interface (`docs/design/`), Storybook e diretrizes WCAG.
+- **Stack:** Gemini, Antigravity, React, TypeScript, Tailwind CSS, `shadcn/ui`, Radix UI, Storybook, WCAG, Mermaid.
+- **Fronteira clara:** dono de `docs/design/` e `packages/ui/`; `agente-dev-front` consome `packages/ui/` em `apps/web/src/`.
+
+---
+
+### 3.7 `agente-dev-back` — Agente Desenvolvedor Backend *(Ativo)*
+- **Responsabilidade:** desenvolver e implementar funcionalidades backend e testes unitários iniciais consumindo `@prisma/client` e seguindo Spec/ADRs/contratos aprovados.
+- **Entregáveis:** código-fonte backend (`apps/api/src/`) e testes unitários iniciais.
+- **Stack:** Serena, Context7, Node.js, NestJS, TypeScript, Prisma Client, JWT, RBAC, ESLint, Prettier, REST + OpenAPI/Swagger, GraphQL, `class-validator`, `class-transformer`.
+- **Skill ativa:** [.agents/skills/agente-dev-back/SKILL.md](../../.agents/skills/agente-dev-back/SKILL.md)
+- **Fronteira clara:** não edita `prisma/schema.prisma` ou `migrations/` diretamente após a Onda 7 (solicita evolução ao `agente-database` via `agente-orc`).
+
+---
+
+### 3.8 `agente-dev-front` — Agente Desenvolvedor Frontend *(Ativo)*
+- **Responsabilidade:** desenvolver e implementar páginas, fluxos, estado, formulários (Zod + React Hook Form) e consumo tipado de APIs em `apps/web/src/` utilizando os componentes de `packages/ui/`.
+- **Entregáveis:** código-fonte frontend (`apps/web/src/`).
+- **Stack:** Serena, Context7, React, TypeScript, Vite, Tailwind CSS, `shadcn/ui` (consumo via `packages/ui/`), ESLint, Prettier, Zod, React Hook Form.
+- **Skill ativa:** [.agents/skills/agente-dev-front/SKILL.md](../../.agents/skills/agente-dev-front/SKILL.md)
+- **Fronteira clara:** não redefine tokens nem primitivos do Design System em `packages/ui/` (solicita ao `agente-ux-ui`).
+
+---
+
+### 3.9 `agente-qa` — Agente QA *(Ativo)*
+- **Responsabilidade:** criar e executar testes automatizados (unitário, componente, contrato de API, acessibilidade automatizada e E2E) e identificar defeitos.
+- **Entregáveis:** suítes automatizadas e relatório de testes e cobertura em `docs/qa/`.
+- **Stack:** Vitest, React Testing Library, MSW, `jest-dom`, Jest, Playwright, Newman.
+- **Skill ativa:** [.agents/skills/agente-qa/SKILL.md](../../.agents/skills/agente-qa/SKILL.md)
+
+---
+
+### 3.10 `agente-review` — Agente Revisor *(Ativo)*
+- **Responsabilidade:** avaliar qualidade, segurança, aderência arquitetural e padrões de código (somente leitura em código de produção).
+- **Entregáveis:** relatório de revisão e lista priorizada de correções solicitadas em `docs/review/`.
+- **Stack:** Serena, Context7, ESLint, SonarQube Community Build.
+- **Skill ativa:** [.agents/skills/agente-review/SKILL.md](../../.agents/skills/agente-review/SKILL.md)
+
+---
+
+### 3.11 `agente-doc` — Agente Documentador *(Ativo)*
+- **Responsabilidade:** consolidar a documentação técnica publicada e a documentação funcional pós-entrega da implementação.
+- **Entregáveis:** portal técnico publicado (MkDocs Material + Mermaid) e guias funcionais em `docs/functional/`.
+- **Stack:** Mermaid, MkDocs Material.
+- **Skill ativa:** [.agents/skills/agente-doc/SKILL.md](../../.agents/skills/agente-doc/SKILL.md)
+
+---
+
+### 3.12 `agente-devsecops` — Agente DevSecOps *(Ativo)*
+- **Responsabilidade:** gerenciar contêineres, infraestrutura como código, CI/CD, automação, segurança, ambiente local de desenvolvimento e evolução para Cloud.
+- **Entregáveis:** pipelines automatizados, SAST/SCA, imagens Docker verificadas, detecção e proteção de credenciais, IaC Terraform e relatórios em `docs/security/`.
+- **Stack:** Docker, `npm audit`, ESLint, GitHub Actions, Terraform, Docker Compose.
+- **Skill ativa:** [.agents/skills/agente-devsecops/SKILL.md](../../.agents/skills/agente-devsecops/SKILL.md)
+
+---
+
+## 4. Roadmap de Construção (Ondas)
+
+| Onda | Agentes | Status / Entregável |
 | --- | --- | --- |
-| **Onda 0 (Concluída)** | `agente-arquiteto` (Piloto) | Validar padrão Antigravity (`.agents/`, *Progressive Disclosure*, templates, validação local) |
-| **Onda 1 (Concluída)** | `agente-orc` + `agente-devsecops` (base local/CI) | Estabelecer orquestração, blueprint Turborepo, Docker Compose local e CI inicial |
-| **Onda 2 (Concluída)** | `agente-dev-back` + `agente-dev-front` | Skills de implementação backend (NestJS/Prisma) e frontend (React/Vite/shadcn/ui) ativas com Memória Nível 2 e scripts de verificação |
-| **Onda 3 (Concluída)** | `agente-qa` + `agente-review` | Skills de QA (Vitest/RTL/MSW/Jest/Playwright/Newman) e Review somente leitura (Serena/Context7/ESLint/SonarQube) ativas com Memória Nível 2 e scripts de verificação |
-| **Onda 4 (Concluída)** | `agente-doc` | Skill de documentação técnica e funcional (MkDocs Material + Mermaid) ativa com `mkdocs.yml`, Memória Nível 2 e script `verify-docs.ps1` (8/8 agentes ativos) |
-
----
-
-## 5. Observação de Alinhamento Tecnológico
-
-- O piloto `agente-arquiteto` foi estruturado de forma **agnóstica à stack** em `.agents/skills/agente-arquiteto/SKILL.md`.
-- Os artefatos de exemplo existentes em `docs/architecture/` (Sistema de Gerenciamento de Pedidos em Java/Spring Boot) serviram para validar o fluxo do piloto (Structurizr DSL + Context7 + ADRs). Para novos projetos voltados aos agentes desta plataforma, o `agente-arquiteto` deve considerar a stack alvo definida acima (**TypeScript / Node.js / NestJS / Prisma / React / Vite / Turborepo**), salvo requisito explícito em contrário.
+| **Onda 0 (Concluída)** | `agente-arquiteto` (Piloto) | Padrão Antigravity (`.agents/`, *Progressive Disclosure*, templates, `structurizr.ps1`) |
+| **Onda 1 (Concluída)** | `agente-orc` + `agente-devsecops` | Orquestração, blueprint Turborepo, Docker Compose local, CI inicial e 7 estratégias de otimização |
+| **Onda 2 (Concluída)** | `agente-dev-back` + `agente-dev-front` | Skills de implementação backend e frontend com Memória Nível 2 e scripts de verificação |
+| **Onda 3 (Concluída)** | `agente-qa` + `agente-review` | Skills de QA e Review somente leitura com scripts de verificação |
+| **Onda 4 (Concluída)** | `agente-doc` | Skill de documentação, `mkdocs.yml`, `docs/index.md` e `verify-docs.ps1` |
+| **Fase A + Onda 5 (Concluída)** | Governança 8 → 12 + **`agente-po`** | Resolução de conflitos de fronteira (dono único) e ativação do `agente-po` (PRD, US, Backlog, GitHub Issues/Projects) |
+| **Onda 6 (Planejada)** | **`agente-knowledge-rag`** | Migração/evolução da camada de memória + RAG híbrido (`pgvector`/embeddings locais) + otimização de tokens |
+| **Onda 7 (Planejada)** | **`agente-database`** | Modelagem de dados, propriedade exclusiva de `prisma/`, migrations, `EXPLAIN ANALYZE`, backup e Compose (`pgvector`/`pgAdmin`) |
+| **Onda 8 (Planejada)** | **`agente-ux-ui`** | Design System em `packages/ui/` (Radix/`shadcn/ui`/Tailwind/Storybook), tokens, wireframes e WCAG 2.1 AA |

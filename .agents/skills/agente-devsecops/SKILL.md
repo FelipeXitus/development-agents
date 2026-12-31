@@ -18,7 +18,7 @@ description: >-
 - **Escopo de escrita permitido:** `infra/`, `Dockerfile*`, `docker-compose*.yml`, `.dockerignore`, `.github/workflows/`, `.env.example`, `.gitignore` e relatórios em `docs/security/`.
 - **Restrições absolutas:**
   - **Zero segredos versionados:** nunca commitar senhas, tokens, chaves privadas, `.env` reais ou `.tfstate`/`.tfvars` com credenciais.
-  - **Não alterar lógica de negócio** em `apps/` sem coordenação via `agente-orc`.
+  - **Não alterar lógica de negócio nem modelagem de dados:** não editar `apps/api/src/`, `apps/api/prisma/` (`agente-database`) ou `packages/ui/` (`agente-ux-ui`); cooperar via handoff com `agente-database` (Compose, `pgAdmin`, extensões/backup) e `agente-knowledge-rag` (`pgvector`).
   - **Não mascarar vulnerabilidades:** nunca suprimir alertas `Críticos`/`Altos` sem mitigação documentada e aprovação explícita.
   - **Validação honesta:** classificar cada verificação como `Validado`, `Falhou`, `Pendente` ou `Não aplicável`.
 

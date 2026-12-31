@@ -5,7 +5,7 @@
 - **Stack exclusiva:** Serena, Context7, React, TypeScript (`strict`), Vite, Tailwind CSS, shadcn/ui, ESLint, Prettier, Zod, React Hook Form.
 
 ## Diretrizes Técnicas Recorrentes
-- Organizar `apps/web/src/` por feature (`features/<dominio>/{components,hooks,schemas,services,pages}`) mantendo primitivos `shadcn/ui` em `components/ui/`.
+- Organizar `apps/web/src/` por feature (`features/<dominio>/{components,hooks,schemas,services,pages}`) consumindo primitivos e tokens do Design System em `packages/ui/` (propriedade exclusiva do `agente-ux-ui`).
 - Todo formulário deve usar **React Hook Form + `zodResolver`** com tipos inferidos (`z.infer<typeof schema>`) e validação acessível (`aria-invalid`, labels associadas).
 - Garantir que todas as telas implementem estados explícitos: `loading`, `empty`, `error` e `unauthorized/forbidden`.
 - Em Windows PowerShell local, invocar `npm.cmd` via `scripts/verify-frontend.ps1` para evitar bloqueio de ExecutionPolicy do `npm.ps1`.

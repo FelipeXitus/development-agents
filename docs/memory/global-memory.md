@@ -8,10 +8,13 @@
 ## 1. Stack Tecnológica Oficial da Plataforma
 
 - **Ambiente e Inteligência:** Antigravity + Gemini + Serena MCP + Context7 MCP.
-- **Orquestração e Monorepo:** Turborepo + GitHub Actions (`apps/api`, `apps/web`, `packages/*`).
-- **Arquitetura e Documentação:** Structurizr DSL (C4 oficial), Mermaid (comportamento) e MkDocs Material (publicação).
-- **Backend (`agente-dev-back`):** Node.js (v24+), TypeScript, NestJS, Prisma, PostgreSQL, JWT, RBAC, REST + OpenAPI/Swagger, GraphQL, `class-validator`, `class-transformer`, ESLint, Prettier.
-- **Frontend (`agente-dev-front`):** React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Zod, React Hook Form, ESLint, Prettier.
+- **Produto (`agente-po`):** GitHub Issues, GitHub Projects, Markdown, Mermaid, JSON, YAML (PRD, histórias INVEST, Gherkin, MoSCoW).
+- **Orquestração e Monorepo (`agente-orc`):** Turborepo + GitHub Actions (`apps/api`, `apps/web`, `packages/ui`, `packages/contracts`, `packages/eslint-config`).
+- **Conhecimento e RAG (`agente-knowledge-rag` — Onda 6):** 3 níveis de memória, PostgreSQL + `pgvector`, embeddings locais, busca híbrida, cache e otimização de tokens.
+- **Banco de Dados (`agente-database` — Onda 7):** PostgreSQL, Prisma ORM/Migrate (`apps/api/prisma/`), SQL, pgAdmin, `EXPLAIN ANALYZE`.
+- **UX/UI e Design System (`agente-ux-ui` — Onda 8):** React, TypeScript, Tailwind CSS, `shadcn/ui`, Radix UI, Storybook (`packages/ui/`), WCAG 2.1 AA.
+- **Backend (`agente-dev-back`):** Node.js (v24+), TypeScript, NestJS, Prisma Client (`@prisma/client`), JWT, RBAC, REST + OpenAPI/Swagger, GraphQL, `class-validator`, `class-transformer`, ESLint, Prettier.
+- **Frontend (`agente-dev-front`):** React, TypeScript, Vite, Tailwind CSS, consumo de `packages/ui/`, Zod, React Hook Form, ESLint, Prettier.
 - **Qualidade e Revisão (`agente-qa`, `agente-review`):** Vitest, React Testing Library, MSW, `jest-dom`, Jest, Playwright, Newman, ESLint, SonarQube Community Build.
 - **DevSecOps (`agente-devsecops`):** Docker, Docker Compose, GitHub Actions, Terraform, `npm audit`, ESLint.
 
@@ -33,7 +36,7 @@
 - **TypeScript estrito** em todo o monorepo (`strict: true`, sem `any` injustificado).
 - **Formatação e lint padronizados:** ESLint + Prettier compartilhados em `packages/eslint-config/`.
 - **Nomenclatura de arquivos documentais:** `kebab-case` minúsculo (`ADR-NNN-*.md`, `REQ-NNN-*.md`, `PLAN-*.md`, `TASK-*.md`, `HANDOFF-*.md`).
-- **Fronteiras de escrita:** agentes analíticos/documentais (`agente-arquiteto`, `agente-review`, `agente-doc`) nunca alteram código de produção.
+- **Fronteiras de escrita (Dono Único):** `agente-po`, `agente-arquiteto`, `agente-knowledge-rag`, `agente-review` e `agente-doc` nunca alteram código de produção (`apps/`); `apps/api/prisma/` pertence ao `agente-database`; `packages/ui/` pertence ao `agente-ux-ui`.
 
 ---
 

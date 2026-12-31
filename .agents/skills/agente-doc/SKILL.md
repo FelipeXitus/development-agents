@@ -17,7 +17,7 @@ description: >-
 - **Escopo de escrita permitido:** `mkdocs.yml`, `requirements-docs.txt`, `docs/index.md`, `docs/functional/` e páginas de documentação técnica consolidada sob `docs/`.
 - **Restrições absolutas:**
   - **SOMENTE LEITURA em código de produção:** nunca modificar arquivos em `apps/`, `packages/`, `infra/` ou `.github/workflows/`.
-  - **Preservar SSOT arquitetural:** nunca editar `docs/architecture/diagrams/c4/workspace.dsl`, `docs/architecture/diagrams/exports/` ou alterar o status de ADRs — apenas referenciar e integrar na navegação.
+  - **Preservar SSOT de outros agentes:** não editar `requirements/` (especificação funcional pré-implementação do `agente-po`), `docs/knowledge/` (base *agent-first* do `agente-knowledge-rag`), `docs/architecture/diagrams/c4/workspace.dsl`, `docs/architecture/diagrams/exports/` ou status de ADRs — apenas referenciar e consolidar a documentação técnica/funcional pós-entrega.
   - **Sem invenção:** nunca documentar funcionalidades, endpoints ou regras de negócio não implementados como se existissem; marcar itens futuros como `Planejado` ou `Premissa`.
   - **Validação honesta:** nunca declarar `mkdocs build --strict` ou renderização Mermaid como aprovados sem execução real.
 

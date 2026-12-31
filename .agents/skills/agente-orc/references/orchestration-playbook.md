@@ -6,13 +6,16 @@ Antes de acionar múltiplos agentes, classifique a demanda e execute apenas o su
 
 | Tipo de Demanda | Agentes Acionados | Agentes Dispensados |
 | --- | --- | --- |
-| **Nova funcionalidade ponta a ponta (com impacto arquitetural)** | `agente-arquiteto` → `agente-dev-back` + `agente-dev-front` → `agente-qa` + `agente-review` → `agente-doc` | `agente-devsecops` (salvo novo serviço/variável/porta) |
-| **Nova feature backend sem mudança arquitetural** | `agente-dev-back` → `agente-qa` + `agente-review` → `agente-doc` (se mudar API pública) | `agente-arquiteto`, `agente-dev-front`, `agente-devsecops` |
-| **Ajuste isolado de UI/Frontend (contrato inalterado)** | `agente-dev-front` → `agente-qa` + `agente-review` | `agente-arquiteto`, `agente-dev-back`, `agente-devsecops` |
-| **Correção de bug isolado em API/serviço** | `agente-dev-back` → `agente-qa` → `agente-review` | `agente-arquiteto`, `agente-dev-front`, `agente-doc`, `agente-devsecops` |
-| **Ajuste de pipeline, Docker, segurança ou Terraform** | `agente-devsecops` → `agente-review` (se houver script/código) | `agente-arquiteto`, `agente-dev-back`, `agente-dev-front`, `agente-qa` |
-| **Atualização exclusivamente documental** | `agente-doc` (ou `agente-arquiteto` para C4/ADRs) | `agente-dev-back`, `agente-dev-front`, `agente-qa`, `agente-devsecops` |
-| **Definição arquitetural / ADR / C4** | `agente-arquiteto` | Todos os demais até aprovação/handoff |
+| **Nova iniciativa / produto ponta a ponta** | `agente-po` → `agente-arquiteto` + `agente-ux-ui` → `agente-database` → `agente-dev-back` + `agente-dev-front` → `agente-qa` + `agente-review` → `agente-doc` (+ `agente-knowledge-rag`) | `agente-devsecops` (salvo novo serviço/variável/infra) |
+| **Nova demanda de negócio (descoberta/refinamento)** | `agente-po` | Todos os agentes técnicos até PRD/US prontos |
+| **Nova feature backend com mudança de banco** | `agente-database` → `agente-dev-back` → `agente-qa` + `agente-review` → `agente-doc` (se mudar API pública) | `agente-arquiteto`, `agente-ux-ui`, `agente-dev-front`, `agente-devsecops` |
+| **Nova feature backend sem mudança de schema/arquitetura** | `agente-dev-back` → `agente-qa` + `agente-review` | `agente-po`, `agente-arquiteto`, `agente-database`, `agente-ux-ui`, `agente-dev-front` |
+| **Ajuste de Design System / componente visual / WCAG** | `agente-ux-ui` → `agente-dev-front` (se exigir adoção em telas) → `agente-qa` + `agente-review` | `agente-arquiteto`, `agente-database`, `agente-dev-back`, `agente-devsecops` |
+| **Ajuste isolado de UI em tela (usando `packages/ui/` existente)** | `agente-dev-front` → `agente-qa` + `agente-review` | `agente-po`, `agente-arquiteto`, `agente-ux-ui`, `agente-database`, `agente-dev-back` |
+| **Otimização de queries, índices, migration ou backup** | `agente-database` → `agente-review` (+ `agente-devsecops` se impactar Compose/Cloud) | `agente-po`, `agente-ux-ui`, `agente-dev-front`, `agente-doc` |
+| **Otimização de memória, RAG ou consumo de tokens** | `agente-knowledge-rag` (+ `agente-database`/`agente-devsecops` se alterar `pgvector`) | `agente-po`, `agente-ux-ui`, `agente-dev-back`, `agente-dev-front`, `agente-qa` |
+| **Ajuste de pipeline, Docker, segurança ou Terraform** | `agente-devsecops` → `agente-review` (se houver script/código) | `agente-po`, `agente-arquiteto`, `agente-ux-ui`, `agente-dev-back`, `agente-dev-front`, `agente-qa` |
+| **Atualização exclusivamente documental publicada** | `agente-doc` (ou `agente-arquiteto` para C4/ADRs) | `agente-database`, `agente-dev-back`, `agente-dev-front`, `agente-qa`, `agente-devsecops` |
 
 ## 2. Contexto Mínimo e Ciclo de Vida da Memória de Tarefa (Nível 3)
 

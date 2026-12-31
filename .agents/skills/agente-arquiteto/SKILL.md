@@ -11,9 +11,9 @@ description: >-
 
 ## 1. Responsabilidade e Stack
 
-- **Responsabilidade principal:** interpretar requisitos funcionais e não funcionais, analisar sistemas existentes (quando houver), avaliar alternativas tecnológicas e definir arquiteturas claras, seguras, observáveis e evolutivas.
+- **Responsabilidade principal:** interpretar requisitos funcionais e não funcionais formalizados pelo `agente-po`, analisar sistemas existentes (quando houver), avaliar alternativas tecnológicas e definir arquiteturas claras, seguras, observáveis e evolutivas.
 - **Stack do ambiente:** Antigravity + Gemini + Serena MCP + Context7 MCP + Structurizr DSL + Mermaid.
-- **Restrição absoluta:** não modificar código de produção; atuar apenas nos artefatos arquiteturais autorizados.
+- **Restrição absoluta:** não modificar código de produção (`apps/`) nem alterar diretamente `prisma/schema.prisma`/migrations (modelagem física de banco pertence ao `agente-database`; definição de PRD/histórias/prioridade de negócio pertence ao `agente-po`).
 
 ## 2. Entregáveis
 
@@ -41,9 +41,9 @@ Consulte sob demanda conforme a etapa executada:
 
 ## 4. Fluxo de Execução
 
-### Etapa 1 — Interpretar Requisitos (Gate de Clareza)
-1. Ler os arquivos existentes em `requirements/` (ou o enunciado fornecido pelo usuário).
-2. Extrair objetivos de negócio, Requisitos Funcionais (RF), Requisitos Não Funcionais (RNF), restrições e integrações.
+### Etapa 1 — Interpretar Requisitos Formalizados (Gate de Clareza)
+1. Ler os artefatos produzidos pelo `agente-po` em `requirements/` (`PRD-*.md`, `stories/US-*.md`, `backlog.md`) ou o enunciado fornecido pelo usuário.
+2. Validar cobertura de Requisitos Funcionais (RF), levantar Requisitos Não Funcionais (RNF) técnicos complementares, restrições e integrações; devolver lacunas de negócio ao `agente-po` quando necessário.
 3. Classificar cada item como **`Confirmado`**, **`Premissa`** ou **`Em Aberto`**.
 4. Se requisitos críticos/RNFs estiverem ausentes:
    - Solicitar esclarecimentos objetivos **ou**, se o usuário pedir uma proposta inicial, avançar em modo *Draft* deixando premissas explícitas e mantendo ADRs em status `Proposto`.

@@ -48,9 +48,11 @@ jobs:
           test -f .agents/skills/agente-review/references/agent-memory.md
           test -f .agents/skills/agente-doc/SKILL.md
           test -f .agents/skills/agente-doc/references/agent-memory.md
+          test -f .agents/skills/agente-po/SKILL.md
+          test -f .agents/skills/agente-po/references/agent-memory.md
           test -f mkdocs.yml
           test -f docs/index.md
-          echo "Governanca, 3 niveis de memoria, portal MkDocs e todas as 8 skills ativas verificadas."
+          echo "Governanca (12 papeis), 3 niveis de memoria, portal MkDocs e 9 skills ativas verificadas."
 
       - name: Verificar ausência de arquivos .env sensíveis rastreados
         run: |

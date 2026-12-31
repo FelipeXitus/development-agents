@@ -13,5 +13,5 @@
 
 ## Armadilhas Conhecidas
 - Não criar chamadas HTTP externas ou operações lentas dentro de `$transaction` do Prisma (risco de exaustão de conexões no PostgreSQL).
-- Sempre gerar/revisar migrações Prisma versionadas em vez de usar `prisma db push` em fluxos produtivos.
+- **Propriedade de banco:** `apps/api/prisma/schema.prisma`, `migrations/` e SQL pertencem exclusivamente ao `agente-database`; `agente-dev-back` consome `@prisma/client` gerado e solicita evoluções de schema via `agente-orc`.
 - Não carregar guias de React/Tailwind/shadcn/ui/Playwright/MkDocs — manter contexto restrito ao domínio backend.
