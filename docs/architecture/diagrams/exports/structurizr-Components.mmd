@@ -1,0 +1,68 @@
+graph TB
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["Component View: Sistema de Gerenciamento de Pedidos - API de Pedidos (Monolito Modular)"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    1["<div style='font-weight: bold'>Cliente</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Usuario final ou canal<br />consumidor (Web/Mobile) que<br />cria e acompanha pedidos.</div>"]
+    style 1 fill:#08427b,stroke:#052e56,color:#ffffff
+    2["<div style='font-weight: bold'>Operador de Pedidos</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Usuario interno que consulta,<br />gerencia status e trata<br />excecoes de pedidos.</div>"]
+    style 2 fill:#08427b,stroke:#052e56,color:#ffffff
+
+    3["<div style='font-weight: bold'>Provedor de Identidade (IdP)</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Autentica usuarios e emite<br />tokens de acesso (ex.:<br />OAuth2/OIDC - a confirmar).</div>"]
+    style 3 fill:#999999,stroke:#6b6b6b,color:#ffffff
+    4["<div style='font-weight: bold'>Gateway de Pagamento</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Processa autorizacoes,<br />capturas e estornos de<br />pagamentos (integracao<br />externa prevista).</div>"]
+    style 4 fill:#999999,stroke:#6b6b6b,color:#ffffff
+    5["<div style='font-weight: bold'>Servico de Notificacao</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Envia notificacoes por<br />e-mail, SMS ou push sobre o<br />status do pedido (integracao<br />externa prevista).</div>"]
+    style 5 fill:#999999,stroke:#6b6b6b,color:#ffffff
+
+    subgraph 6 ["Sistema de Gerenciamento de Pedidos"]
+      style 6 fill:#ffffff,stroke:#0b4884,color:#0b4884
+
+      subgraph 7 ["API de Pedidos (Monolito Modular)"]
+        style 7 fill:#ffffff,stroke:#2e6295,color:#2e6295
+
+        10["<div style='font-weight: bold'>Modulo de Catalogo (catalog)</div><div style='font-size: 70%; margin-top: 0px'>[Component: Spring Modulith]</div><div style='font-size: 80%; margin-top:10px'>Fornece informacoes e precos<br />de produtos para composicao<br />dos itens do pedido.</div>"]
+        style 10 fill:#85bbf0,stroke:#5d82a8,color:#000000
+        11["<div style='font-weight: bold'>Modulo de Estoque (inventory)</div><div style='font-size: 70%; margin-top: 0px'>[Component: Spring Modulith]</div><div style='font-size: 80%; margin-top:10px'>Controla disponibilidade e<br />reserva de itens (premissa de<br />modulo interno a confirmar).</div>"]
+        style 11 fill:#85bbf0,stroke:#5d82a8,color:#000000
+        12["<div style='font-weight: bold'>Modulo de Pagamentos (payments)</div><div style='font-size: 70%; margin-top: 0px'>[Component: Spring Modulith / RestClient]</div><div style='font-size: 80%; margin-top:10px'>Consome eventos de pedido e<br />integra-se ao Gateway de<br />Pagamento via RestClient.</div>"]
+        style 12 fill:#85bbf0,stroke:#5d82a8,color:#000000
+        13["<div style='font-weight: bold'>Modulo de Notificacoes (notifications)</div><div style='font-size: 70%; margin-top: 0px'>[Component: Spring Modulith / RestClient]</div><div style='font-size: 80%; margin-top:10px'>Consome eventos de mudanca de<br />status e dispara notificacoes<br />externas.</div>"]
+        style 13 fill:#85bbf0,stroke:#5d82a8,color:#000000
+        14["<div style='font-weight: bold'>Event Publication Registry</div><div style='font-size: 70%; margin-top: 0px'>[Component: Spring Modulith Events JDBC]</div><div style='font-size: 80%; margin-top:10px'>Persiste eventos de dominio<br />na mesma transacao do pedido<br />para entrega confiavel entre<br />modulos.</div>"]
+        style 14 fill:#85bbf0,stroke:#5d82a8,color:#000000
+        15["<div style='font-weight: bold'>Nucleo Compartilhado (shared)</div><div style='font-size: 70%; margin-top: 0px'>[Component: Spring Boot / Spring Security]</div><div style='font-size: 80%; margin-top:10px'>Tratamento global de erros<br />(RFC 9457), seguranca<br />(SecurityFilterChain) e<br />observabilidade<br />(Actuator/Micrometer).</div>"]
+        style 15 fill:#85bbf0,stroke:#5d82a8,color:#000000
+        8["<div style='font-weight: bold'>Modulo de Pedidos (orders)</div><div style='font-size: 70%; margin-top: 0px'>[Component: Spring MVC / Spring Modulith]</div><div style='font-size: 80%; margin-top:10px'>Gerencia criacao, consulta,<br />maquina de estados, historico<br />e idempotencia de pedidos.</div>"]
+        style 8 fill:#85bbf0,stroke:#5d82a8,color:#000000
+        9["<div style='font-weight: bold'>Modulo de Clientes (customers)</div><div style='font-size: 70%; margin-top: 0px'>[Component: Spring Modulith]</div><div style='font-size: 80%; margin-top:10px'>Fornece dados e validacoes de<br />clientes associados aos<br />pedidos.</div>"]
+        style 9 fill:#85bbf0,stroke:#5d82a8,color:#000000
+      end
+
+      16[("<div style='font-weight: bold'>Banco de Dados Relacional</div><div style='font-size: 70%; margin-top: 0px'>[Container: PostgreSQL]</div><div style='font-size: 80%; margin-top:10px'>Armazena dados transacionais<br />de pedidos, itens, historico,<br />chaves de idempotencia e<br />registro de eventos<br />(event_publication).</div>")]
+      style 16 fill:#438dd5,stroke:#2e6295,color:#ffffff
+    end
+
+    1-. "<div>Autentica-se e obtem token</div><div style='font-size: 70%'>[HTTPS / OAuth2-OIDC]</div>" .->3
+    2-. "<div>Autentica-se e obtem token</div><div style='font-size: 70%'>[HTTPS / OAuth2-OIDC]</div>" .->3
+    1-. "<div>Envia requisicoes REST de<br />pedidos</div><div style='font-size: 70%'>[HTTPS / JSON]</div>" .->8
+    2-. "<div>Gerencia e consulta pedidos</div><div style='font-size: 70%'>[HTTPS / JSON]</div>" .->8
+    8-. "<div>Utiliza seguranca, RFC 9457 e<br />metricas</div><div style='font-size: 70%'>[In-process]</div>" .->15
+    8-. "<div>Valida existencia do cliente</div><div style='font-size: 70%'>[Interface de Modulo]</div>" .->9
+    8-. "<div>Consulta precos e dados dos<br />produtos</div><div style='font-size: 70%'>[Interface de Modulo]</div>" .->10
+    8-. "<div>Verifica e reserva itens do<br />pedido</div><div style='font-size: 70%'>[Interface de Modulo / Eventos]</div>" .->11
+    8-. "<div>Persiste pedidos, itens,<br />historico e idempotency_keys</div><div style='font-size: 70%'>[JPA / JDBC]</div>" .->16
+    8-. "<div>Publica eventos de dominio na<br />mesma transacao</div><div style='font-size: 70%'>[Spring Modulith Events]</div>" .->14
+    9-. "<div>Le e persiste dados de<br />clientes</div><div style='font-size: 70%'>[JPA / JDBC]</div>" .->16
+    10-. "<div>Le dados de catalogo de<br />produtos</div><div style='font-size: 70%'>[JPA / JDBC]</div>" .->16
+    11-. "<div>Atualiza saldos e reservas<br />com controle de concorrencia</div><div style='font-size: 70%'>[JPA / JDBC]</div>" .->16
+    14-. "<div>Persiste e atualiza tabela<br />event_publication</div><div style='font-size: 70%'>[JDBC]</div>" .->16
+    14-. "<div>Entrega OrderCreatedEvent de<br />forma confiavel</div><div style='font-size: 70%'>[Evento Assincrono]</div>" .->12
+    14-. "<div>Entrega eventos de mudanca de<br />status</div><div style='font-size: 70%'>[Evento Assincrono]</div>" .->13
+    12-. "<div>Executa cobranca/estorno com<br />timeouts e SslBundles</div><div style='font-size: 70%'>[RestClient / HTTPS]</div>" .->4
+    12-. "<div>Notifica resultado do<br />pagamento</div><div style='font-size: 70%'>[Evento de Dominio]</div>" .->8
+    13-. "<div>Dispara e-mail/SMS/push</div><div style='font-size: 70%'>[RestClient / HTTPS]</div>" .->5
+    15-. "<div>Valida tokens de acesso</div><div style='font-size: 70%'>[Spring Security / JWKS]</div>" .->3
+
+  end

@@ -1,0 +1,28 @@
+graph LR
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["System Context View: Sistema de Gerenciamento de Pedidos"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    1["<div style='font-weight: bold'>Cliente</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Usuario final ou canal<br />consumidor (Web/Mobile) que<br />cria e acompanha pedidos.</div>"]
+    style 1 fill:#08427b,stroke:#052e56,color:#ffffff
+    2["<div style='font-weight: bold'>Operador de Pedidos</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Usuario interno que consulta,<br />gerencia status e trata<br />excecoes de pedidos.</div>"]
+    style 2 fill:#08427b,stroke:#052e56,color:#ffffff
+    3["<div style='font-weight: bold'>Provedor de Identidade (IdP)</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Autentica usuarios e emite<br />tokens de acesso (ex.:<br />OAuth2/OIDC - a confirmar).</div>"]
+    style 3 fill:#999999,stroke:#6b6b6b,color:#ffffff
+    4["<div style='font-weight: bold'>Gateway de Pagamento</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Processa autorizacoes,<br />capturas e estornos de<br />pagamentos (integracao<br />externa prevista).</div>"]
+    style 4 fill:#999999,stroke:#6b6b6b,color:#ffffff
+    5["<div style='font-weight: bold'>Servico de Notificacao</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Envia notificacoes por<br />e-mail, SMS ou push sobre o<br />status do pedido (integracao<br />externa prevista).</div>"]
+    style 5 fill:#999999,stroke:#6b6b6b,color:#ffffff
+    6["<div style='font-weight: bold'>Sistema de Gerenciamento de Pedidos</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Gerencia o ciclo de vida de<br />pedidos, garantindo<br />integridade transacional,<br />idempotencia e<br />observabilidade.</div>"]
+    style 6 fill:#1168bd,stroke:#0b4884,color:#ffffff
+
+    1-. "<div>Cria e acompanha pedidos</div><div style='font-size: 70%'>[HTTPS / REST JSON]</div>" .->6
+    2-. "<div>Consulta e gerencia pedidos</div><div style='font-size: 70%'>[HTTPS / REST JSON]</div>" .->6
+    1-. "<div>Autentica-se e obtem token</div><div style='font-size: 70%'>[HTTPS / OAuth2-OIDC]</div>" .->3
+    2-. "<div>Autentica-se e obtem token</div><div style='font-size: 70%'>[HTTPS / OAuth2-OIDC]</div>" .->3
+    6-. "<div>Valida tokens JWT / chaves<br />publicas</div><div style='font-size: 70%'>[HTTPS / JWKS]</div>" .->3
+    6-. "<div>Solicita autorizacao/captura<br />de pagamento</div><div style='font-size: 70%'>[HTTPS / REST JSON]</div>" .->4
+    6-. "<div>Envia notificacoes de status</div><div style='font-size: 70%'>[HTTPS / REST JSON]</div>" .->5
+
+  end

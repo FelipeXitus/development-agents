@@ -1,0 +1,36 @@
+graph LR
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["Container View: Sistema de Gerenciamento de Pedidos"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    1["<div style='font-weight: bold'>Cliente</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Usuario final ou canal<br />consumidor (Web/Mobile) que<br />cria e acompanha pedidos.</div>"]
+    style 1 fill:#08427b,stroke:#052e56,color:#ffffff
+    2["<div style='font-weight: bold'>Operador de Pedidos</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Usuario interno que consulta,<br />gerencia status e trata<br />excecoes de pedidos.</div>"]
+    style 2 fill:#08427b,stroke:#052e56,color:#ffffff
+    3["<div style='font-weight: bold'>Provedor de Identidade (IdP)</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Autentica usuarios e emite<br />tokens de acesso (ex.:<br />OAuth2/OIDC - a confirmar).</div>"]
+    style 3 fill:#999999,stroke:#6b6b6b,color:#ffffff
+    4["<div style='font-weight: bold'>Gateway de Pagamento</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Processa autorizacoes,<br />capturas e estornos de<br />pagamentos (integracao<br />externa prevista).</div>"]
+    style 4 fill:#999999,stroke:#6b6b6b,color:#ffffff
+    5["<div style='font-weight: bold'>Servico de Notificacao</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Envia notificacoes por<br />e-mail, SMS ou push sobre o<br />status do pedido (integracao<br />externa prevista).</div>"]
+    style 5 fill:#999999,stroke:#6b6b6b,color:#ffffff
+
+    subgraph 6 ["Sistema de Gerenciamento de Pedidos"]
+      style 6 fill:#ffffff,stroke:#0b4884,color:#0b4884
+
+      16[("<div style='font-weight: bold'>Banco de Dados Relacional</div><div style='font-size: 70%; margin-top: 0px'>[Container: PostgreSQL]</div><div style='font-size: 80%; margin-top:10px'>Armazena dados transacionais<br />de pedidos, itens, historico,<br />chaves de idempotencia e<br />registro de eventos<br />(event_publication).</div>")]
+      style 16 fill:#438dd5,stroke:#2e6295,color:#ffffff
+      7["<div style='font-weight: bold'>API de Pedidos (Monolito Modular)</div><div style='font-size: 70%; margin-top: 0px'>[Container: Java / Spring Boot / Spring Modulith]</div><div style='font-size: 80%; margin-top:10px'>Expoe a API REST, aplica<br />regras de negocio em modulos<br />isolados e publica eventos<br />transacionais.</div>"]
+      style 7 fill:#438dd5,stroke:#2e6295,color:#ffffff
+    end
+
+    1-. "<div>Autentica-se e obtem token</div><div style='font-size: 70%'>[HTTPS / OAuth2-OIDC]</div>" .->3
+    2-. "<div>Autentica-se e obtem token</div><div style='font-size: 70%'>[HTTPS / OAuth2-OIDC]</div>" .->3
+    1-. "<div>Consome endpoints<br />/api/v1/orders</div><div style='font-size: 70%'>[HTTPS / REST JSON]</div>" .->7
+    2-. "<div>Consome endpoints<br />administrativos de pedidos</div><div style='font-size: 70%'>[HTTPS / REST JSON]</div>" .->7
+    7-. "<div>Le e persiste dados<br />transacionais e eventos</div><div style='font-size: 70%'>[JDBC / TLS (HikariCP)]</div>" .->16
+    7-. "<div>Valida assinaturas e claims<br />de tokens</div><div style='font-size: 70%'>[HTTPS / JWKS]</div>" .->3
+    7-. "<div>Envia requisicoes de<br />pagamento via RestClient</div><div style='font-size: 70%'>[HTTPS / REST JSON]</div>" .->4
+    7-. "<div>Envia solicitacoes de<br />notificacao via RestClient</div><div style='font-size: 70%'>[HTTPS / REST JSON]</div>" .->5
+
+  end
