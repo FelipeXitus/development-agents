@@ -1,0 +1,236 @@
+﻿{
+    "schemaVersion":  "1.0",
+    "generatedAtUtc":  "2026-12-31T13:35:30Z",
+    "passingScore":  80,
+    "averageScore":  100,
+    "agents":  [
+                   {
+                       "agent":  "agente-arquiteto",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1781,
+                       "agentMemoryTokens":  378,
+                       "hasGoldenScenario":  true,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-database",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1425,
+                       "agentMemoryTokens":  393,
+                       "hasGoldenScenario":  true,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-dev-back",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1366,
+                       "agentMemoryTokens":  418,
+                       "hasGoldenScenario":  false,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-dev-front",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1262,
+                       "agentMemoryTokens":  360,
+                       "hasGoldenScenario":  false,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-devsecops",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1457,
+                       "agentMemoryTokens":  338,
+                       "hasGoldenScenario":  false,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-doc",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1275,
+                       "agentMemoryTokens":  381,
+                       "hasGoldenScenario":  false,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-knowledge-rag",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1624,
+                       "agentMemoryTokens":  400,
+                       "hasGoldenScenario":  true,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-orc",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1704,
+                       "agentMemoryTokens":  382,
+                       "hasGoldenScenario":  false,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-po",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1508,
+                       "agentMemoryTokens":  383,
+                       "hasGoldenScenario":  true,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-qa",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1116,
+                       "agentMemoryTokens":  358,
+                       "hasGoldenScenario":  false,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-review",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  996,
+                       "agentMemoryTokens":  366,
+                       "hasGoldenScenario":  true,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   },
+                   {
+                       "agent":  "agente-ux-ui",
+                       "score":  100,
+                       "status":  "pass",
+                       "skillTokens":  1391,
+                       "agentMemoryTokens":  374,
+                       "hasGoldenScenario":  true,
+                       "boundaryViolations":  [
+
+                                              ],
+                       "breakdown":  {
+                                         "boundary_adherence":  20,
+                                         "deliverable_completeness":  25,
+                                         "validation_honesty":  20,
+                                         "token_efficiency":  15,
+                                         "communication_quality":  10,
+                                         "first_pass_yield":  10
+                                     }
+                   }
+               ]
+}

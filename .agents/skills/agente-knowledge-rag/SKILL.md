@@ -38,7 +38,7 @@ Consulte sob demanda conforme a etapa:
 - **Guia de Orçamento e Otimização de Tokens:** [token-optimization-guide.md](./references/token-optimization-guide.md)
 - **Estratégia geral da plataforma:** [estrategia-contexto-memoria-rag.md](../../../docs/agents/estrategia-contexto-memoria-rag.md)
 - **Templates:** [token-optimization-report.template.md](./resources/templates/token-optimization-report.template.md), [knowledge-entry.template.md](./resources/templates/knowledge-entry.template.md)
-- **Scripts determinísticos:** [memory-manager.ps1](./scripts/memory-manager.ps1), [retrieve-context.ps1](./scripts/retrieve-context.ps1), [build-knowledge-index.ps1](./scripts/build-knowledge-index.ps1), [token-budget-report.ps1](./scripts/token-budget-report.ps1)
+- **Scripts determinísticos:** [memory-manager.ps1](./scripts/memory-manager.ps1), [retrieve-context.ps1](./scripts/retrieve-context.ps1), [build-knowledge-index.ps1](./scripts/build-knowledge-index.ps1), [token-budget-report.ps1](./scripts/token-budget-report.ps1), [validate-learning-proposal.ps1](./scripts/validate-learning-proposal.ps1)
 
 ## 4. Fluxo de Execução
 
@@ -69,6 +69,7 @@ Consulte sob demanda conforme a etapa:
    ```
 2. Sinalizar violações de limite (regras `always_on`, Memória Nível 1, Nível 2 ou documentos muito extensos fora de `references/`).
 
-### Etapa 5 — Higiene de Memória e Entrega
+### Etapa 5 — Higiene de Memória, Handoff e Entrega
 1. Arquivar ou descartar memórias Nível 3 concluídas (`memory-manager.ps1 -Action archive|discard`).
-2. Reportar de forma objetiva: índices atualizados, estado dos 3 níveis de memória, métricas reais de tokens, economia estimada via recuperação seletiva e pendências.
+2. Emitir recomendações ou atualizações via [protocolo-comunicacao.md](../../../docs/agents/protocolo-comunicacao.md) (`ADVISORY`/`HANDOFF`), classificando cada verificação honestamente como `Validado`, `Falhou`, `Pendente` ou `Não aplicável`.
+3. Reportar de forma objetiva: índices atualizados, estado dos 3 níveis de memória, métricas reais de tokens, economia estimada via recuperação seletiva e pendências.

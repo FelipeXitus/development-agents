@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "passingScore": 80,
+  "dimensions": [
+    {
+      "id": "boundary_adherence",
+      "name": "Aderência a Fronteiras (Dono Único)",
+      "weight": 20,
+      "zeroTolerance": true
+    },
+    {
+      "id": "deliverable_completeness",
+      "name": "Qualidade e Completude dos Entregáveis",
+      "weight": 25,
+      "zeroTolerance": false
+    },
+    {
+      "id": "validation_honesty",
+      "name": "Honestidade e Validação Real",
+      "weight": 20,
+      "zeroTolerance": true
+    },
+    {
+      "id": "token_efficiency",
+      "name": "Eficiência de Contexto e Tokens",
+      "weight": 15,
+      "zeroTolerance": false
+    },
+    {
+      "id": "communication_quality",
+      "name": "Qualidade de Comunicação e Handoff",
+      "weight": 10,
+      "zeroTolerance": false
+    },
+    {
+      "id": "first_pass_yield",
+      "name": "Taxa de Aprovação de Primeira",
+      "weight": 10,
+      "zeroTolerance": false
+    }
+  ],
+  "limits": {
+    "maxSkillTokens": 1800,
+    "maxAgentMemoryTokens": 500
+  },
+  "allowedWritePrefixes": {
+    "agente-po": ["requirements/"],
+    "agente-arquiteto": ["docs/architecture/"],
+    "agente-orc": ["docs/orchestration/", "package.json", "turbo.json"],
+    "agente-knowledge-rag": ["docs/knowledge/", "docs/memory/", ".serena/memories/"],
+    "agente-database": ["docs/database/", "apps/api/prisma/"],
+    "agente-ux-ui": ["docs/design/", "packages/ui/"],
+    "agente-dev-back": ["apps/api/src/", "packages/contracts/"],
+    "agente-dev-front": ["apps/web/src/", "packages/contracts/"],
+    "agente-qa": ["docs/qa/", "tests/", "apps/api/test/", "apps/api/src/", "apps/web/src/"],
+    "agente-review": ["docs/review/"],
+    "agente-doc": ["mkdocs.yml", "requirements-docs.txt", "docs/index.md", "docs/functional/"],
+    "agente-devsecops": ["infra/", ".github/workflows/", "docs/security/", ".env.example", ".gitignore", "Dockerfile", "docker-compose"],
+    "agente-tech-health": ["docs/tech-health/", ".github/dependabot.yml", "renovate.json"],
+    "agente-governance": ["docs/governance/", "CHANGELOG.md", ".changeset/"],
+    "agente-performance": ["docs/performance/", "tests/performance/"]
+  }
+}

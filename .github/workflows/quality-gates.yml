@@ -1,0 +1,53 @@
+name: Quality Gates — Plataforma Multiagente
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gates:
+    name: Executar Quality Gates (QG-01..QG-08)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Executar Quality Gates unificados
+        shell: pwsh
+        run: |
+          ./scripts/run-quality-gates.ps1 -WriteReport
+
+      - name: Publicar relatório JSON dos Quality Gates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-gates-report
+          path: docs/governance/quality-gates-report.json
+          if-no-files-found: warn
+
+  mkdocs-strict:
+    name: QG-07 — Build Estrito MkDocs Material
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar MkDocs Material e validar build --strict
+        run: |
+          pip install --no-cache-dir -r requirements-docs.txt
+          mkdocs build --strict

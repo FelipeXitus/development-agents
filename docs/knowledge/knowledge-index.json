@@ -1,9 +1,9 @@
 ﻿{
     "schemaVersion":  "1.0",
-    "generatedAtUtc":  "2026-12-31T13:30:15Z",
+    "generatedAtUtc":  "2026-12-31T13:34:56Z",
     "generator":  "agente-knowledge-rag/scripts/build-knowledge-index.ps1",
-    "documentCount":  21,
-    "totalEstTokens":  23191,
+    "documentCount":  23,
+    "totalEstTokens":  24048,
     "cacheStrategy":  "sha256-content-hash",
     "ragLayers":  [
                       "context7-external-docs",
@@ -295,9 +295,9 @@
                           "path":  "docs/knowledge/token-optimization-report.md",
                           "domain":  "knowledge",
                           "lines":  45,
-                          "chars":  1995,
+                          "chars":  1994,
                           "estimatedTokens":  499,
-                          "sha256":  "c9e65d5e7714a4713b66f5999b85f461f330e9a236d294b54c51531e595d8e30",
+                          "sha256":  "f2531dd943e97b08aa97bf17e5b1a817b62f464c7e6a068722acd0039d603dd6",
                           "headings":  [
                                            "Relatório de Otimização de Tokens e Conhecimento",
                                            "1. Consumo Medido por Camada",
@@ -305,17 +305,17 @@
                                            "3. Ganho com Recuperação Seletiva (RAG Local)",
                                            "4. Alertas e Recomendações"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T12:54:17Z"
+                          "lastModifiedUtc":  "2026-12-31T13:30:16Z"
                       },
                       {
                           "path":  "docs/memory/decisions-log.md",
                           "domain":  "memory",
-                          "lines":  20,
-                          "chars":  4447,
-                          "estimatedTokens":  1112,
-                          "sha256":  "c502cebff051cb9eb898ad51c1f8c4955fd9c34d16da87e8200b6d2c24c2b973",
+                          "lines":  21,
+                          "chars":  4952,
+                          "estimatedTokens":  1238,
+                          "sha256":  "8b7d15005dcbc328f848cdc958cb96b78364fed1e08420028e100a5f369e938a",
                           "headings":  "Registro Persistente de Decisões e Resultados",
-                          "lastModifiedUtc":  "2026-12-31T13:30:01Z"
+                          "lastModifiedUtc":  "2026-12-31T13:34:44Z"
                       },
                       {
                           "path":  "docs/memory/global-memory.md",
@@ -333,6 +333,31 @@
                                            "5. Qualidade e Ciclo de Memória"
                                        ],
                           "lastModifiedUtc":  "2026-12-31T13:29:45Z"
+                      },
+                      {
+                          "path":  "docs/memory/learning/learning-log.md",
+                          "domain":  "memory",
+                          "lines":  8,
+                          "chars":  486,
+                          "estimatedTokens":  122,
+                          "sha256":  "ef1ed13d40003e25ff46764e50680564b1fd74502887fdce4f71f85d7244e9df",
+                          "headings":  "Log de Aprendizagem Contínua Controlada",
+                          "lastModifiedUtc":  "2026-12-31T13:34:28Z"
+                      },
+                      {
+                          "path":  "docs/memory/learning/README.md",
+                          "domain":  "memory",
+                          "lines":  34,
+                          "chars":  2434,
+                          "estimatedTokens":  609,
+                          "sha256":  "21640f31cd4552e0deceef5e88bd1f3fff9ea376eb9b69642086ee20175a9d58",
+                          "headings":  [
+                                           "Aprendizagem Contínua Controlada (`docs/memory/learning/`)",
+                                           "Os 4 Guardrails Inegociáveis",
+                                           "Fluxo e Diretórios",
+                                           "Validar todas as propostas pendentes contra os 4 guardrails"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T13:34:28Z"
                       },
                       {
                           "path":  "docs/orchestration/monorepo-blueprint.md",

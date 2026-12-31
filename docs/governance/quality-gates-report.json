@@ -1,0 +1,64 @@
+﻿{
+    "schemaVersion":  "1.0",
+    "generatedAtUtc":  "2026-12-31T13:35:55Z",
+    "overallStatus":  "passed",
+    "blockingFailures":  0,
+    "gates":  [
+                  {
+                      "gate":  "QG-01",
+                      "name":  "Governanca, Links e Mensagens",
+                      "policy":  "blocking",
+                      "status":  "passed",
+                      "summary":  "check-orchestration e validate-messages aprovados"
+                  },
+                  {
+                      "gate":  "QG-02",
+                      "name":  "Memoria 3 Niveis e Orcamento de Tokens",
+                      "policy":  "blocking",
+                      "status":  "passed",
+                      "summary":  "3 niveis integros e todas as camadas dentro da meta (-Strict)"
+                  },
+                  {
+                      "gate":  "QG-03",
+                      "name":  "Seguranca Base, Segredos e SCA",
+                      "policy":  "blocking",
+                      "status":  "passed",
+                      "summary":  "Segredos/deps aprovados"
+                  },
+                  {
+                      "gate":  "QG-04",
+                      "name":  "Produto, Arquitetura C4 e Dados",
+                      "policy":  "blocking",
+                      "status":  "passed",
+                      "summary":  "PO e Database aprovados; Structurizr nao invocado (use -IncludeStructurizr para validar DSL)"
+                  },
+                  {
+                      "gate":  "QG-05",
+                      "name":  "Codigo, Design System e Review",
+                      "policy":  "blocking",
+                      "status":  "not_applicable",
+                      "summary":  "Pre-codigo (scripts e ambiente verificados; apps/ e packages/ui/ ainda nao inicializados)"
+                  },
+                  {
+                      "gate":  "QG-06",
+                      "name":  "Testes Automatizados e Cobertura (QA)",
+                      "policy":  "blocking",
+                      "status":  "not_applicable",
+                      "summary":  "Pre-codigo (ambiente QA verificado; nenhuma suite em apps/ ainda)"
+                  },
+                  {
+                      "gate":  "QG-07",
+                      "name":  "Documentacao e Portal MkDocs",
+                      "policy":  "blocking",
+                      "status":  "passed",
+                      "summary":  "nav e blocos Mermaid validados (mkdocs build --strict pendente localmente)"
+                  },
+                  {
+                      "gate":  "QG-08",
+                      "name":  "Governanca de Release e Performance",
+                      "policy":  "advisory",
+                      "status":  "not_applicable",
+                      "summary":  "Aguardando ativacao de agente-governance (Bloco 4) e agente-performance (Bloco 5)"
+                  }
+              ]
+}

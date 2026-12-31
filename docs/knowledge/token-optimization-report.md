@@ -12,21 +12,21 @@
 | --- | --- | --- | --- | --- | --- |
 | `always_on` (`AGENTS.md` + `.agents/rules/`) | 3 | 117 | ~2045 | <= 3.500 | Dentro da Meta |
 | Memória Nível 1 (`global-memory.md`) | 1 | 37 | ~586 | <= 1.200 | Dentro da Meta |
-| Skills ativas (média `SKILL.md`) | 12 | — | ~1402 / skill | <= 1.800 | Dentro da Meta |
+| Skills ativas (média `SKILL.md`) | 12 | — | ~1404 / skill | <= 1.800 | Dentro da Meta |
 | Memórias Nível 2 (média `agent-memory.md`) | 12 | — | ~378 / agente | <= 500 | Dentro da Meta |
-| Base indexada total (`knowledge-index.json`) | 21 | — | ~23191 | Sob demanda (RAG) | Validado |
+| Base indexada total (`knowledge-index.json`) | 23 | — | ~24048 | Sob demanda (RAG) | Validado |
 
 ## 2. Detalhamento por Agente Ativo (Progressive Disclosure)
 
 | Agente | `SKILL.md` (linhas / tokens) | Memória Nível 2 (linhas / tokens) |
 | --- | --- | --- |
-| `agente-arquiteto` | 91 / ~1783 | 18 / ~378 |
+| `agente-arquiteto` | 91 / ~1781 | 18 / ~378 |
 | `agente-database` | 70 / ~1425 | 17 / ~393 |
 | `agente-dev-back` | 74 / ~1366 | 18 / ~418 |
 | `agente-dev-front` | 68 / ~1262 | 18 / ~360 |
 | `agente-devsecops` | 79 / ~1457 | 17 / ~338 |
 | `agente-doc` | 64 / ~1275 | 17 / ~381 |
-| `agente-knowledge-rag` | 75 / ~1542 | 17 / ~400 |
+| `agente-knowledge-rag` | 75 / ~1561 | 17 / ~400 |
 | `agente-orc` | 82 / ~1704 | 17 / ~382 |
 | `agente-po` | 72 / ~1508 | 18 / ~383 |
 | `agente-qa` | 66 / ~1116 | 17 / ~358 |
@@ -35,7 +35,7 @@
 
 ## 3. Ganho com Recuperação Seletiva (RAG Local)
 
-- **Leitura completa da base documental:** ~23191 tokens (21 documentos ativos).
+- **Leitura completa da base documental:** ~24048 tokens (23 documentos ativos).
 - **Pacote seletivo típico via `retrieve-context.ps1` (top-5 trechos):** ~450 tokens.
 - **Economia estimada por delegação:** **~98.1%** de tokens de contexto documental.
 

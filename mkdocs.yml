@@ -54,8 +54,14 @@ nav:
   - Memória Persistente e Conhecimento (RAG):
       - Memória Global (Nível 1): memory/global-memory.md
       - Log de Decisões e Marcos: memory/decisions-log.md
+      - Aprendizagem Controlada (4 Guardrails): memory/learning/README.md
+      - Log de Aprendizagem: memory/learning/learning-log.md
       - Base de Conhecimento (RAG): knowledge/README.md
       - Relatório de Otimização de Tokens: knowledge/token-optimization-report.md
+  - Qualidade, Gates e Avaliação:
+      - Quality Gates Automatizados: governance/quality-gates.md
+      - Sistema de Avaliação de Agentes: evals/README.md
+      - Scorecard Baseline: evals/scorecards/EVAL-baseline.md
   - Arquitetura (Exemplo Piloto):
       - Especificação Técnica (Pedidos): architecture/specifications/especificacao-arquitetura-pedidos.md
       - Sequência de Pedido: architecture/diagrams/sequence/pedido-sequence.md
