@@ -11,7 +11,7 @@
 - **Produto (`agente-po`):** GitHub Issues, GitHub Projects, Markdown, Mermaid, JSON, YAML (PRD, histórias INVEST, Gherkin, MoSCoW).
 - **Orquestração e Monorepo (`agente-orc`):** Turborepo + GitHub Actions (`apps/api`, `apps/web`, `packages/ui`, `packages/contracts`, `packages/eslint-config`).
 - **Conhecimento e RAG (`agente-knowledge-rag`):** 3 níveis de memória, índice JSON com cache SHA-256, recuperação local determinística, PostgreSQL + `pgvector` (Compose pronto), busca híbrida e otimização de tokens.
-- **Banco de Dados (`agente-database` — Onda 7):** PostgreSQL, Prisma ORM/Migrate (`apps/api/prisma/`), SQL, pgAdmin, `EXPLAIN ANALYZE`.
+- **Banco de Dados (`agente-database`):** PostgreSQL (`16 + pgvector`), Prisma ORM/Migrate (`apps/api/prisma/`), SQL, pgAdmin, `EXPLAIN ANALYZE`.
 - **UX/UI e Design System (`agente-ux-ui` — Onda 8):** React, TypeScript, Tailwind CSS, `shadcn/ui`, Radix UI, Storybook (`packages/ui/`), WCAG 2.1 AA.
 - **Backend (`agente-dev-back`):** Node.js (v24+), TypeScript, NestJS, Prisma Client (`@prisma/client`), JWT, RBAC, REST + OpenAPI/Swagger, GraphQL, `class-validator`, `class-transformer`, ESLint, Prettier.
 - **Frontend (`agente-dev-front`):** React, TypeScript, Vite, Tailwind CSS, consumo de `packages/ui/`, Zod, React Hook Form, ESLint, Prettier.

@@ -12,7 +12,7 @@ Este documento centraliza o desenho dos **12 agentes especializados** do reposit
 | 2 | `agente-arquiteto` | Agente Arquiteto | **Ativo (Piloto)** | `docs/architecture/` |
 | 3 | `agente-orc` | Agente Orquestrador | **Ativo** | `docs/orchestration/`, coordenação raiz do monorepo |
 | 4 | `agente-knowledge-rag` | Agente Knowledge & RAG | **Ativo** | `docs/knowledge/`, `docs/memory/`, `.serena/memories/`, scripts de memória/RAG |
-| 5 | `agente-database` | Agente Database | Planejado (Onda 7) | `docs/database/`, `apps/api/prisma/` (`schema.prisma`, `migrations/`, SQL) |
+| 5 | `agente-database` | Agente Database | **Ativo** | `docs/database/`, `apps/api/prisma/` (`schema.prisma`, `migrations/`, SQL) |
 | 6 | `agente-ux-ui` | Agente UX/UI | Planejado (Onda 8) | `docs/design/`, `packages/ui/` (Design System, tokens, Storybook) |
 | 7 | `agente-dev-back` | Agente Desenvolvedor Backend | **Ativo** | `apps/api/src/` (consome `@prisma/client`) e `packages/contracts/` (coordenado) |
 | 8 | `agente-dev-front` | Agente Desenvolvedor Frontend | **Ativo** | `apps/web/src/` (consome `packages/ui/` e `packages/contracts/`) |
@@ -96,10 +96,11 @@ flowchart LR
 
 ---
 
-### 3.5 `agente-database` — Agente Database *(Planejado — Onda 7)*
+### 3.5 `agente-database` — Agente Database *(Ativo)*
 - **Responsabilidade:** projetar, implementar e otimizar a arquitetura de persistência de dados, garantindo integridade, consistência, segurança, desempenho e escalabilidade.
 - **Entregáveis:** modelos de dados, `apps/api/prisma/schema.prisma`, migrations, DER (Mermaid), índices, scripts SQL, relatórios `EXPLAIN ANALYZE`, estratégias de backup e documentação em `docs/database/`.
 - **Stack:** Serena, Context7, PostgreSQL, Prisma ORM, Prisma Migrate, SQL, Docker, Docker Compose, pgAdmin, `EXPLAIN ANALYZE`.
+- **Skill ativa:** [.agents/skills/agente-database/SKILL.md](../../.agents/skills/agente-database/SKILL.md)
 - **Fronteira clara:** dono único de `schema.prisma`, `migrations/` e SQL; `agente-dev-back` consome `@prisma/client`; `agente-devsecops` gerencia `infra/docker/` e `infra/terraform/`.
 
 ---
@@ -173,5 +174,5 @@ flowchart LR
 | **Onda 4 (Concluída)** | `agente-doc` | Skill de documentação, `mkdocs.yml`, `docs/index.md` e `verify-docs.ps1` |
 | **Fase A + Onda 5 (Concluída)** | Governança 8 → 12 + **`agente-po`** | Resolução de conflitos de fronteira (dono único) e ativação do `agente-po` (PRD, US, Backlog, GitHub Issues/Projects) |
 | **Onda 6 (Concluída)** | **`agente-knowledge-rag`** | Skill ativa, migração de `memory-manager.ps1`/`retrieve-context.ps1`, índice `knowledge-index.json`, `token-budget-report.ps1` e Compose evoluído para `pgvector` + `pgAdmin` |
-| **Onda 7 (Planejada)** | **`agente-database`** | Modelagem de dados, propriedade exclusiva de `prisma/`, migrations, `EXPLAIN ANALYZE`, backup e Compose (`pgvector`/`pgAdmin`) |
+| **Onda 7 (Concluída)** | **`agente-database`** | Skill ativa (PostgreSQL 16 + `pgvector`, Prisma ORM/Migrate, DER Mermaid, `EXPLAIN ANALYZE`, backup), Memória Nível 2, `docs/database/README.md` e `verify-database.ps1` |
 | **Onda 8 (Planejada)** | **`agente-ux-ui`** | Design System em `packages/ui/` (Radix/`shadcn/ui`/Tailwind/Storybook), tokens, wireframes e WCAG 2.1 AA |

@@ -52,10 +52,12 @@ jobs:
           test -f .agents/skills/agente-po/references/agent-memory.md
           test -f .agents/skills/agente-knowledge-rag/SKILL.md
           test -f .agents/skills/agente-knowledge-rag/references/agent-memory.md
+          test -f .agents/skills/agente-database/SKILL.md
+          test -f .agents/skills/agente-database/references/agent-memory.md
           test -f docs/knowledge/knowledge-index.json
           test -f mkdocs.yml
           test -f docs/index.md
-          echo "Governanca (12 papeis), 3 niveis de memoria, indice RAG, portal MkDocs e 10 skills ativas verificadas."
+          echo "Governanca (12 papeis), 3 niveis de memoria, indice RAG, portal MkDocs e 11 skills ativas verificadas."
 
       - name: Verificar ausência de arquivos .env sensíveis rastreados
         run: |

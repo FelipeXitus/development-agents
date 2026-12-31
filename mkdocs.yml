@@ -61,5 +61,7 @@ nav:
       - ADR-002 PostgreSQL e Flyway: architecture/adr/ADR-002-persistencia-postgresql-e-migracoes-flyway.md
       - ADR-003 API REST RFC 9457 e Idempotência: architecture/adr/ADR-003-padrao-api-rest-rfc9457-e-idempotencia.md
       - ADR-004 Eventos Transacionais: architecture/adr/ADR-004-comunicacao-interna-eventos-transacionais-spring-modulith.md
+  - Banco de Dados:
+      - Visão Geral de Persistência: database/README.md
   - Documentação Funcional:
       - Visão Geral Funcional: functional/README.md
