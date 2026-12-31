@@ -16,4 +16,5 @@
 | `agente-po` | **100/100** | PASS | ~1508 | ~383 | Sim |
 | `agente-qa` | **100/100** | PASS | ~1116 | ~358 | Planejado |
 | `agente-review` | **100/100** | PASS | ~996 | ~366 | Sim |
+| `agente-tech-health` | **100/100** | PASS | ~1339 | ~406 | Sim |
 | `agente-ux-ui` | **100/100** | PASS | ~1391 | ~374 | Sim |

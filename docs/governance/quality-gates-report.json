@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  "1.0",
-    "generatedAtUtc":  "2026-12-31T13:35:55Z",
+    "generatedAtUtc":  "2026-12-31T13:39:56Z",
     "overallStatus":  "passed",
     "blockingFailures":  0,
     "gates":  [
@@ -23,7 +23,7 @@
                       "name":  "Seguranca Base, Segredos e SCA",
                       "policy":  "blocking",
                       "status":  "passed",
-                      "summary":  "Segredos/deps aprovados"
+                      "summary":  "Segredos/deps aprovados + tech-health"
                   },
                   {
                       "gate":  "QG-04",

@@ -60,6 +60,8 @@ nav:
       - Relatório de Otimização de Tokens: knowledge/token-optimization-report.md
   - Qualidade, Gates e Avaliação:
       - Quality Gates Automatizados: governance/quality-gates.md
+      - Saúde Tecnológica (Tech-Health): tech-health/README.md
+      - Calendário EOL: tech-health/eol-calendar.md
       - Sistema de Avaliação de Agentes: evals/README.md
       - Scorecard Baseline: evals/scorecards/EVAL-baseline.md
   - Arquitetura (Exemplo Piloto):

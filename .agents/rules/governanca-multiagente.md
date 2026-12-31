@@ -8,7 +8,7 @@ description: Regras permanentes de governança, fronteiras de dono único e hand
 ## Fronteiras por Papel (Dono Único)
 
 - **`agente-po`:** dono de `requirements/` (PRD, histórias, regras de negócio, critérios de aceite, backlog) e GitHub Issues/Projects; não altera código de produção.
-- **`agente-arquiteto`, `agente-knowledge-rag`, `agente-review` e `agente-doc`:** somente leitura em código de produção (`apps/`); atuam respectivamente em `docs/architecture/`, `docs/knowledge/`+`docs/memory/`, `docs/review/` e `docs/functional/`+`mkdocs.yml`.
+- **`agente-arquiteto`, `agente-knowledge-rag`, `agente-review`, `agente-doc` e `agente-tech-health`:** somente leitura em código de produção (`apps/`); atuam respectivamente em `docs/architecture/`, `docs/knowledge/`+`docs/memory/`, `docs/review/`, `docs/functional/`+`mkdocs.yml` e `docs/tech-health/`.
 - **`agente-database`:** dono exclusivo de `docs/database/`, `apps/api/prisma/schema.prisma`, `migrations/` e scripts SQL.
 - **`agente-dev-back`:** implementa `apps/api/src/` e testes unitários iniciais consumindo `@prisma/client`; solicita alterações de schema ao `agente-database` e não altera ADRs aprovados.
 - **`agente-ux-ui`:** dono exclusivo de `docs/design/` e `packages/ui/` (Design System, tokens Tailwind, Radix/`shadcn/ui`, Storybook).

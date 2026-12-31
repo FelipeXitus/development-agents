@@ -1,6 +1,6 @@
-# Catálogo da Plataforma Multiagente (12 Agentes)
+# Catálogo da Plataforma Multiagente (15 Agentes)
 
-Este documento centraliza o desenho dos **12 agentes especializados** do repositório `development-agents`, tomando o **`agente-arquiteto`** como piloto estrutural e definindo fronteiras exclusivas sem sobreposição de competências.
+Este documento centraliza o desenho dos **15 agentes especializados** do repositório `development-agents`, tomando o **`agente-arquiteto`** como piloto estrutural e definindo fronteiras exclusivas sem sobreposição de competências.
 
 ---
 
@@ -20,6 +20,9 @@ Este documento centraliza o desenho dos **12 agentes especializados** do reposit
 | 10 | `agente-review` | Agente Revisor | **Ativo** | `docs/review/` (somente leitura em código) |
 | 11 | `agente-doc` | Agente Documentador | **Ativo** | `mkdocs.yml`, `docs/index.md`, `docs/functional/` e guias publicados |
 | 12 | `agente-devsecops` | Agente DevSecOps | **Ativo** | `infra/`, `Dockerfile*`, `docker-compose*`, `.github/workflows/`, `docs/security/` |
+| 13 | `agente-tech-health` | Agente de Evolução Tecnológica e Vulnerabilidades | **Ativo** | `docs/tech-health/` (somente leitura em código/pipelines; recomendações `ADVISORY` ao `agente-po`) |
+| 14 | `agente-governance` | Agente de Governança de Software | Planejado (Bloco 4) | `docs/governance/`, `CHANGELOG.md`, `.changeset/` (somente leitura em código de negócio) |
+| 15 | `agente-performance` | Agente de Performance | Planejado (Bloco 5) | `docs/performance/`, `tests/performance/` (somente leitura em `apps/`, `packages/`, `prisma/` e `infra/`) |
 
 ---
 
@@ -164,6 +167,27 @@ flowchart LR
 
 ---
 
+### 3.13 `agente-tech-health` — Agente de Evolução Tecnológica e Vulnerabilidades *(Ativo)*
+- **Responsabilidade:** monitorar continuamente a saúde tecnológica, identificar CVEs, dependências desatualizadas e tecnologias depreciadas ou em fim de suporte (EOL), avaliar riscos e recomendar atualizações priorizadas ao `agente-po`.
+- **Entregáveis:** inventário de dependências (`docs/tech-health/dependencies-inventory.json`), relatórios de vulnerabilidades, calendário EOL (`docs/tech-health/eol-calendar.md`), matriz de riscos, análise de impacto, planos de mitigação e evidências de resolução.
+- **Stack:** Gemini, Antigravity, MCP, Dependabot, `npm audit`, OSV-Scanner, Trivy, Renovate, GitHub Security Advisories, GitHub Actions, Markdown, JSON.
+- **Skill ativa:** [.agents/skills/agente-tech-health/SKILL.md](../../.agents/skills/agente-tech-health/SKILL.md)
+- **Fronteira clara:** somente leitura em `apps/`, `packages/`, `infra/` e `.github/workflows/`; recomenda ações via `ADVISORY` ao `agente-po` e coordena automação com `agente-devsecops`.
+
+---
+
+### 3.14 `agente-governance` — Agente de Governança de Software *(Planejado — Bloco 4)*
+- **Responsabilidade:** garantir governança do ciclo de vida, SemVer, Conventional Commits (`commitlint`), Changesets, rastreabilidade requisito↔código, conformidade documental/arquitetural e checklists de release.
+- **Stack:** Gemini, Antigravity, Git, GitHub, GitHub Actions, Conventional Commits, Semantic Versioning, Changesets, `commitlint`, Turborepo, Markdown, OpenAPI/Swagger, JSON, YAML.
+
+---
+
+### 3.15 `agente-performance` — Agente de Performance *(Planejado — Bloco 5)*
+- **Responsabilidade:** analisar, monitorar e otimizar desempenho, escalabilidade e consumo de recursos (frontend, backend, banco de dados e infraestrutura), encaminhando correções via `ADVISORY`.
+- **Stack:** Lighthouse, Chrome DevTools, k6 OSS, OpenTelemetry, PostgreSQL `EXPLAIN ANALYZE`, `pg_stat_statements`, Prometheus, Grafana OSS, Docker Compose.
+
+---
+
 ## 4. Roadmap de Construção (Ondas)
 
 | Onda | Agentes | Status / Entregável |
@@ -176,4 +200,8 @@ flowchart LR
 | **Fase A + Onda 5 (Concluída)** | Governança 8 → 12 + **`agente-po`** | Resolução de conflitos de fronteira (dono único) e ativação do `agente-po` (PRD, US, Backlog, GitHub Issues/Projects) |
 | **Onda 6 (Concluída)** | **`agente-knowledge-rag`** | Skill ativa, migração de `memory-manager.ps1`/`retrieve-context.ps1`, índice `knowledge-index.json`, `token-budget-report.ps1` e Compose evoluído para `pgvector` + `pgAdmin` |
 | **Onda 7 (Concluída)** | **`agente-database`** | Skill ativa (PostgreSQL 16 + `pgvector`, Prisma ORM/Migrate, DER Mermaid, `EXPLAIN ANALYZE`, backup), Memória Nível 2, `docs/database/README.md` e `verify-database.ps1` |
-| **Onda 8 (Concluída)** | **`agente-ux-ui`** | Skill ativa (Design System `packages/ui/`, tokens Tailwind, Radix/`shadcn/ui`, Storybook, wireframes, WCAG 2.1 AA), Memória Nível 2, `docs/design/README.md` e `verify-ui-system.ps1` — **12/12 agentes ativos** |
+| **Onda 8 (Concluída)** | **`agente-ux-ui`** | Skill ativa (Design System `packages/ui/`, tokens Tailwind, Radix/`shadcn/ui`, Storybook, wireframes, WCAG 2.1 AA), Memória Nível 2, `docs/design/README.md` e `verify-ui-system.ps1` — 12/12 agentes ativos |
+| **Blocos 1–2 (Concluídos)** | Governança, Evals, Quality Gates e Aprendizagem | Remoção de duplicidades, protocolo formal (`agent-message.schema.json`), enxugamento de memória/tokens, `run-quality-gates.ps1` (`QG-01..08`), `evaluate-agent.ps1` e 4 guardrails de aprendizagem |
+| **Bloco 3 / Onda 9 (Concluída)** | **`agente-tech-health`** | Skill ativa (CVEs, inventário, EOL, riscos, `ADVISORY` ao `agente-po`), Memória Nível 2, `docs/tech-health/` e `check-tech-health.ps1` — **13/15 agentes ativos** |
+| **Bloco 4 / Onda 10 (Planejada)** | **`agente-governance`** | Governança de ciclo de vida, SemVer, Conventional Commits, Changesets, `CHANGELOG.md`, auditoria e checklists de release |
+| **Bloco 5 / Onda 11 (Planejada)** | **`agente-performance`** | Benchmarks, testes de carga (k6), Lighthouse/DevTools, `EXPLAIN ANALYZE`/`pg_stat_statements`, Prometheus/Grafana/OpenTelemetry |

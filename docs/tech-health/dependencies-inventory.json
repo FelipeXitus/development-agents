@@ -1,0 +1,56 @@
+﻿{
+    "schemaVersion":  "1.0",
+    "generatedAtUtc":  "2026-12-31T13:39:15Z",
+    "generator":  "agente-tech-health/scripts/check-tech-health.ps1",
+    "componentCount":  8,
+    "components":  [
+                       {
+                           "name":  "node",
+                           "version":  "v24.12.0",
+                           "ecosystem":  "runtime",
+                           "source":  "local-environment"
+                       },
+                       {
+                           "name":  "python",
+                           "version":  "Python 3.14.2",
+                           "ecosystem":  "runtime",
+                           "source":  "local-environment"
+                       },
+                       {
+                           "name":  "pgvector/pgvector",
+                           "version":  "pg16",
+                           "ecosystem":  "docker-image",
+                           "source":  "infra/docker/docker-compose.local.yml"
+                       },
+                       {
+                           "name":  "dpage/pgadmin4",
+                           "version":  "8.14",
+                           "ecosystem":  "docker-image",
+                           "source":  "infra/docker/docker-compose.local.yml"
+                       },
+                       {
+                           "name":  "mkdocs-material",
+                           "version":  "\u003e=9.6,\u003c10.0",
+                           "ecosystem":  "pypi",
+                           "source":  "requirements-docs.txt"
+                       },
+                       {
+                           "name":  "actions/checkout",
+                           "version":  "v4",
+                           "ecosystem":  "github-actions",
+                           "source":  ".github/workflows/ci-governance.yml"
+                       },
+                       {
+                           "name":  "actions/upload-artifact",
+                           "version":  "v4",
+                           "ecosystem":  "github-actions",
+                           "source":  ".github/workflows/quality-gates.yml"
+                       },
+                       {
+                           "name":  "actions/setup-python",
+                           "version":  "v5",
+                           "ecosystem":  "github-actions",
+                           "source":  ".github/workflows/quality-gates.yml"
+                       }
+                   ]
+}
