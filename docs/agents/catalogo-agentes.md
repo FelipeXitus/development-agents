@@ -14,7 +14,7 @@ Este documento centraliza o desenho dos **8 agentes especializados** do reposit�
 | 4 | `agente-dev-front` | Agente Desenvolvedor Frontend | **Ativo** | `apps/web/` (ou frontend no monorepo), `packages/` compartilhados |
 | 5 | `agente-qa` | Agente QA | **Ativo** | Suítes de teste (integração/API/E2E) e `docs/qa/` |
 | 6 | `agente-review` | Agente Revisor | **Ativo** | `docs/review/` (somente leitura em código) |
-| 7 | `agente-doc` | Agente Documentador | Planejado | `docs/functional/`, configuração e build MkDocs Material |
+| 7 | `agente-doc` | Agente Documentador | **Ativo** | `mkdocs.yml`, `docs/index.md`, `docs/functional/` e páginas consolidadas |
 | 8 | `agente-devsecops` | Agente DevSecOps | **Ativo** | `infra/`, `Dockerfile*`, `docker-compose*`, `.github/workflows/`, `docs/security/` |
 
 ---
@@ -101,12 +101,13 @@ flowchart LR
 
 ---
 
-### 3.6 `agente-doc` — Agente Documentador *(Planejado)*
+### 3.6 `agente-doc` — Agente Documentador *(Ativo)*
 - **Responsabilidade:** consolidar a documentação técnica publicada e a documentação funcional da implementação.
 - **Entregáveis:** documentação técnica publicada e documentação funcional.
 - **Stack:** Mermaid, MkDocs Material.
+- **Skill ativa:** [.agents/skills/agente-doc/SKILL.md](../../.agents/skills/agente-doc/SKILL.md)
 - **Entradas:** especificações técnicas, ADRs, contratos OpenAPI/GraphQL, diagramas exportados/autorais, código implementado e relatórios de QA.
-- **Saídas:** portal/documentação em `docs/functional/` e estrutura MkDocs Material (`mkdocs.yml`, páginas técnicas e guias funcionais).
+- **Saídas:** portal/documentação em `docs/functional/` e estrutura MkDocs Material (`mkdocs.yml`, `requirements-docs.txt`, `docs/index.md`, páginas técnicas e guias funcionais).
 
 ---
 
@@ -140,7 +141,7 @@ Para minimizar retrabalho e validar integrações incrementalmente:
 | **Onda 1 (Concluída)** | `agente-orc` + `agente-devsecops` (base local/CI) | Estabelecer orquestração, blueprint Turborepo, Docker Compose local e CI inicial |
 | **Onda 2 (Concluída)** | `agente-dev-back` + `agente-dev-front` | Skills de implementação backend (NestJS/Prisma) e frontend (React/Vite/shadcn/ui) ativas com Memória Nível 2 e scripts de verificação |
 | **Onda 3 (Concluída)** | `agente-qa` + `agente-review` | Skills de QA (Vitest/RTL/MSW/Jest/Playwright/Newman) e Review somente leitura (Serena/Context7/ESLint/SonarQube) ativas com Memória Nível 2 e scripts de verificação |
-| **Onda 4 (Consolidação)** | `agente-doc` | Publicar documentação técnica e funcional consolidada em MkDocs Material + Mermaid |
+| **Onda 4 (Concluída)** | `agente-doc` | Skill de documentação técnica e funcional (MkDocs Material + Mermaid) ativa com `mkdocs.yml`, Memória Nível 2 e script `verify-docs.ps1` (8/8 agentes ativos) |
 
 ---
 

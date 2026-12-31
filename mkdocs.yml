@@ -1,0 +1,63 @@
+site_name: Development Agents — Plataforma Multiagente
+site_description: Documentação técnica, arquitetural e funcional da plataforma de engenharia assistida por múltiplos agentes.
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: pt
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Alternar para modo escuro
+    - scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Alternar para modo claro
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Início: index.md
+  - Plataforma Multiagente:
+      - Catálogo de Agentes: agents/catalogo-agentes.md
+      - Protocolo de Handoff: agents/protocolo-handoff.md
+      - Estratégia de Contexto, Memória e RAG: agents/estrategia-contexto-memoria-rag.md
+      - Blueprint do Monorepo: orchestration/monorepo-blueprint.md
+  - Memória Persistente:
+      - Memória Global (Nível 1): memory/global-memory.md
+      - Log de Decisões e Marcos: memory/decisions-log.md
+  - Arquitetura (Exemplo Piloto):
+      - Especificação Técnica (Pedidos): architecture/specifications/especificacao-arquitetura-pedidos.md
+      - Sequência de Pedido: architecture/diagrams/sequence/pedido-sequence.md
+      - ADR-001 Monólito Modular: architecture/adr/ADR-001-estilo-arquitetural-monolito-modular.md
+      - ADR-002 PostgreSQL e Flyway: architecture/adr/ADR-002-persistencia-postgresql-e-migracoes-flyway.md
+      - ADR-003 API REST RFC 9457 e Idempotência: architecture/adr/ADR-003-padrao-api-rest-rfc9457-e-idempotencia.md
+      - ADR-004 Eventos Transacionais: architecture/adr/ADR-004-comunicacao-interna-eventos-transacionais-spring-modulith.md
+  - Documentação Funcional:
+      - Visão Geral Funcional: functional/README.md
