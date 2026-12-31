@@ -1,0 +1,278 @@
+﻿{
+    "schemaVersion":  "1.0",
+    "generatedAtUtc":  "2026-12-31T12:47:50Z",
+    "generator":  "agente-knowledge-rag/scripts/build-knowledge-index.ps1",
+    "documentCount":  16,
+    "totalEstTokens":  22022,
+    "cacheStrategy":  "sha256-content-hash",
+    "ragLayers":  [
+                      "context7-external-docs",
+                      "serena-code-symbols",
+                      "local-deterministic-index",
+                      "pgvector-hybrid-planned-phase2"
+                  ],
+    "documents":  [
+                      {
+                          "path":  "AGENTS.md",
+                          "domain":  "governance",
+                          "lines":  70,
+                          "chars":  7340,
+                          "estimatedTokens":  1835,
+                          "sha256":  "11e1580858b2aa571d11f9155c6d2f9e23cb0c83abdcd2c33fb798906b706247",
+                          "headings":  [
+                                           "AGENTS.md — Governança do Workspace Multiagente",
+                                           "Catálogo de Agentes (12 Papéis)",
+                                           "Estrutura de Diretórios e Propriedade Exclusiva",
+                                           "Customizações Antigravity (`.agents/`)",
+                                           "Artefatos de Engenharia, Produto e Governança",
+                                           "Áreas de Implementação e Operação",
+                                           "Regras Permanentes Inegociáveis"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T12:47:35Z"
+                      },
+                      {
+                          "path":  "docs/agents/catalogo-agentes.md",
+                          "domain":  "agents",
+                          "lines":  178,
+                          "chars":  12605,
+                          "estimatedTokens":  3152,
+                          "sha256":  "3a045f95f6d58bc67498e7850c43b1add8106cb91d17288f6988aac3fae6d2cc",
+                          "headings":  [
+                                           "Catálogo da Plataforma Multiagente (12 Agentes)",
+                                           "1. Visão Geral do Ecossistema",
+                                           "2. Fluxo de Colaboração Entre Agentes",
+                                           "3. Ficha Técnica dos Agentes",
+                                           "3.1 `agente-po` — Agente Product Owner *(Ativo)*",
+                                           "3.2 `agente-arquiteto` — Agente Arquiteto *(Ativo — Piloto)*",
+                                           "3.3 `agente-orc` — Agente Orquestrador *(Ativo)*",
+                                           "3.4 `agente-knowledge-rag` — Agente Knowledge \u0026 RAG *(Ativo)*"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T12:47:35Z"
+                      },
+                      {
+                          "path":  "docs/agents/estrategia-contexto-memoria-rag.md",
+                          "domain":  "agents",
+                          "lines":  91,
+                          "chars":  7033,
+                          "estimatedTokens":  1759,
+                          "sha256":  "075a812f86c654012aa0b52a54a5d5eb5dc5d41b915e7c8a0329f477bb57ff86",
+                          "headings":  [
+                                           "Estratégia de Otimização do Ambiente Multiagente (Contexto, Memória e RAG)",
+                                           "1. Contexto Mínimo",
+                                           "Regras Práticas",
+                                           "2. Memória Persistente",
+                                           "3. Especialização",
+                                           "4. Execução Determinística",
+                                           "5. Delegação Inteligente",
+                                           "6. Arquitetura de Memória em 3 Níveis"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T12:47:06Z"
+                      },
+                      {
+                          "path":  "docs/agents/protocolo-handoff.md",
+                          "domain":  "agents",
+                          "lines":  47,
+                          "chars":  4351,
+                          "estimatedTokens":  1088,
+                          "sha256":  "4d635c73d2694c8ff1540595658b2b90ce87ebaa30b77045ade8f15b99c4a883",
+                          "headings":  [
+                                           "Protocolo de Handoff Entre Agentes",
+                                           "1. Princípios",
+                                           "2. Convenção de Arquivos e Localização",
+                                           "Estados Permitidos",
+                                           "3. Contratos de Transição (Matriz de Gates — 12 Agentes)"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T12:41:45Z"
+                      },
+                      {
+                          "path":  "docs/architecture/adr/ADR-001-estilo-arquitetural-monolito-modular.md",
+                          "domain":  "architecture",
+                          "lines":  64,
+                          "chars":  4361,
+                          "estimatedTokens":  1091,
+                          "sha256":  "ce8f7e7bce9ba94a9de5ee60a33fb4ca2226f9ead50f3a2c562ddb3c5b792a6a",
+                          "headings":  [
+                                           "ADR-001: Adoção de Arquitetura Monolítica Modular com Spring Modulith",
+                                           "Contexto",
+                                           "Decisão",
+                                           "Justificativa",
+                                           "Alternativas Consideradas",
+                                           "Alternativa A: Arquitetura de Microsserviços desde o início",
+                                           "Alternativa B: Monólito Tradicional em Camadas Técnicas (`controller/`, `service/`, `repository/`)",
+                                           "Vantagens e Desvantagens"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T10:34:59Z"
+                      },
+                      {
+                          "path":  "docs/architecture/adr/ADR-002-persistencia-postgresql-e-migracoes-flyway.md",
+                          "domain":  "architecture",
+                          "lines":  66,
+                          "chars":  4435,
+                          "estimatedTokens":  1109,
+                          "sha256":  "fced117da9512285069b40ce98e4e7c4dc5454f4c30b68247810a83e9194866f",
+                          "headings":  [
+                                           "ADR-002: Persistência em PostgreSQL, Controle de Concorrência e Migrações com Flyway",
+                                           "Contexto",
+                                           "Decisão",
+                                           "Justificativa",
+                                           "Alternativas Consideradas",
+                                           "Alternativa A: Liquibase para migrações de banco",
+                                           "Alternativa B: DDL gerenciado automaticamente pelo Hibernate (`ddl-auto=update`)",
+                                           "Alternativa C: Bancos físicos separados por módulo desde o início"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T10:34:59Z"
+                      },
+                      {
+                          "path":  "docs/architecture/adr/ADR-003-padrao-api-rest-rfc9457-e-idempotencia.md",
+                          "domain":  "architecture",
+                          "lines":  66,
+                          "chars":  3993,
+                          "estimatedTokens":  999,
+                          "sha256":  "b657bdddb7ebc2ee78e0669adf0e240bbb3f5f0665188e535c8ac17c43c626e1",
+                          "headings":  [
+                                           "ADR-003: Padrão de API REST, Respostas de Erro RFC 9457 e Idempotência",
+                                           "Contexto",
+                                           "Decisão",
+                                           "Justificativa",
+                                           "Alternativas Consideradas",
+                                           "Alternativa A: Formato proprietário customizado de erro JSON",
+                                           "Alternativa B: Não implementar chave de idempotência na API (confiar apenas no cliente)",
+                                           "Alternativa C: Versionamento por cabeçalho HTTP (`Accept` / Media Type)"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T09:44:14Z"
+                      },
+                      {
+                          "path":  "docs/architecture/adr/ADR-004-comunicacao-interna-eventos-transacionais-spring-modulith.md",
+                          "domain":  "architecture",
+                          "lines":  63,
+                          "chars":  4481,
+                          "estimatedTokens":  1121,
+                          "sha256":  "5fe338cf27064bfeabf2a33913e958e8fb3c773832ef8d8b843168adbd6d92b8",
+                          "headings":  [
+                                           "ADR-004: Comunicação Interna e Integrações via Eventos Transacionais (Spring Modulith) e `RestClient`",
+                                           "Contexto",
+                                           "Decisão",
+                                           "Justificativa",
+                                           "Alternativas Consideradas",
+                                           "Alternativa A: Chamadas síncronas diretas a serviços externos dentro da transação de criação do pedido",
+                                           "Alternativa B: Introduzir um broker de mensageria externo (Kafka / RabbitMQ) desde o primeiro dia",
+                                           "Vantagens e Desvantagens"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T09:44:14Z"
+                      },
+                      {
+                          "path":  "docs/architecture/diagrams/c4/workspace.dsl",
+                          "domain":  "architecture",
+                          "lines":  119,
+                          "chars":  7735,
+                          "estimatedTokens":  1934,
+                          "sha256":  "867c35400d3a6f8d13950c9f8fa875287291cd93df2505cc08fcf27b8c0d9113",
+                          "headings":  {
+
+                                       },
+                          "lastModifiedUtc":  "2026-12-31T10:34:59Z"
+                      },
+                      {
+                          "path":  "docs/architecture/diagrams/sequence/pedido-sequence.md",
+                          "domain":  "architecture",
+                          "lines":  23,
+                          "chars":  437,
+                          "estimatedTokens":  110,
+                          "sha256":  "b2e21acec92f4d58f7028ec48b13e77dc26df54691b7aed74b2bb2ed7734744d",
+                          "headings":  "Diagrama de sequência: Criação de pedido",
+                          "lastModifiedUtc":  "2026-12-31T09:46:42Z"
+                      },
+                      {
+                          "path":  "docs/architecture/specifications/especificacao-arquitetura-pedidos.md",
+                          "domain":  "architecture",
+                          "lines":  174,
+                          "chars":  19252,
+                          "estimatedTokens":  4813,
+                          "sha256":  "7e76666b16ca8828429e0284cf366aca76090072ce576d39986fafabde478832",
+                          "headings":  [
+                                           "Especificação Técnica de Arquitetura — Sistema de Gerenciamento de Pedidos",
+                                           "1. Contexto e Análise do Estado Atual",
+                                           "1.1 Inspeção do Workspace (Serena)",
+                                           "1.2 Referências Técnicas Validadas (Context7)",
+                                           "2. Escopo, Premissas e Requisitos",
+                                           "2.1 Objetivos de Negócio (Premissas Iniciais)",
+                                           "2.2 Requisitos Funcionais Assumidos (a confirmar com stakeholders)",
+                                           "2.3 Requisitos Não Funcionais a Esclarecer (Pendências Críticas)"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T10:34:59Z"
+                      },
+                      {
+                          "path":  "docs/functional/README.md",
+                          "domain":  "functional",
+                          "lines":  9,
+                          "chars":  656,
+                          "estimatedTokens":  164,
+                          "sha256":  "632ee3276a839ba11cca71feea60d448454bd0e597264645be09e09dda861274",
+                          "headings":  [
+                                           "Documentação Funcional",
+                                           "Status Atual"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T12:26:10Z"
+                      },
+                      {
+                          "path":  "docs/knowledge/README.md",
+                          "domain":  "knowledge",
+                          "lines":  27,
+                          "chars":  1528,
+                          "estimatedTokens":  382,
+                          "sha256":  "394101e9c1c92adaa4158642848fefe5dd656e264f3d8d72d97fa635e171d1ed",
+                          "headings":  [
+                                           "Base de Conhecimento Estruturada (`docs/knowledge/`)",
+                                           "Artefatos Gerenciados",
+                                           "Operação Local (Scripts Determinísticos)",
+                                           "1. Atualizar índice estruturado e hashes de cache",
+                                           "2. Recuperar somente trechos relevantes (RAG local)",
+                                           "3. Auditar os 3 níveis de memória",
+                                           "4. Gerar/atualizar relatório real de otimização de tokens"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T12:47:06Z"
+                      },
+                      {
+                          "path":  "docs/memory/decisions-log.md",
+                          "domain":  "memory",
+                          "lines":  17,
+                          "chars":  3370,
+                          "estimatedTokens":  843,
+                          "sha256":  "7fcfc759dc9217aa31db0d78aefb81216e136beee2077f7874f72cb73d514263",
+                          "headings":  "Registro Persistente de Decisões e Resultados",
+                          "lastModifiedUtc":  "2026-12-31T12:47:35Z"
+                      },
+                      {
+                          "path":  "docs/memory/global-memory.md",
+                          "domain":  "memory",
+                          "lines":  57,
+                          "chars":  4412,
+                          "estimatedTokens":  1103,
+                          "sha256":  "ec0b1826d4bd2f8128e022bb4645376936231ce23c1d76b5b4372c1227caf48c",
+                          "headings":  [
+                                           "Memória Global do Projeto (Nível 1)",
+                                           "1. Stack Tecnológica Oficial da Plataforma",
+                                           "2. Padrões Arquiteturais",
+                                           "3. Convenções de Código e Repositório",
+                                           "4. Regras de Segurança (*Security by Design*)",
+                                           "5. Critérios Gerais de Qualidade"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T12:47:35Z"
+                      },
+                      {
+                          "path":  "docs/orchestration/monorepo-blueprint.md",
+                          "domain":  "orchestration",
+                          "lines":  40,
+                          "chars":  2075,
+                          "estimatedTokens":  519,
+                          "sha256":  "10788614f47289a4937907a2bc1f97090594abaca8c4522a03ea29a42957661c",
+                          "headings":  [
+                                           "Blueprint do Monorepo Turborepo (12 Agentes)",
+                                           "1. Topologia Alvo de Workspaces e Propriedade Exclusiva",
+                                           "2. Contrato de Scripts Raiz",
+                                           "3. Integração com Infraestrutura Local e CI/CD (`agente-devsecops`)"
+                                       ],
+                          "lastModifiedUtc":  "2026-12-31T12:41:45Z"
+                      }
+                  ]
+}

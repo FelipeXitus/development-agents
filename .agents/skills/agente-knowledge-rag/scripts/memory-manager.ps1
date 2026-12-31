@@ -102,13 +102,14 @@ switch ($Action) {
     }
 
     "audit" {
-        Write-Host "=== Auditoria de Memoria (3 Niveis) ==="
+        Write-Host "=== Auditoria de Memoria — 3 Niveis (agente-knowledge-rag) ==="
         $failed = $false
 
         # Nivel 1 — Memoria Global
         $globalMem = Join-Path $RepoRoot "docs\memory\global-memory.md"
         $decisionsLog = Join-Path $RepoRoot "docs\memory\decisions-log.md"
         $serenaMem = Join-Path $RepoRoot ".serena\memories\global_context.md"
+        $kbIndex = Join-Path $RepoRoot "docs\knowledge\knowledge-index.json"
 
         if (Test-Path -LiteralPath $globalMem) {
             $lines = (Get-Content -LiteralPath $globalMem).Count
@@ -132,6 +133,12 @@ switch ($Action) {
             Write-Host "[WARN] Espelho Serena ausente: .serena/memories/global_context.md"
         }
 
+        if (Test-Path -LiteralPath $kbIndex) {
+            Write-Host "[OK]   Indice RAG local: docs/knowledge/knowledge-index.json"
+        } else {
+            Write-Host "[WARN] Indice RAG local ausente; execute build-knowledge-index.ps1"
+        }
+
         # Nivel 2 — Memoria Especializada por skill ativa
         $skillsDir = Join-Path $RepoRoot ".agents\skills"
         $skills = Get-ChildItem -Path $skillsDir -Directory -ErrorAction SilentlyContinue | Where-Object {
@@ -143,7 +150,8 @@ switch ($Action) {
             $am = Join-Path $s.FullName "references\agent-memory.md"
             if (Test-Path -LiteralPath $am) {
                 $cnt = (Get-Content -LiteralPath $am).Count
-                Write-Host "  [OK]   $($s.Name): references/agent-memory.md ($cnt linhas)"
+                $warnL2 = if ($cnt -gt 40) { " [WARN: >40 linhas]" } else { "" }
+                Write-Host "  [OK]   $($s.Name): references/agent-memory.md ($cnt linhas)$warnL2"
             } else {
                 Write-Host "  [FAIL] $($s.Name): references/agent-memory.md AUSENTE"
                 $failed = $true

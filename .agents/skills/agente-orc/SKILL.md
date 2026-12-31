@@ -38,7 +38,7 @@ Consulte sob demanda conforme a etapa:
 - **Guia de Turborepo, GitHub Actions e MCP:** [turborepo-and-ci-guide.md](./references/turborepo-and-ci-guide.md)
 - **Catálogo de agentes e matriz de papéis:** [catalogo-agentes.md](../../../docs/agents/catalogo-agentes.md)
 - **Protocolo formal de handoff:** [protocolo-handoff.md](../../../docs/agents/protocolo-handoff.md)
-- **Scripts determinísticos locais:** [check-orchestration.ps1](./scripts/check-orchestration.ps1), [memory-manager.ps1](./scripts/memory-manager.ps1), [retrieve-context.ps1](./scripts/retrieve-context.ps1)
+- **Scripts determinísticos locais:** [check-orchestration.ps1](./scripts/check-orchestration.ps1) (e scripts de memória/RAG mantidos pelo `agente-knowledge-rag` em `.agents/skills/agente-knowledge-rag/scripts/`)
 
 ## 4. Fluxo de Execução
 
@@ -54,7 +54,7 @@ Consulte sob demanda conforme a etapa:
 
 ### Etapa 3 — Delegação Estruturada e Contexto Mínimo
 1. Aplicar a matriz de delegação inteligente em [orchestration-playbook.md](./references/orchestration-playbook.md) para acionar **somente** os agentes necessários.
-2. Criar a Memória de Tarefa (Nível 3) via `memory-manager.ps1 -Action create` e usar `retrieve-context.ps1` para selecionar apenas os arquivos e trechos estritamente relevantes.
+2. Solicitar/executar a Memória de Tarefa (Nível 3) via `.agents/skills/agente-knowledge-rag/scripts/memory-manager.ps1 -Action create` e usar `.agents/skills/agente-knowledge-rag/scripts/retrieve-context.ps1` para selecionar apenas os arquivos e trechos estritamente relevantes.
 3. Gerar handoff em `docs/orchestration/handoffs/` com escopo, entradas exatas, restrições e critérios de aceite (*Definition of Done*), verificando o gate em [protocolo-handoff.md](../../../docs/agents/protocolo-handoff.md).
 
 ### Etapa 4 — Coordenação e Gestão de Loops (`qa` / `review` / `devsecops`)
@@ -67,7 +67,7 @@ Consulte sob demanda conforme a etapa:
 1. Executar os scripts de auditoria local:
    ```powershell
    powershell -ExecutionPolicy Bypass -File ".agents/skills/agente-orc/scripts/check-orchestration.ps1"
-   powershell -ExecutionPolicy Bypass -File ".agents/skills/agente-orc/scripts/memory-manager.ps1" -Action audit
+   powershell -ExecutionPolicy Bypass -File ".agents/skills/agente-knowledge-rag/scripts/memory-manager.ps1" -Action audit
    ```
 2. Arquivar ou descartar a Memória de Tarefa (Nível 3) concluída e registrar decisões/marcos em `docs/memory/decisions-log.md`.
 3. Quando o monorepo Turborepo estiver ativo, verificar execução dos pipelines (`lint`, `typecheck`, `test`, `build`) e status dos workflows do GitHub Actions.

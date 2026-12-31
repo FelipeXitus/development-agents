@@ -1,11 +1,13 @@
-# Ambiente local de desenvolvimento (Onda 1 — agente-devsecops)
-# Uso:
+# Ambiente local de desenvolvimento (PostgreSQL + pgvector + pgAdmin opcional)
+# Uso basico (somente PostgreSQL + pgvector):
 #   1. Copie .env.example na raiz para .env e defina valores locais.
 #   2. Execute: docker compose --env-file .env -f infra/docker/docker-compose.local.yml up -d
+# Uso com pgAdmin (perfil tools — Onda 7 / agente-database):
+#   docker compose --env-file .env --profile tools -f infra/docker/docker-compose.local.yml up -d
 
 services:
   postgres:
-    image: postgres:16.4-alpine
+    image: pgvector/pgvector:pg16
     container_name: dev-agents-postgres
     restart: unless-stopped
     environment:
@@ -25,8 +27,27 @@ services:
       retries: 5
       start_period: 10s
 
+  pgadmin:
+    image: dpage/pgadmin4:8.14
+    container_name: dev-agents-pgadmin
+    profiles: ["tools"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:?Defina PGADMIN_DEFAULT_EMAIL no arquivo .env}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Defina PGADMIN_DEFAULT_PASSWORD no arquivo .env}
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - dev_net
+
 volumes:
   postgres_data:
+  pgadmin_data:
 
 networks:
   dev_net:

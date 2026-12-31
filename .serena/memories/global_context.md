@@ -2,7 +2,7 @@
 
 - **Workspace:** `development-agents` — plataforma multiagente em Antigravity + Gemini + Serena + Context7 + Turborepo + GitHub Actions.
 - **Fonte canônica da Memória Nível 1:** `docs/memory/global-memory.md`.
-- **Skills ativas (9/12):** `agente-po`, `agente-arquiteto` (Piloto), `agente-orc`, `agente-devsecops`, `agente-dev-back`, `agente-dev-front`, `agente-qa`, `agente-review`, `agente-doc`.
-- **Skills planejadas (Ondas 6–8):** `agente-knowledge-rag`, `agente-database`, `agente-ux-ui`.
+- **Skills ativas (10/12):** `agente-po`, `agente-arquiteto` (Piloto), `agente-orc`, `agente-knowledge-rag`, `agente-devsecops`, `agente-dev-back`, `agente-dev-front`, `agente-qa`, `agente-review`, `agente-doc`.
+- **Skills planejadas (Ondas 7–8):** `agente-database`, `agente-ux-ui`.
 - **SSOT Arquitetural:** `docs/architecture/diagrams/c4/workspace.dsl` (C4) e `docs/architecture/adr/`.
 - **Invariantes:** não alterar código de produção em papéis analíticos/documentais; zero segredos versionados; nunca fabricar resultados de validação; arquivar ou descartar memórias de tarefa (Nível 3) após conclusão.

@@ -19,8 +19,8 @@ Antes de acionar múltiplos agentes, classifique a demanda e execute apenas o su
 
 ## 2. Contexto Mínimo e Ciclo de Vida da Memória de Tarefa (Nível 3)
 
-1. Antes de delegar, criar a Memória Nível 3 em `docs/memory/tasks/active/` com `scripts/memory-manager.ps1 -Action create`.
-2. Usar `scripts/retrieve-context.ps1` (RAG local) para localizar **apenas** os trechos e arquivos exatos a incluir em **Arquivos Relevantes** e **Resumo das Decisões Anteriores**.
+1. Antes de delegar, criar a Memória Nível 3 em `docs/memory/tasks/active/` com `.agents/skills/agente-knowledge-rag/scripts/memory-manager.ps1 -Action create`.
+2. Usar `.agents/skills/agente-knowledge-rag/scripts/retrieve-context.ps1` (RAG local) para localizar **apenas** os trechos e arquivos exatos a incluir em **Arquivos Relevantes** e **Resumo das Decisões Anteriores**.
 3. Não colar históricos completos ou documentos extensos no handoff — referenciar caminhos e linhas.
 4. Ao concluir a tarefa:
    - Se tiver valor histórico de auditoria → `memory-manager.ps1 -Action archive -TaskId ...`

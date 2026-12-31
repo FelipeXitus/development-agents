@@ -43,8 +43,9 @@ Um agente **não carrega** guias de outros especialistas (ex.: `agente-dev-back`
 Tarefas repetitivas, previsíveis ou auditáveis devem ser executadas por **scripts versionados** em vez de passos manuais sujeitos a variação do modelo:
 - **Arquitetura C4:** `.agents/skills/agente-arquiteto/scripts/structurizr.ps1` (`version`, `validate`, `inspect`, `export`, `all`).
 - **Orquestração e links:** `.agents/skills/agente-orc/scripts/check-orchestration.ps1`.
-- **Gestão dos 3 níveis de memória:** `.agents/skills/agente-orc/scripts/memory-manager.ps1` (`create`, `archive`, `discard`, `audit`).
-- **Recuperação seletiva de contexto (RAG local):** `.agents/skills/agente-orc/scripts/retrieve-context.ps1`.
+- **Gestão dos 3 níveis de memória:** `.agents/skills/agente-knowledge-rag/scripts/memory-manager.ps1` (`create`, `archive`, `discard`, `audit`).
+- **Indexação e orçamento de tokens:** `.agents/skills/agente-knowledge-rag/scripts/build-knowledge-index.ps1` e `token-budget-report.ps1`.
+- **Recuperação seletiva de contexto (RAG local):** `.agents/skills/agente-knowledge-rag/scripts/retrieve-context.ps1`.
 - **Segurança, ambiente e infra:** `.agents/skills/agente-devsecops/scripts/devsecops-check.ps1`.
 
 ---
@@ -83,8 +84,7 @@ Em vez de carregar grandes volumes de documentação ou código no prompt, a pla
 
 ### Camada 3 — RAG de Conhecimento Interno do Projeto
 - **Fase 1 — Recuperação Determinística Local (Ativa hoje):**
-  - Script [retrieve-context.ps1](../../.agents/skills/agente-orc/scripts/retrieve-context.ps1) realiza busca seletiva por palavras-chave e escopo sobre `requirements/`, `docs/architecture/`, `docs/agents/`, `docs/memory/` (excluindo `archive/`) e `docs/orchestration/`, retornando apenas os trechos mais relevantes (*top-K* com caminho e linha) para compor a Memória de Tarefa (Nível 3).
-- **Fase 2 — RAG Semântico com Embeddings (Evolução Planejada):**
-  - **Gatilho de adoção:** quando o acervo documental/ADR/contratos ultrapassar dezenas de arquivos extensos e a busca lexical perder precisão semântica.
-  - **Opções alinhadas à stack:** **Gemini Embeddings (`gemini-embedding-001` / `gemini-embedding-2`)** ou **Gemini File Search Store**, ou índice vetorial local em **PostgreSQL + `pgvector`** (reaproveitando o serviço PostgreSQL de `infra/docker/docker-compose.local.yml`).
-  - **Status:** `Planejado (Fase 2)` — não provisionado prematuramente para respeitar simplicidade na Onda 1.
+  - Script [retrieve-context.ps1](../../.agents/skills/agente-knowledge-rag/scripts/retrieve-context.ps1) realiza busca seletiva por palavras-chave e escopo sobre `requirements/`, `docs/architecture/`, `docs/agents/`, `docs/knowledge/`, `docs/memory/` (excluindo `archive/`), `docs/database/`, `docs/design/` e `docs/orchestration/`, retornando apenas os trechos mais relevantes (*top-K* com caminho, linha e economia estimada de tokens) para compor a Memória de Tarefa (Nível 3).
+  - Script [build-knowledge-index.ps1](../../.agents/skills/agente-knowledge-rag/scripts/build-knowledge-index.ps1) gera `docs/knowledge/knowledge-index.json` com hash SHA-256 (cache incremental) e estimativa de tokens.
+- **Fase 2 — RAG Semântico e Híbrido com `pgvector` (Infra preparada / Evolução):**
+  - **Motor pronto no ambiente local:** `infra/docker/docker-compose.local.yml` já utiliza `pgvector/pgvector:pg16`, pronto para `CREATE EXTENSION IF NOT EXISTS vector;` e busca híbrida (`tsvector` + `pgvector` HNSW + RRF) coordenada entre `agente-knowledge-rag` e `agente-database`.

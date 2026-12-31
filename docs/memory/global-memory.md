@@ -10,7 +10,7 @@
 - **Ambiente e Inteligência:** Antigravity + Gemini + Serena MCP + Context7 MCP.
 - **Produto (`agente-po`):** GitHub Issues, GitHub Projects, Markdown, Mermaid, JSON, YAML (PRD, histórias INVEST, Gherkin, MoSCoW).
 - **Orquestração e Monorepo (`agente-orc`):** Turborepo + GitHub Actions (`apps/api`, `apps/web`, `packages/ui`, `packages/contracts`, `packages/eslint-config`).
-- **Conhecimento e RAG (`agente-knowledge-rag` — Onda 6):** 3 níveis de memória, PostgreSQL + `pgvector`, embeddings locais, busca híbrida, cache e otimização de tokens.
+- **Conhecimento e RAG (`agente-knowledge-rag`):** 3 níveis de memória, índice JSON com cache SHA-256, recuperação local determinística, PostgreSQL + `pgvector` (Compose pronto), busca híbrida e otimização de tokens.
 - **Banco de Dados (`agente-database` — Onda 7):** PostgreSQL, Prisma ORM/Migrate (`apps/api/prisma/`), SQL, pgAdmin, `EXPLAIN ANALYZE`.
 - **UX/UI e Design System (`agente-ux-ui` — Onda 8):** React, TypeScript, Tailwind CSS, `shadcn/ui`, Radix UI, Storybook (`packages/ui/`), WCAG 2.1 AA.
 - **Backend (`agente-dev-back`):** Node.js (v24+), TypeScript, NestJS, Prisma Client (`@prisma/client`), JWT, RBAC, REST + OpenAPI/Swagger, GraphQL, `class-validator`, `class-transformer`, ESLint, Prettier.

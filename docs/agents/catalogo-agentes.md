@@ -11,7 +11,7 @@ Este documento centraliza o desenho dos **12 agentes especializados** do reposit
 | 1 | `agente-po` | Agente Product Owner | **Ativo** | `requirements/` (PRD, histórias, backlog, regras de negócio) e GitHub Issues/Projects |
 | 2 | `agente-arquiteto` | Agente Arquiteto | **Ativo (Piloto)** | `docs/architecture/` |
 | 3 | `agente-orc` | Agente Orquestrador | **Ativo** | `docs/orchestration/`, coordenação raiz do monorepo |
-| 4 | `agente-knowledge-rag` | Agente Knowledge & RAG | Planejado (Onda 6) | `docs/knowledge/`, `docs/memory/`, `.serena/memories/`, scripts de memória/RAG |
+| 4 | `agente-knowledge-rag` | Agente Knowledge & RAG | **Ativo** | `docs/knowledge/`, `docs/memory/`, `.serena/memories/`, scripts de memória/RAG |
 | 5 | `agente-database` | Agente Database | Planejado (Onda 7) | `docs/database/`, `apps/api/prisma/` (`schema.prisma`, `migrations/`, SQL) |
 | 6 | `agente-ux-ui` | Agente UX/UI | Planejado (Onda 8) | `docs/design/`, `packages/ui/` (Design System, tokens, Storybook) |
 | 7 | `agente-dev-back` | Agente Desenvolvedor Backend | **Ativo** | `apps/api/src/` (consome `@prisma/client`) e `packages/contracts/` (coordenado) |
@@ -87,10 +87,11 @@ flowchart LR
 
 ---
 
-### 3.4 `agente-knowledge-rag` — Agente Knowledge & RAG *(Planejado — Onda 6)*
+### 3.4 `agente-knowledge-rag` — Agente Knowledge & RAG *(Ativo)*
 - **Responsabilidade:** gerenciar a memória técnica compartilhada (3 níveis), organizar e recuperar conhecimento, indexar/preservar decisões arquiteturais (somente leitura em ADRs) e otimizar o consumo de tokens dos agentes.
-- **Entregáveis:** base de conhecimento estruturada (`docs/knowledge/`), memória persistente (`docs/memory/`, `.serena/memories/`), índices de documentação, busca semântica e híbrida (`pgvector` + embeddings locais), cache e relatórios de otimização de tokens.
+- **Entregáveis:** base de conhecimento estruturada (`docs/knowledge/`), memória persistente (`docs/memory/`, `.serena/memories/`), índices de documentação (`knowledge-index.json`), busca semântica e híbrida (`pgvector` + embeddings locais), cache e relatórios de otimização de tokens.
 - **Stack:** Gemini, Antigravity, MCP, PostgreSQL, `pgvector`, RAG, Embeddings locais, Markdown, Git, JSON.
+- **Skill ativa:** [.agents/skills/agente-knowledge-rag/SKILL.md](../../.agents/skills/agente-knowledge-rag/SKILL.md)
 - **Fronteira clara:** conhecimento *agent-first* (diferente do portal humano MkDocs do `agente-doc`); somente leitura em ADRs e código de produção.
 
 ---
@@ -171,6 +172,6 @@ flowchart LR
 | **Onda 3 (Concluída)** | `agente-qa` + `agente-review` | Skills de QA e Review somente leitura com scripts de verificação |
 | **Onda 4 (Concluída)** | `agente-doc` | Skill de documentação, `mkdocs.yml`, `docs/index.md` e `verify-docs.ps1` |
 | **Fase A + Onda 5 (Concluída)** | Governança 8 → 12 + **`agente-po`** | Resolução de conflitos de fronteira (dono único) e ativação do `agente-po` (PRD, US, Backlog, GitHub Issues/Projects) |
-| **Onda 6 (Planejada)** | **`agente-knowledge-rag`** | Migração/evolução da camada de memória + RAG híbrido (`pgvector`/embeddings locais) + otimização de tokens |
+| **Onda 6 (Concluída)** | **`agente-knowledge-rag`** | Skill ativa, migração de `memory-manager.ps1`/`retrieve-context.ps1`, índice `knowledge-index.json`, `token-budget-report.ps1` e Compose evoluído para `pgvector` + `pgAdmin` |
 | **Onda 7 (Planejada)** | **`agente-database`** | Modelagem de dados, propriedade exclusiva de `prisma/`, migrations, `EXPLAIN ANALYZE`, backup e Compose (`pgvector`/`pgAdmin`) |
 | **Onda 8 (Planejada)** | **`agente-ux-ui`** | Design System em `packages/ui/` (Radix/`shadcn/ui`/Tailwind/Storybook), tokens, wireframes e WCAG 2.1 AA |

@@ -159,7 +159,9 @@ function Run-DockerCheck {
             $probe = Invoke-NativeQuiet -Exe "docker" -CmdArgs @("compose", "version")
             if ($probe.Code -eq 0) {
                 $env:POSTGRES_PASSWORD = if ($env:POSTGRES_PASSWORD) { $env:POSTGRES_PASSWORD } else { "validation_placeholder_only" }
-                $cfg = Invoke-NativeQuiet -Exe "docker" -CmdArgs @("compose", "-f", $cf.FullName, "config", "--quiet")
+                $env:PGADMIN_DEFAULT_EMAIL = if ($env:PGADMIN_DEFAULT_EMAIL) { $env:PGADMIN_DEFAULT_EMAIL } else { "admin@local.dev" }
+                $env:PGADMIN_DEFAULT_PASSWORD = if ($env:PGADMIN_DEFAULT_PASSWORD) { $env:PGADMIN_DEFAULT_PASSWORD } else { "validation_placeholder_only" }
+                $cfg = Invoke-NativeQuiet -Exe "docker" -CmdArgs @("compose", "--profile", "tools", "-f", $cf.FullName, "config", "--quiet")
                 if ($cfg.Code -eq 0) {
                     Write-Host "[OK]   Compose valido: $($cf.Name)"
                 } else {

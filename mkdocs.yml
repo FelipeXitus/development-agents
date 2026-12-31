@@ -49,9 +49,11 @@ nav:
       - Protocolo de Handoff: agents/protocolo-handoff.md
       - Estratégia de Contexto, Memória e RAG: agents/estrategia-contexto-memoria-rag.md
       - Blueprint do Monorepo: orchestration/monorepo-blueprint.md
-  - Memória Persistente:
+  - Memória Persistente e Conhecimento (RAG):
       - Memória Global (Nível 1): memory/global-memory.md
       - Log de Decisões e Marcos: memory/decisions-log.md
+      - Base de Conhecimento (RAG): knowledge/README.md
+      - Relatório de Otimização de Tokens: knowledge/token-optimization-report.md
   - Arquitetura (Exemplo Piloto):
       - Especificação Técnica (Pedidos): architecture/specifications/especificacao-arquitetura-pedidos.md
       - Sequência de Pedido: architecture/diagrams/sequence/pedido-sequence.md

@@ -50,9 +50,12 @@ jobs:
           test -f .agents/skills/agente-doc/references/agent-memory.md
           test -f .agents/skills/agente-po/SKILL.md
           test -f .agents/skills/agente-po/references/agent-memory.md
+          test -f .agents/skills/agente-knowledge-rag/SKILL.md
+          test -f .agents/skills/agente-knowledge-rag/references/agent-memory.md
+          test -f docs/knowledge/knowledge-index.json
           test -f mkdocs.yml
           test -f docs/index.md
-          echo "Governanca (12 papeis), 3 niveis de memoria, portal MkDocs e 9 skills ativas verificadas."
+          echo "Governanca (12 papeis), 3 niveis de memoria, indice RAG, portal MkDocs e 10 skills ativas verificadas."
 
       - name: Verificar ausência de arquivos .env sensíveis rastreados
         run: |
@@ -80,9 +83,12 @@ jobs:
         if: hashFiles('infra/docker/docker-compose.local.yml') != ''
         env:
           POSTGRES_PASSWORD: ci_validation_placeholder
+          PGADMIN_DEFAULT_EMAIL: admin@local.dev
+          PGADMIN_DEFAULT_PASSWORD: ci_validation_placeholder
         run: |
           docker compose -f infra/docker/docker-compose.local.yml config --quiet
-          echo "Docker Compose local valido."
+          docker compose --profile tools -f infra/docker/docker-compose.local.yml config --quiet
+          echo "Docker Compose local (postgres/pgvector + profile tools/pgadmin) valido."
 
       - name: Auditoria de dependências (SCA — ativa quando existir package-lock.json)
         if: hashFiles('package-lock.json') != ''

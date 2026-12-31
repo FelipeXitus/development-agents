@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$Query,
 
-    [ValidateSet("all", "architecture", "agents", "memory", "orchestration", "requirements")]
+    [ValidateSet("all", "architecture", "agents", "memory", "knowledge", "orchestration", "requirements", "database", "design")]
     [string]$Scope = "all",
 
     [int]$MaxResults = 5,
@@ -21,9 +21,12 @@ $scopeMap = @{
     "architecture"  = @("docs\architecture")
     "agents"        = @("docs\agents", ".agents\rules", ".agents\skills")
     "memory"        = @("docs\memory")
+    "knowledge"     = @("docs\knowledge")
     "orchestration" = @("docs\orchestration")
     "requirements"  = @("requirements")
-    "all"           = @("AGENTS.md", "requirements", "docs\agents", "docs\memory", "docs\architecture", "docs\orchestration")
+    "database"      = @("docs\database")
+    "design"        = @("docs\design")
+    "all"           = @("AGENTS.md", "requirements", "docs\agents", "docs\knowledge", "docs\memory", "docs\architecture", "docs\database", "docs\design", "docs\orchestration")
 }
 
 $terms = ($Query -split '\s+' | Where-Object { $_.Length -ge 2 } | ForEach-Object { $_.ToLowerInvariant() } | Select-Object -Unique)
@@ -51,12 +54,16 @@ $files = $files | Where-Object {
 } | Sort-Object FullName -Unique
 
 $results = @()
+$totalCharsScanned = 0
 
 foreach ($file in $files) {
     $lines = Get-Content -LiteralPath $file.FullName -ErrorAction SilentlyContinue
     if (-not $lines) { continue }
 
-    $fileTextLower = ($lines -join "`n").ToLowerInvariant()
+    $rawText = ($lines -join "`n")
+    $totalCharsScanned += $rawText.Length
+    $fileTextLower = $rawText.ToLowerInvariant()
+
     $matchedTerms = @()
     $score = 0
     foreach ($t in $terms) {
@@ -64,14 +71,12 @@ foreach ($file in $files) {
         $cnt = [regex]::Matches($fileTextLower, $escaped).Count
         if ($cnt -gt 0) {
             $matchedTerms += $t
-            # Bonus por diversidade de termos + ocorrencias limitadas para evitar vies de arquivos longos
             $score += 10 + [Math]::Min($cnt, 5)
         }
     }
 
     if ($score -eq 0) { continue }
 
-    # Localiza a melhor linha de ancora (maior numero de termos na mesma linha)
     $bestIdx = 0
     $bestLineScore = -1
     for ($i = 0; $i -lt $lines.Count; $i++) {
@@ -103,8 +108,15 @@ foreach ($file in $files) {
 
 $top = $results | Sort-Object -Property @{ Expression = "Score"; Descending = $true }, Path | Select-Object -First $MaxResults
 
-Write-Host "=== RAG Local Deterministico (retrieve-context) ==="
-Write-Host "Query: `"$Query`" | Scope: $Scope | Arquivos varridos: $($files.Count) | Retornados: $($top.Count)/$($results.Count)"
+$returnedChars = 0
+foreach ($r in $top) { $returnedChars += $r.Snippet.Length }
+$estFullTokens = [Math]::Ceiling($totalCharsScanned / 4.0)
+$estReturnedTokens = [Math]::Ceiling($returnedChars / 4.0)
+$savingsPct = if ($estFullTokens -gt 0) { [Math]::Round((1 - ($estReturnedTokens / $estFullTokens)) * 100, 1) } else { 0 }
+
+Write-Host "=== RAG Local Deterministico (agente-knowledge-rag) ==="
+Write-Host "Query: `"$Query`" | Scope: $Scope | Arquivos: $($files.Count) | Retornados: $($top.Count)/$($results.Count)"
+Write-Host "Tokens estimados: ~$estReturnedTokens retornados vs ~$estFullTokens base completa (economia ~${savingsPct}%)"
 Write-Host ""
 
 if ($top.Count -eq 0) {
