@@ -1,9 +1,33 @@
+# Ambiente e segredos
 .env
 .env.*
 !.env.example
+
+# Python / MkDocs
 .venv/
 venv/
 __pycache__/
 *.pyc
+site/
+
+# Node.js / Turborepo / Build
 node_modules/
+.turbo/
+dist/
+build/
+
+# Testes e cobertura (Vitest / Jest / Playwright)
+coverage/
+playwright-report/
+test-results/
+
+# Terraform / Infra
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Sistema operacional
 .DS_Store
+Thumbs.db
