@@ -17,8 +17,8 @@ Este protocolo padroniza a passagem de trabalho entre os **12 agentes** do repos
 
 - **Handoffs coordenados pelo fluxo geral:** `docs/orchestration/handoffs/HANDOFF-<origem>-para-<destino>-<id>.md`
 - **Handoffs específicos de arquitetura:** `docs/architecture/handoff/HANDOFF-arquiteto-para-<destino>-<id>.md`
-- **Template padrão (com envelope YAML obrigatório):** [.agents/templates/skill-blueprint/handoff-template.md](../../.agents/templates/skill-blueprint/handoff-template.md)
-- **Protocolo formal de comunicação e schema JSON:** [protocolo-comunicacao.md](protocolo-comunicacao.md) e [.agents/schemas/agent-message.schema.json](../../.agents/schemas/agent-message.schema.json)
+- **Template padrão (com envelope YAML obrigatório):** `.agents/templates/skill-blueprint/handoff-template.md`
+- **Protocolo formal de comunicação e schema JSON:** [protocolo-comunicacao.md](protocolo-comunicacao.md) e `.agents/schemas/agent-message.schema.json`
 
 ### Estados Permitidos
 - `Rascunho` — em elaboração pelo agente de origem.

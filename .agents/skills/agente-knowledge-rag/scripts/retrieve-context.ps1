@@ -18,15 +18,15 @@ param(
 $ErrorActionPreference = "Stop"
 
 $scopeMap = @{
-    "architecture"  = @("docs\architecture")
-    "agents"        = @("docs\agents", ".agents\rules", ".agents\skills")
-    "memory"        = @("docs\memory")
-    "knowledge"     = @("docs\knowledge")
-    "orchestration" = @("docs\orchestration")
+    "architecture"  = @("docs/architecture")
+    "agents"        = @("docs/agents", ".agents/rules", ".agents/skills")
+    "memory"        = @("docs/memory")
+    "knowledge"     = @("docs/knowledge")
+    "orchestration" = @("docs/orchestration")
     "requirements"  = @("requirements")
-    "database"      = @("docs\database")
-    "design"        = @("docs\design")
-    "all"           = @("AGENTS.md", "requirements", "docs\agents", "docs\knowledge", "docs\memory", "docs\architecture", "docs\database", "docs\design", "docs\orchestration")
+    "database"      = @("docs/database")
+    "design"        = @("docs/design")
+    "all"           = @("AGENTS.md", "requirements", "docs/agents", "docs/knowledge", "docs/memory", "docs/architecture", "docs/database", "docs/design", "docs/orchestration")
 }
 
 $terms = ($Query -split '\s+' | Where-Object { $_.Length -ge 2 } | ForEach-Object { $_.ToLowerInvariant() } | Select-Object -Unique)
@@ -49,8 +49,8 @@ foreach ($rel in $scopeMap[$Scope]) {
 }
 
 $files = $files | Where-Object {
-    ($IncludeArchive -or ($_.FullName -notmatch '\\docs\\memory\\tasks\\archive\\')) -and
-    ($_.FullName -notmatch '\\docs\\architecture\\diagrams\\exports\\')
+    ($IncludeArchive -or ($_.FullName -notmatch '[\\/]docs[\\/]memory[\\/]tasks[\\/]archive[\\/]')) -and
+    ($_.FullName -notmatch '[\\/]docs[\\/]architecture[\\/]diagrams[\\/]exports[\\/]')
 } | Sort-Object FullName -Unique
 
 $results = @()
@@ -95,7 +95,7 @@ foreach ($file in $files) {
     $endIdx = [Math]::Min($lines.Count - 1, $bestIdx + $ContextLines)
     $snippet = ($lines[$startIdx..$endIdx] -join "`n")
 
-    $relPath = $file.FullName.Replace($RepoRoot + "\", "").Replace("\", "/")
+    $relPath = [regex]::Replace($file.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
     $results += [PSCustomObject]@{
         Score        = $score
         MatchedTerms = ($matchedTerms -join ", ")

@@ -6,7 +6,7 @@ Este framework mede objetivamente a qualidade, segurança, aderência a fronteir
 
 ## 1. Rubrica Oficial (0–100 Pontos)
 
-Definida de forma legível por máquina em [.agents/evals/rubric.json](../../.agents/evals/rubric.json):
+Definida de forma legível por máquina em `.agents/evals/rubric.json`:
 
 | # | Dimensão | Peso | Tolerância Zero? | Critério Principal |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Definida de forma legível por máquina em [.agents/evals/rubric.json](../../.ag
 
 ## 2. Cenários Golden e Execução
 
-- **Suíte baseline:** [.agents/evals/scenarios/baseline-scenarios.json](../../.agents/evals/scenarios/baseline-scenarios.json) (3 categorias por agente: *Happy Path*, *Ambiguidade/Premissa* e *Teste de Fronteira/Honestidade*).
+- **Suíte baseline:** `.agents/evals/scenarios/baseline-scenarios.json` (3 categorias por agente: *Happy Path*, *Ambiguidade/Premissa* e *Teste de Fronteira/Honestidade*).
 - **Scorecards gerados:** `docs/evals/scorecards/`
 
 ```powershell

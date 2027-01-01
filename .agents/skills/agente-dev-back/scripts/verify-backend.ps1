@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$AppDir = "apps\api",
+    [string]$AppDir = "apps/api",
     [string]$RepoRoot = (Get-Location).Path
 )
 
@@ -31,13 +31,16 @@ function Invoke-Step {
 
 Write-Host "=== Verificacao Backend (agente-dev-back) ==="
 
+$isWin = ($PSVersionTable.PSEdition -eq "Desktop") -or ($IsWindows -eq $true)
+$npmExe = if ($isWin) { "npm.cmd" } else { "npm" }
+
 # 1. Ambiente Node / npm
-if (-not (Get-Command node -ErrorAction SilentlyContinue) -or -not (Get-Command npm.cmd -ErrorAction SilentlyContinue)) {
-    Write-Error "Node.js ou npm.cmd nao encontrado no PATH."
+if (-not (Get-Command node -ErrorAction SilentlyContinue) -or -not (Get-Command $npmExe -ErrorAction SilentlyContinue)) {
+    Write-Error "Node.js ou $npmExe nao encontrado no PATH."
     exit 2
 }
 $nodeVer = (& node -v)
-$npmVer = (& npm.cmd -v)
+$npmVer = (& $npmExe -v)
 Write-Host "[OK]   Ambiente: Node $nodeVer | npm $npmVer"
 
 $fullAppDir = Join-Path $RepoRoot $AppDir
@@ -57,7 +60,7 @@ $failed = $false
 # 2. Scripts padrao de qualidade backend (sem duplicar validacao DDL do agente-database)
 foreach ($step in @("lint", "typecheck", "test", "build")) {
     if ($scripts -contains $step) {
-        $c = Invoke-Step -Label "npm run $step" -Exe "npm.cmd" -CmdArgs @("run", $step) -WorkDir $fullAppDir
+        $c = Invoke-Step -Label "npm run $step" -Exe $npmExe -CmdArgs @("run", $step) -WorkDir $fullAppDir
         if ($c -ne 0) { $failed = $true }
     } else {
         Write-Host "[PEND] Script '$step' nao definido em $AppDir\package.json."

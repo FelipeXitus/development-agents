@@ -2,7 +2,7 @@
 
 - **Status:** Proposto
 - **Data:** 2026-12-31
-- **Contexto Relacionado:** [Especificação Técnica](../specifications/especificacao-arquitetura-pedidos.md) · [Diagramas Mermaid](../diagrams/diagramas-mermaid-pedidos.md)
+- **Contexto Relacionado:** [Especificação Técnica](../specifications/especificacao-arquitetura-pedidos.md) · [Diagrama de Sequência](../diagrams/sequence/pedido-sequence.md)
 
 ---
 

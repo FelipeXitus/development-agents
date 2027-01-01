@@ -31,9 +31,13 @@ function Invoke-QaCmd {
     return $code
 }
 
+$isWin = ($PSVersionTable.PSEdition -eq "Desktop") -or ($IsWindows -eq $true)
+$npmExe = if ($isWin) { "npm.cmd" } else { "npm" }
+$npxExe = if ($isWin) { "npx.cmd" } else { "npx" }
+
 function Run-EnvCheck {
     Write-Host "=== QA: Ambiente e Ferramentas (env) ==="
-    foreach ($t in @("node", "npm.cmd", "npx.cmd", "newman", "playwright")) {
+    foreach ($t in @("node", $npmExe, $npxExe, "newman", "playwright")) {
         $cmd = Get-Command $t -ErrorAction SilentlyContinue
         if ($cmd) {
             Write-Host "[OK]   $t : disponivel ($($cmd.Source))"
@@ -47,7 +51,7 @@ function Run-EnvCheck {
 
 function Run-UnitAndComponentChecks {
     Write-Host "=== QA: Testes Unitarios e de Componente (Jest / Vitest / RTL) ==="
-    $targets = @("apps\api", "apps\web")
+    $targets = @("apps/api", "apps/web")
     $ranAny = $false
     $failed = $false
 
@@ -62,11 +66,11 @@ function Run-UnitAndComponentChecks {
         $scripts = if ($pkg.scripts) { $pkg.scripts.PSObject.Properties.Name } else { @() }
         if ($scripts -contains "test:cov") {
             $ranAny = $true
-            $c = Invoke-QaCmd -Label "$rel -> npm run test:cov" -Exe "npm.cmd" -CmdArgs @("run", "test:cov") -WorkDir $dir
+            $c = Invoke-QaCmd -Label "$rel -> npm run test:cov" -Exe $npmExe -CmdArgs @("run", "test:cov") -WorkDir $dir
             if ($c -ne 0) { $failed = $true }
         } elseif ($scripts -contains "test") {
             $ranAny = $true
-            $c = Invoke-QaCmd -Label "$rel -> npm run test" -Exe "npm.cmd" -CmdArgs @("run", "test") -WorkDir $dir
+            $c = Invoke-QaCmd -Label "$rel -> npm run test" -Exe $npmExe -CmdArgs @("run", "test") -WorkDir $dir
             if ($c -ne 0) { $failed = $true }
         } else {
             Write-Host "[PEND] Script de teste ausente em $rel\package.json."
@@ -81,7 +85,7 @@ function Run-UnitAndComponentChecks {
 
 function Run-ApiChecks {
     Write-Host "=== QA: Testes de Contrato / API (Newman) ==="
-    $apiDir = Join-Path $RepoRoot "tests\api"
+    $apiDir = Join-Path $RepoRoot "tests/api"
     $collections = if (Test-Path -LiteralPath $apiDir) {
         Get-ChildItem -Path $apiDir -Filter "*.postman_collection.json" -ErrorAction SilentlyContinue
     } else { @() }
@@ -113,7 +117,8 @@ function Run-E2eChecks {
         Write-Host ""
         return 0
     }
-    $localPw = Join-Path $RepoRoot "node_modules\.bin\playwright.cmd"
+    $pwBin = if ($isWin) { "playwright.cmd" } else { "playwright" }
+    $localPw = Join-Path $RepoRoot "node_modules/.bin/$pwBin"
     if (Test-Path -LiteralPath $localPw) {
         $c = Invoke-QaCmd -Label "playwright test" -Exe $localPw -CmdArgs @("test") -WorkDir $pwConfig.DirectoryName
         return $c

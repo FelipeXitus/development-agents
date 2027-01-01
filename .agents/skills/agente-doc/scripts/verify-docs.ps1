@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet("env", "nav", "mermaid", "build", "all")]
+    [ValidateSet("env", "nav", "links", "mermaid", "build", "all")]
     [string]$Action = "all",
 
     [string]$RepoRoot = (Get-Location).Path
@@ -9,8 +9,10 @@ param(
 $ErrorActionPreference = "Stop"
 
 function Get-MkDocsExe {
-    $venvMkdocs = Join-Path $RepoRoot ".venv\Scripts\mkdocs.exe"
-    if (Test-Path -LiteralPath $venvMkdocs) { return $venvMkdocs }
+    foreach ($candidate in @(".venv/Scripts/mkdocs.exe", ".venv/bin/mkdocs")) {
+        $p = Join-Path $RepoRoot $candidate
+        if (Test-Path -LiteralPath $p) { return $p }
+    }
     $cmd = Get-Command mkdocs -ErrorAction SilentlyContinue
     if ($cmd) { return $cmd.Source }
     return $null
@@ -18,11 +20,17 @@ function Get-MkDocsExe {
 
 function Run-EnvCheck {
     Write-Host "=== Doc: Ambiente e Ferramentas (env) ==="
-    $py = Get-Command python -ErrorAction SilentlyContinue
+    $isWin = ($PSVersionTable.PSEdition -eq "Desktop") -or ($IsWindows -eq $true)
+    $pyOrder = if ($isWin) { @("python", "python3") } else { @("python3", "python") }
+    $py = $null
+    foreach ($cand in $pyOrder) {
+        $c = Get-Command $cand -ErrorAction SilentlyContinue
+        if ($c -and $c.Source -notmatch 'WindowsApps') { $py = $c; break }
+    }
     if ($py) {
         $prev = $ErrorActionPreference
         $ErrorActionPreference = "Continue"
-        $pyVer = (& python --version 2>&1 | Out-String).Trim()
+        $pyVer = (& $py.Source --version 2>&1 | Out-String).Trim()
         $ErrorActionPreference = $prev
         Write-Host "[OK]   python: $pyVer ($($py.Source))"
     } else {
@@ -37,7 +45,7 @@ function Run-EnvCheck {
         $ErrorActionPreference = $prev
         Write-Host "[OK]   mkdocs: $mkVer ($mk)"
     } else {
-        Write-Host "[PEND] mkdocs: nao instalado (instale com: python -m venv .venv; .\.venv\Scripts\pip install -r requirements-docs.txt)"
+        Write-Host "[PEND] mkdocs: nao instalado (instale com: python -m venv .venv; pip install -r requirements-docs.txt)"
     }
 
     $mmdc = Get-Command mmdc -ErrorAction SilentlyContinue
@@ -97,6 +105,41 @@ function Run-NavCheck {
     }
 }
 
+function Run-LinksCheck {
+    Write-Host "=== Doc: Auditoria de Links MkDocs Strict em docs/ (links) ==="
+    $docsRoot = [System.IO.Path]::GetFullPath((Join-Path $RepoRoot "docs"))
+    $mdFiles = Get-ChildItem -Path $docsRoot -Recurse -Filter "*.md" -ErrorAction SilentlyContinue
+    $issues = @()
+
+    foreach ($f in $mdFiles) {
+        $raw = Get-Content -LiteralPath $f.FullName -Raw -ErrorAction SilentlyContinue
+        if ([string]::IsNullOrWhiteSpace($raw)) { continue }
+        foreach ($m in [regex]::Matches($raw, '\[[^\]]+\]\(([^)#]+)(?:#[^)]+)?\)')) {
+            $t = $m.Groups[1].Value.Trim()
+            if ($t -match '^(https?:|mailto:|file:)' -or $t -match '<[^>]+>') { continue }
+            $targetFull = [System.IO.Path]::GetFullPath((Join-Path $f.DirectoryName $t))
+            $exists = Test-Path -LiteralPath $targetFull
+            $inDocs = $targetFull.StartsWith($docsRoot, [System.StringComparison]::OrdinalIgnoreCase)
+            if (-not $exists -or -not $inDocs) {
+                $rel = $f.FullName.Substring($docsRoot.Length + 1).Replace('\', '/')
+                $reason = if (-not $exists) { "destino ausente" } else { "link escapa de docs/ (quebra mkdocs --strict)" }
+                $issues += "docs/$rel -> ($t) [$reason]"
+            }
+        }
+    }
+
+    if ($issues.Count -eq 0) {
+        Write-Host "[OK]   Links MkDocs strict validados ($($mdFiles.Count) arquivos em docs/, 0 problemas)."
+        Write-Host ""
+        return 0
+    } else {
+        Write-Host "[FAIL] Links incompativeis com mkdocs --strict ($($issues.Count)):"
+        $issues | ForEach-Object { Write-Host "  - $_" }
+        Write-Host ""
+        return 1
+    }
+}
+
 function Run-MermaidCheck {
     Write-Host "=== Doc: Auditoria de Blocos Mermaid em docs/ ==="
     $docsDir = Join-Path $RepoRoot "docs"
@@ -122,7 +165,7 @@ function Run-MermaidCheck {
             if ($inMermaid) {
                 if ($l -match '^```\s*$') {
                     if ($expectHeader) {
-                        $rel = $f.FullName.Replace($RepoRoot + "\", "")
+                        $rel = [regex]::Replace($f.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
                         $errors += "${rel}:$startLine -> bloco Mermaid vazio"
                     }
                     $inMermaid = $false
@@ -132,7 +175,7 @@ function Run-MermaidCheck {
                 if ($expectHeader) {
                     if ([string]::IsNullOrWhiteSpace($l) -or $l -match '^%%') { continue }
                     if ($l -notmatch $validHeaders) {
-                        $rel = $f.FullName.Replace($RepoRoot + "\", "")
+                        $rel = [regex]::Replace($f.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
                         $errors += "${rel}:$($i + 1) -> cabecalho Mermaid nao reconhecido: '$l'"
                     }
                     $expectHeader = $false
@@ -140,7 +183,7 @@ function Run-MermaidCheck {
             }
         }
         if ($inMermaid) {
-            $rel = $f.FullName.Replace($RepoRoot + "\", "")
+            $rel = [regex]::Replace($f.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
             $errors += "${rel}:$startLine -> bloco Mermaid nao fechado"
         }
     }
@@ -188,14 +231,16 @@ $code = 0
 switch ($Action) {
     "env"     { $code = Run-EnvCheck }
     "nav"     { $code = Run-NavCheck }
+    "links"   { $code = Run-LinksCheck }
     "mermaid" { $code = Run-MermaidCheck }
     "build"   { $code = Run-BuildCheck }
     "all"     {
         $cEnv = Run-EnvCheck
         $cNav = Run-NavCheck
+        $cLnk = Run-LinksCheck
         $cMmd = Run-MermaidCheck
         $cBld = Run-BuildCheck
-        if (($cEnv -ne 0) -or ($cNav -ne 0) -or ($cMmd -ne 0) -or ($cBld -ne 0)) {
+        if (($cEnv -ne 0) -or ($cNav -ne 0) -or ($cLnk -ne 0) -or ($cMmd -ne 0) -or ($cBld -ne 0)) {
             Write-Host "Resultado final Doc: FALHOU"
             $code = 1
         } else {

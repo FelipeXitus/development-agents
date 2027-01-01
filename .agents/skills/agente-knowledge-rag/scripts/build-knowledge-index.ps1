@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$RepoRoot = (Get-Location).Path,
-    [string]$OutputPath = "docs\knowledge\knowledge-index.json"
+    [string]$OutputPath = "docs/knowledge/knowledge-index.json"
 )
 
 $ErrorActionPreference = "Stop"
@@ -9,18 +9,18 @@ $ErrorActionPreference = "Stop"
 $targets = @(
     @{ Path = "AGENTS.md"; Domain = "governance" },
     @{ Path = "requirements"; Domain = "product" },
-    @{ Path = "docs\agents"; Domain = "agents" },
-    @{ Path = "docs\memory"; Domain = "memory" },
-    @{ Path = "docs\knowledge"; Domain = "knowledge" },
-    @{ Path = "docs\architecture"; Domain = "architecture" },
-    @{ Path = "docs\database"; Domain = "database" },
-    @{ Path = "docs\design"; Domain = "design" },
-    @{ Path = "docs\orchestration"; Domain = "orchestration" },
-    @{ Path = "docs\governance"; Domain = "governance" },
-    @{ Path = "docs\tech-health"; Domain = "tech-health" },
-    @{ Path = "docs\performance"; Domain = "performance" },
-    @{ Path = "docs\evals"; Domain = "evals" },
-    @{ Path = "docs\functional"; Domain = "functional" }
+    @{ Path = "docs/agents"; Domain = "agents" },
+    @{ Path = "docs/memory"; Domain = "memory" },
+    @{ Path = "docs/knowledge"; Domain = "knowledge" },
+    @{ Path = "docs/architecture"; Domain = "architecture" },
+    @{ Path = "docs/database"; Domain = "database" },
+    @{ Path = "docs/design"; Domain = "design" },
+    @{ Path = "docs/orchestration"; Domain = "orchestration" },
+    @{ Path = "docs/governance"; Domain = "governance" },
+    @{ Path = "docs/tech-health"; Domain = "tech-health" },
+    @{ Path = "docs/performance"; Domain = "performance" },
+    @{ Path = "docs/evals"; Domain = "evals" },
+    @{ Path = "docs/functional"; Domain = "functional" }
 )
 
 $entries = @()
@@ -37,8 +37,8 @@ foreach ($t in $targets) {
     }
 
     foreach ($f in $files) {
-        if ($f.FullName -match '\\docs\\memory\\tasks\\archive\\' -or
-            $f.FullName -match '\\docs\\architecture\\diagrams\\exports\\') {
+        if ($f.FullName -match '[\\/]docs[\\/]memory[\\/]tasks[\\/]archive[\\/]' -or
+            $f.FullName -match '[\\/]docs[\\/]architecture[\\/]diagrams[\\/]exports[\\/]') {
             continue
         }
 
@@ -54,7 +54,7 @@ foreach ($t in $targets) {
             $headings += $m.Groups[1].Value.Trim()
         }
 
-        $rel = $f.FullName.Replace($RepoRoot + "\", "").Replace("\", "/")
+        $rel = [regex]::Replace($f.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
         $entries += [ordered]@{
             path            = $rel
             domain          = $t.Domain

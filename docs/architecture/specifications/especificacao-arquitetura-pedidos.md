@@ -165,7 +165,7 @@ com.empresa.pedidos
 
 - **Especificação Técnica:** [especificacao-arquitetura-pedidos.md](./especificacao-arquitetura-pedidos.md)
 - **Modelo C4 (Structurizr DSL):** [workspace.dsl](../diagrams/c4/workspace.dsl)
-- **Diagramas de Fluxo e Estado (Mermaid):** [diagramas-mermaid-pedidos.md](../diagrams/diagramas-mermaid-pedidos.md)
+- **Diagrama de Sequência (Mermaid):** [pedido-sequence.md](../diagrams/sequence/pedido-sequence.md)
 - **Architecture Decision Records (ADRs):**
   - [ADR-001: Estilo Arquitetural — Monólito Modular](../adr/ADR-001-estilo-arquitetural-monolito-modular.md)
   - [ADR-002: Persistência em PostgreSQL e Migrações com Flyway](../adr/ADR-002-persistencia-postgresql-e-migracoes-flyway.md)

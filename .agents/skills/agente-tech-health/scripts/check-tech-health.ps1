@@ -4,7 +4,7 @@ param(
     [string]$Action = "all",
 
     [switch]$WriteInventory,
-    [string]$InventoryPath = "docs\tech-health\dependencies-inventory.json",
+    [string]$InventoryPath = "docs/tech-health/dependencies-inventory.json",
     [string]$RepoRoot = (Get-Location).Path
 )
 
@@ -23,9 +23,12 @@ function Invoke-QuietTool {
     return @{ Code = $code; Output = $out.Trim() }
 }
 
+$isWin = ($PSVersionTable.PSEdition -eq "Desktop") -or ($IsWindows -eq $true)
+$npmExe = if ($isWin) { "npm.cmd" } else { "npm" }
+
 function Run-EnvCheck {
     Write-Host "=== Tech-Health: Ambiente e Scanners (env) ==="
-    $tools = @("node", "npm.cmd", "gh", "osv-scanner", "trivy")
+    $tools = @("node", $npmExe, "gh", "osv-scanner", "trivy")
     foreach ($t in $tools) {
         $cmd = Get-Command $t -ErrorAction SilentlyContinue
         if ($cmd) {
@@ -34,7 +37,7 @@ function Run-EnvCheck {
             Write-Host "[PEND] $t : nao instalado localmente (varredura correspondente ficara Pendente ate instalacao ou CI)"
         }
     }
-    $depBot = Test-Path -LiteralPath (Join-Path $RepoRoot ".github\dependabot.yml")
+    $depBot = Test-Path -LiteralPath (Join-Path $RepoRoot ".github/dependabot.yml")
     $renovate = Test-Path -LiteralPath (Join-Path $RepoRoot "renovate.json")
     Write-Host "[INFO] Automacao de PRs de dependencias: dependabot.yml=$depBot | renovate.json=$renovate"
     Write-Host ""
@@ -58,7 +61,7 @@ function Run-InventoryCheck {
     # 2. Imagens Docker em infra/docker/docker-compose*.yml
     $composes = Get-ChildItem -Path (Join-Path $RepoRoot "infra") -Recurse -Filter "docker-compose*.yml" -ErrorAction SilentlyContinue
     foreach ($cf in $composes) {
-        $rel = $cf.FullName.Replace($RepoRoot + "\", "").Replace("\", "/")
+        $rel = [regex]::Replace($cf.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
         $hits = Select-String -Path $cf.FullName -Pattern '^\s*image:\s*(\S+)' -ErrorAction SilentlyContinue
         foreach ($h in $hits) {
             $img = $h.Matches[0].Groups[1].Value.Trim()
@@ -90,11 +93,11 @@ function Run-InventoryCheck {
     }
 
     # 4. GitHub Actions usadas em .github/workflows/*.yml
-    $wfDir = Join-Path $RepoRoot ".github\workflows"
+    $wfDir = Join-Path $RepoRoot ".github/workflows"
     if (Test-Path -LiteralPath $wfDir) {
         $seenActions = @{}
         foreach ($wf in (Get-ChildItem -Path $wfDir -Filter "*.yml" -ErrorAction SilentlyContinue)) {
-            $rel = $wf.FullName.Replace($RepoRoot + "\", "").Replace("\", "/")
+            $rel = [regex]::Replace($wf.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
             $hits = Select-String -Path $wf.FullName -Pattern 'uses:\s*([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([^\s#]+)' -ErrorAction SilentlyContinue
             foreach ($h in $hits) {
                 $actName = $h.Matches[0].Groups[1].Value
@@ -115,10 +118,10 @@ function Run-InventoryCheck {
 
     # 5. Pacotes npm (quando package.json existir no monorepo)
     $pkgFiles = Get-ChildItem -Path $RepoRoot -Depth 2 -Filter "package.json" -ErrorAction SilentlyContinue | Where-Object {
-        $_.FullName -notmatch '\\node_modules\\'
+        $_.FullName -notmatch '[\\/]node_modules[\\/]'
     }
     foreach ($pf in $pkgFiles) {
-        $rel = $pf.FullName.Replace($RepoRoot + "\", "").Replace("\", "/")
+        $rel = [regex]::Replace($pf.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
         $pkg = Get-Content -LiteralPath $pf.FullName -Raw | ConvertFrom-Json
         foreach ($sec in @("dependencies", "devDependencies")) {
             if ($pkg.PSObject.Properties.Name -contains $sec -and $null -ne $pkg.$sec) {
@@ -159,8 +162,8 @@ function Run-AuditCheck {
     # npm audit
     $lock = Join-Path $RepoRoot "package-lock.json"
     if (Test-Path -LiteralPath $lock) {
-        if (Get-Command npm.cmd -ErrorAction SilentlyContinue) {
-            $res = Invoke-QuietTool "npm.cmd" @("audit", "--audit-level=high", "--prefix", $RepoRoot)
+        if (Get-Command $npmExe -ErrorAction SilentlyContinue) {
+            $res = Invoke-QuietTool $npmExe @("audit", "--audit-level=high", "--prefix", $RepoRoot)
             if ($res.Code -eq 0) {
                 Write-Host "[OK]   npm audit (--audit-level=high) aprovado."
             } else {
@@ -198,7 +201,7 @@ function Run-AuditCheck {
 
 function Run-EolCheck {
     Write-Host "=== Tech-Health: Calendario EOL (eol) ==="
-    $eolPath = Join-Path $RepoRoot "docs\tech-health\eol-calendar.md"
+    $eolPath = Join-Path $RepoRoot "docs/tech-health/eol-calendar.md"
     if (Test-Path -LiteralPath $eolPath) {
         Write-Host "[OK]   Calendario EOL presente: docs/tech-health/eol-calendar.md"
         Write-Host ""

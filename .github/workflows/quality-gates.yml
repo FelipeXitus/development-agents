@@ -19,7 +19,9 @@ jobs:
 
     steps:
       - name: Checkout do repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 20
 
       - name: Executar Quality Gates unificados
         shell: pwsh
@@ -28,7 +30,7 @@ jobs:
 
       - name: Publicar relatório JSON dos Quality Gates
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: quality-gates-report
           path: docs/governance/quality-gates-report.json
@@ -40,10 +42,10 @@ jobs:
 
     steps:
       - name: Checkout do repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 

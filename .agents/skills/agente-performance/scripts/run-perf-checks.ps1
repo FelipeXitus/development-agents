@@ -24,7 +24,7 @@ function Run-EnvCheck {
 
 function Run-BudgetsCheck {
     Write-Host "=== Performance: Validacao de Budgets (budgets) ==="
-    $budgetPath = Join-Path $RepoRoot "docs\performance\performance-budgets.json"
+    $budgetPath = Join-Path $RepoRoot "docs/performance/performance-budgets.json"
     if (-not (Test-Path -LiteralPath $budgetPath)) {
         Write-Host "[FAIL] docs/performance/performance-budgets.json ausente."
         Write-Host ""
@@ -44,7 +44,7 @@ function Run-BudgetsCheck {
 
 function Run-K6Check {
     Write-Host "=== Performance: Testes de Carga k6 OSS (k6) ==="
-    $perfDir = Join-Path $RepoRoot "tests\performance"
+    $perfDir = Join-Path $RepoRoot "tests/performance"
     $scripts = if (Test-Path -LiteralPath $perfDir) {
         Get-ChildItem -Path $perfDir -Recurse -Filter "*.js" -ErrorAction SilentlyContinue
     } else { @() }
@@ -66,7 +66,7 @@ function Run-K6Check {
 
 function Run-LighthouseCheck {
     Write-Host "=== Performance: Auditoria Frontend Lighthouse (lighthouse) ==="
-    $hasWeb = Test-Path -LiteralPath (Join-Path $RepoRoot "apps\web\package.json")
+    $hasWeb = Test-Path -LiteralPath (Join-Path $RepoRoot "apps/web/package.json")
     if (-not $hasWeb) {
         Write-Host "[N/A]  apps/web/package.json ausente (pre-codigo frontend)."
         Write-Host ""

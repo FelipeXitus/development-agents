@@ -18,7 +18,7 @@ Este protocolo define o contrato estruturado de troca de mensagens entre todos o
 
 ## 2. Envelope Estruturado Obrigatório (YAML Frontmatter)
 
-Toda mensagem/handoff persistida em `docs/orchestration/handoffs/` ou `docs/architecture/handoff/` deve iniciar com frontmatter YAML aderente a [.agents/schemas/agent-message.schema.json](../../.agents/schemas/agent-message.schema.json):
+Toda mensagem/handoff persistida em `docs/orchestration/handoffs/` ou `docs/architecture/handoff/` deve iniciar com frontmatter YAML aderente a `.agents/schemas/agent-message.schema.json`:
 
 ```yaml
 ---

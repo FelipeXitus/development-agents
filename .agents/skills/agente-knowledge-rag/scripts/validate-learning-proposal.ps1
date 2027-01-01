@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 
 Write-Host "=== Validador de Aprendizagem Continua Controlada (4 Guardrails) ==="
 
-$proposalsDir = Join-Path $RepoRoot "docs\memory\learning\proposals"
+$proposalsDir = Join-Path $RepoRoot "docs/memory/learning/proposals"
 $files = @()
 
 if (-not [string]::IsNullOrWhiteSpace($ProposalPath)) {
@@ -33,7 +33,7 @@ $globalProtectedPaths = @("AGENTS.md", ".agents/rules/", "docs/memory/global-mem
 $overallFailed = $false
 
 foreach ($f in $files) {
-    $rel = $f.FullName.Replace($RepoRoot + "\", "").Replace("\", "/")
+    $rel = [regex]::Replace($f.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
     Write-Host "--- Avaliando: $rel ---"
     $raw = Get-Content -LiteralPath $f.FullName -Raw
     if ($raw -notmatch '(?s)^---\r?\n(.*?)\r?\n---') {

@@ -3,12 +3,13 @@ param(
     [string]$Gates = "all",
     [switch]$WriteReport,
     [switch]$IncludeStructurizr,
-    [string]$ReportPath = "docs\governance\quality-gates-report.json",
+    [string]$ReportPath = "docs/governance/quality-gates-report.json",
     [string]$RepoRoot = (Get-Location).Path
 )
 
 $ErrorActionPreference = "Stop"
 
+$isWin = ($PSVersionTable.PSEdition -eq "Desktop") -or ($IsWindows -eq $true)
 $psExe = if ($PSVersionTable.PSEdition -eq "Core") { "pwsh" } else { "powershell" }
 
 function Invoke-GateScript {
@@ -22,7 +23,10 @@ function Invoke-GateScript {
     }
     $prev = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
-    $argsList = @("-ExecutionPolicy", "Bypass", "-File", $full) + $ScriptArgs
+    $argsList = @()
+    if ($isWin) { $argsList += @("-ExecutionPolicy", "Bypass") }
+    $argsList += @("-File", $full)
+    $argsList += $ScriptArgs
     $out = & $psExe @argsList 2>&1 | Out-String
     $code = [int]$LASTEXITCODE
     $ErrorActionPreference = $prev
@@ -67,13 +71,13 @@ function Add-GateResult {
 }
 
 Write-Host "=== Executor Unificado de Quality Gates (QG-01..QG-08) ==="
-Write-Host "Workspace: $RepoRoot"
+Write-Host "Workspace: $RepoRoot | OS: $(if ($isWin) { 'Windows' } else { 'Linux/Unix' })"
 Write-Host ""
 
 # QG-01: Governanca, skills, links e mensagens
 if ($selected -contains "QG-01") {
-    $r1 = Invoke-GateScript ".agents\skills\agente-orc\scripts\check-orchestration.ps1"
-    $r2 = Invoke-GateScript ".agents\skills\agente-orc\scripts\validate-messages.ps1"
+    $r1 = Invoke-GateScript ".agents/skills/agente-orc/scripts/check-orchestration.ps1"
+    $r2 = Invoke-GateScript ".agents/skills/agente-orc/scripts/validate-messages.ps1"
     if ($r1.Code -eq 0 -and $r2.Code -eq 0) {
         Add-GateResult "QG-01" "Governanca, Links e Mensagens" "blocking" "passed" "check-orchestration e validate-messages aprovados"
     } else {
@@ -83,8 +87,8 @@ if ($selected -contains "QG-01") {
 
 # QG-02: Memoria 3 niveis e orcamento estrito de tokens
 if ($selected -contains "QG-02") {
-    $r1 = Invoke-GateScript ".agents\skills\agente-knowledge-rag\scripts\memory-manager.ps1" @("-Action", "audit")
-    $r2 = Invoke-GateScript ".agents\skills\agente-knowledge-rag\scripts\token-budget-report.ps1" @("-Strict")
+    $r1 = Invoke-GateScript ".agents/skills/agente-knowledge-rag/scripts/memory-manager.ps1" @("-Action", "audit")
+    $r2 = Invoke-GateScript ".agents/skills/agente-knowledge-rag/scripts/token-budget-report.ps1" @("-Strict")
     if ($r1.Code -eq 0 -and $r2.Code -eq 0) {
         Add-GateResult "QG-02" "Memoria 3 Niveis e Orcamento de Tokens" "blocking" "passed" "3 niveis integros e todas as camadas dentro da meta (-Strict)"
     } else {
@@ -94,9 +98,9 @@ if ($selected -contains "QG-02") {
 
 # QG-03: Seguranca base, segredos e dependencias
 if ($selected -contains "QG-03") {
-    $r1 = Invoke-GateScript ".agents\skills\agente-devsecops\scripts\devsecops-check.ps1" @("-Action", "secrets")
-    $r2 = Invoke-GateScript ".agents\skills\agente-devsecops\scripts\devsecops-check.ps1" @("-Action", "deps")
-    $r3 = Invoke-GateScript ".agents\skills\agente-tech-health\scripts\check-tech-health.ps1" @("-Action", "all")
+    $r1 = Invoke-GateScript ".agents/skills/agente-devsecops/scripts/devsecops-check.ps1" @("-Action", "secrets")
+    $r2 = Invoke-GateScript ".agents/skills/agente-devsecops/scripts/devsecops-check.ps1" @("-Action", "deps")
+    $r3 = Invoke-GateScript ".agents/skills/agente-tech-health/scripts/check-tech-health.ps1" @("-Action", "all")
     $ok = ($r1.Code -eq 0) -and ($r2.Code -eq 0) -and ((-not $r3.Exists) -or ($r3.Code -eq 0))
     if ($ok) {
         $extra = if ($r3.Exists) { " + tech-health" } else { "" }
@@ -108,12 +112,12 @@ if ($selected -contains "QG-03") {
 
 # QG-04: Produto, Arquitetura C4 e Banco de Dados
 if ($selected -contains "QG-04") {
-    $r1 = Invoke-GateScript ".agents\skills\agente-po\scripts\validate-requirements.ps1" @("-Action", "all")
-    $r2 = Invoke-GateScript ".agents\skills\agente-database\scripts\verify-database.ps1" @("-Action", "all")
+    $r1 = Invoke-GateScript ".agents/skills/agente-po/scripts/validate-requirements.ps1" @("-Action", "all")
+    $r2 = Invoke-GateScript ".agents/skills/agente-database/scripts/verify-database.ps1" @("-Action", "all")
     $c4Ok = $true
     $c4Note = "Structurizr nao invocado (use -IncludeStructurizr para validar DSL)"
     if ($IncludeStructurizr) {
-        $r3 = Invoke-GateScript ".agents\skills\agente-arquiteto\scripts\structurizr.ps1" @("-Action", "validate")
+        $r3 = Invoke-GateScript ".agents/skills/agente-arquiteto/scripts/structurizr.ps1" @("-Action", "validate")
         $c4Ok = ($r3.Code -eq 0)
         $c4Note = if ($c4Ok) { "Structurizr validate aprovado" } else { "Structurizr validate falhou (code=$($r3.Code))" }
     }
@@ -126,13 +130,13 @@ if ($selected -contains "QG-04") {
 
 # QG-05: Codigo Backend, Frontend, Design System e Review
 if ($selected -contains "QG-05") {
-    $hasCode = (Test-Path -LiteralPath (Join-Path $RepoRoot "apps\api\package.json")) -or
-               (Test-Path -LiteralPath (Join-Path $RepoRoot "apps\web\package.json")) -or
-               (Test-Path -LiteralPath (Join-Path $RepoRoot "packages\ui\package.json"))
-    $r1 = Invoke-GateScript ".agents\skills\agente-dev-back\scripts\verify-backend.ps1"
-    $r2 = Invoke-GateScript ".agents\skills\agente-dev-front\scripts\verify-frontend.ps1"
-    $r3 = Invoke-GateScript ".agents\skills\agente-ux-ui\scripts\verify-ui-system.ps1" @("-Action", "all")
-    $r4 = Invoke-GateScript ".agents\skills\agente-review\scripts\run-review-checks.ps1" @("-Action", "all")
+    $hasCode = (Test-Path -LiteralPath (Join-Path $RepoRoot "apps/api/package.json")) -or
+               (Test-Path -LiteralPath (Join-Path $RepoRoot "apps/web/package.json")) -or
+               (Test-Path -LiteralPath (Join-Path $RepoRoot "packages/ui/package.json"))
+    $r1 = Invoke-GateScript ".agents/skills/agente-dev-back/scripts/verify-backend.ps1"
+    $r2 = Invoke-GateScript ".agents/skills/agente-dev-front/scripts/verify-frontend.ps1"
+    $r3 = Invoke-GateScript ".agents/skills/agente-ux-ui/scripts/verify-ui-system.ps1" @("-Action", "all")
+    $r4 = Invoke-GateScript ".agents/skills/agente-review/scripts/run-review-checks.ps1" @("-Action", "all")
     if ($r1.Code -ne 0 -or $r2.Code -ne 0 -or $r3.Code -ne 0 -or $r4.Code -ne 0) {
         Add-GateResult "QG-05" "Codigo, Design System e Review" "blocking" "failed" "Falha em back($($r1.Code))/front($($r2.Code))/ui($($r3.Code))/review($($r4.Code))"
     } elseif (-not $hasCode) {
@@ -144,9 +148,9 @@ if ($selected -contains "QG-05") {
 
 # QG-06: QA e Cobertura
 if ($selected -contains "QG-06") {
-    $hasCode = (Test-Path -LiteralPath (Join-Path $RepoRoot "apps\api\package.json")) -or
-               (Test-Path -LiteralPath (Join-Path $RepoRoot "apps\web\package.json"))
-    $r1 = Invoke-GateScript ".agents\skills\agente-qa\scripts\run-qa-checks.ps1" @("-Action", "all")
+    $hasCode = (Test-Path -LiteralPath (Join-Path $RepoRoot "apps/api/package.json")) -or
+               (Test-Path -LiteralPath (Join-Path $RepoRoot "apps/web/package.json"))
+    $r1 = Invoke-GateScript ".agents/skills/agente-qa/scripts/run-qa-checks.ps1" @("-Action", "all")
     if ($r1.Code -ne 0) {
         Add-GateResult "QG-06" "Testes Automatizados e Cobertura (QA)" "blocking" "failed" "run-qa-checks falhou (code=$($r1.Code))"
     } elseif (-not $hasCode) {
@@ -158,26 +162,26 @@ if ($selected -contains "QG-06") {
 
 # QG-07: Documentacao e Portal MkDocs Material
 if ($selected -contains "QG-07") {
-    $r1 = Invoke-GateScript ".agents\skills\agente-doc\scripts\verify-docs.ps1" @("-Action", "all")
+    $r1 = Invoke-GateScript ".agents/skills/agente-doc/scripts/verify-docs.ps1" @("-Action", "all")
     if ($r1.Code -ne 0) {
         Add-GateResult "QG-07" "Documentacao e Portal MkDocs" "blocking" "failed" "verify-docs falhou (code=$($r1.Code))"
     } elseif ($r1.Output -match '\[PEND\]') {
-        Add-GateResult "QG-07" "Documentacao e Portal MkDocs" "blocking" "passed" "nav e blocos Mermaid validados (mkdocs build --strict pendente localmente)"
+        Add-GateResult "QG-07" "Documentacao e Portal MkDocs" "blocking" "passed" "nav, links e blocos Mermaid validados (mkdocs build --strict pendente localmente)"
     } else {
-        Add-GateResult "QG-07" "Documentacao e Portal MkDocs" "blocking" "passed" "nav, Mermaid e mkdocs build --strict aprovados"
+        Add-GateResult "QG-07" "Documentacao e Portal MkDocs" "blocking" "passed" "nav, links, Mermaid e mkdocs build --strict aprovados"
     }
 }
 
-# QG-08: Governanca de Release e Performance (Blocos 4 e 5)
+# QG-08: Governanca de Release e Performance
 if ($selected -contains "QG-08") {
-    $r1 = Invoke-GateScript ".agents\skills\agente-governance\scripts\verify-governance.ps1" @("-Action", "all")
-    $r2 = Invoke-GateScript ".agents\skills\agente-performance\scripts\run-perf-checks.ps1" @("-Action", "all")
+    $r1 = Invoke-GateScript ".agents/skills/agente-governance/scripts/verify-governance.ps1" @("-Action", "all")
+    $r2 = Invoke-GateScript ".agents/skills/agente-performance/scripts/run-perf-checks.ps1" @("-Action", "all")
     if ((-not $r1.Exists) -and (-not $r2.Exists)) {
-        Add-GateResult "QG-08" "Governanca de Release e Performance" "advisory" "not_applicable" "Aguardando ativacao de agente-governance (Bloco 4) e agente-performance (Bloco 5)"
+        Add-GateResult "QG-08" "Governanca de Release e Performance" "advisory" "not_applicable" "Aguardando ativacao de agente-governance e agente-performance"
     } elseif (($r1.Exists -and $r1.Code -ne 0) -or ($r2.Exists -and $r2.Code -ne 0)) {
         Add-GateResult "QG-08" "Governanca de Release e Performance" "advisory" "failed" "Apontamentos em governance($($r1.Code)) ou performance($($r2.Code))"
     } else {
-        Add-GateResult "QG-08" "Governanca de Release e Performance" "advisory" "passed" "Checks de governanca/performance aprovados"
+        Add-GateResult "QG-08" "Governanca de Release e Performance" "advisory" "passed" "Checks de governanca e performance aprovados"
     }
 }
 

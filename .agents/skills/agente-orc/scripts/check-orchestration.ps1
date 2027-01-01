@@ -12,11 +12,11 @@ Write-Host ""
 $hasFailure = $false
 
 # 1. Skills ativas descobertas em .agents/skills/
-$skillsDir = Join-Path $RepoRoot ".agents\skills"
+$skillsDir = Join-Path $RepoRoot ".agents/skills"
 if (Test-Path -LiteralPath $skillsDir) {
     $skills = Get-ChildItem -Path $skillsDir -Directory | Where-Object {
         Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md")
-    }
+    } | Sort-Object Name
     Write-Host "[OK] Skills ativas encontradas ($($skills.Count)):"
     foreach ($s in $skills) {
         Write-Host "  - $($s.Name)"
@@ -30,16 +30,16 @@ Write-Host ""
 # 2. Arquivos de governanca obrigatorios
 $requiredDocs = @(
     "AGENTS.md",
-    ".agents\rules\arquitetura.md",
-    ".agents\rules\governanca-multiagente.md",
-    ".agents\schemas\agent-message.schema.json",
-    "docs\agents\catalogo-agentes.md",
-    "docs\agents\protocolo-handoff.md",
-    "docs\agents\protocolo-comunicacao.md",
-    "docs\agents\mcp-base-policy.md",
-    "docs\agents\estrategia-contexto-memoria-rag.md",
-    "docs\memory\global-memory.md",
-    "docs\memory\decisions-log.md"
+    ".agents/rules/arquitetura.md",
+    ".agents/rules/governanca-multiagente.md",
+    ".agents/schemas/agent-message.schema.json",
+    "docs/agents/catalogo-agentes.md",
+    "docs/agents/protocolo-handoff.md",
+    "docs/agents/protocolo-comunicacao.md",
+    "docs/agents/mcp-base-policy.md",
+    "docs/agents/estrategia-contexto-memoria-rag.md",
+    "docs/memory/global-memory.md",
+    "docs/memory/decisions-log.md"
 )
 $missingDocs = @()
 foreach ($rel in $requiredDocs) {
@@ -61,11 +61,11 @@ $docFiles = @()
 if (Test-Path -LiteralPath (Join-Path $RepoRoot "AGENTS.md")) {
     $docFiles += Get-Item -LiteralPath (Join-Path $RepoRoot "AGENTS.md")
 }
-foreach ($folder in @(".agents\rules", ".agents\skills", "docs\agents", "docs\memory", "docs\orchestration")) {
+foreach ($folder in @(".agents/rules", ".agents/skills", "docs/agents", "docs/memory", "docs/orchestration")) {
     $full = Join-Path $RepoRoot $folder
     if (Test-Path -LiteralPath $full) {
         $docFiles += Get-ChildItem -Path $full -Recurse -Filter "*.md" | Where-Object {
-            $_.FullName -notmatch "\\resources\\templates\\"
+            $_.FullName -notmatch '[\\/]resources[\\/]templates[\\/]'
         }
     }
 }
@@ -80,7 +80,7 @@ foreach ($f in $docFiles) {
         if ($target -match '^(https?:|mailto:|file:)' -or $target -match '<[^>]+>') { continue }
         $resolved = Join-Path $f.DirectoryName $target
         if (-not (Test-Path -LiteralPath $resolved)) {
-            $relSrc = $f.FullName.Replace($RepoRoot + "\", "")
+            $relSrc = [regex]::Replace($f.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
             $brokenLinks += "$relSrc -> $target"
         }
     }
@@ -97,8 +97,8 @@ Write-Host ""
 
 # 4. Status de handoffs
 $handoffDirs = @(
-    (Join-Path $RepoRoot "docs\orchestration\handoffs"),
-    (Join-Path $RepoRoot "docs\architecture\handoff")
+    (Join-Path $RepoRoot "docs/orchestration/handoffs"),
+    (Join-Path $RepoRoot "docs/architecture/handoff")
 )
 $handoffs = @()
 foreach ($hd in $handoffDirs) {
@@ -111,7 +111,7 @@ if ($handoffs.Count -eq 0) {
 } else {
     Write-Host "[INFO] Handoffs encontrados ($($handoffs.Count)):"
     foreach ($h in $handoffs) {
-        $statusLine = Select-String -Path $h.FullName -Pattern "^\-\s+\*\*Status:\*\*" | Select-Object -First 1
+        $statusLine = Select-String -Path $h.FullName -Pattern "^\-\s+\*\*Status:\*\*|^status:" | Select-Object -First 1
         $statusText = if ($statusLine) { $statusLine.Line.Trim() } else { "Status nao identificado" }
         Write-Host "  - $($h.Name): $statusText"
     }
@@ -121,7 +121,7 @@ Write-Host ""
 # 5. Estado do Monorepo Turborepo e CI
 $hasPackageJson = Test-Path -LiteralPath (Join-Path $RepoRoot "package.json")
 $hasTurboJson = Test-Path -LiteralPath (Join-Path $RepoRoot "turbo.json")
-$workflowDir = Join-Path $RepoRoot ".github\workflows"
+$workflowDir = Join-Path $RepoRoot ".github/workflows"
 $workflows = if (Test-Path -LiteralPath $workflowDir) {
     Get-ChildItem -Path $workflowDir -Filter "*.yml" -ErrorAction SilentlyContinue
 } else { @() }

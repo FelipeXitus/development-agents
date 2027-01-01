@@ -52,7 +52,7 @@ Tarefas repetitivas, previsíveis ou auditáveis devem ser executadas por **scri
 
 ## 5. Delegação Inteligente
 
-O `agente-orc` aciona **somente os agentes estritamente necessários** para o tipo de demanda (ver matriz completa em [orchestration-playbook.md](../../.agents/skills/agente-orc/references/orchestration-playbook.md)):
+O `agente-orc` aciona **somente os agentes estritamente necessários** para o tipo de demanda (ver matriz completa em `.agents/skills/agente-orc/references/orchestration-playbook.md`):
 - Evita pipeline completo quando a mudança é localizada (ex.: ajuste de documentação não aciona `agente-dev-back` nem `agente-qa`; correção isolada de bug sem mudança de contrato não aciona `agente-arquiteto`).
 - Executa em paralelo apenas etapas independentes com contrato estabilizado (ex.: `agente-dev-back` + `agente-dev-front`, ou `agente-qa` + `agente-review`).
 
@@ -84,7 +84,7 @@ Em vez de carregar grandes volumes de documentação ou código no prompt, a pla
 
 ### Camada 3 — RAG de Conhecimento Interno do Projeto
 - **Fase 1 — Recuperação Determinística Local (Ativa hoje):**
-  - Script [retrieve-context.ps1](../../.agents/skills/agente-knowledge-rag/scripts/retrieve-context.ps1) realiza busca seletiva por palavras-chave e escopo sobre `requirements/`, `docs/architecture/`, `docs/agents/`, `docs/knowledge/`, `docs/memory/` (excluindo `archive/`), `docs/database/`, `docs/design/` e `docs/orchestration/`, retornando apenas os trechos mais relevantes (*top-K* com caminho, linha e economia estimada de tokens) para compor a Memória de Tarefa (Nível 3).
-  - Script [build-knowledge-index.ps1](../../.agents/skills/agente-knowledge-rag/scripts/build-knowledge-index.ps1) gera `docs/knowledge/knowledge-index.json` com hash SHA-256 (cache incremental) e estimativa de tokens.
+  - Script `.agents/skills/agente-knowledge-rag/scripts/retrieve-context.ps1` realiza busca seletiva por palavras-chave e escopo sobre `requirements/`, `docs/architecture/`, `docs/agents/`, `docs/knowledge/`, `docs/memory/` (excluindo `archive/`), `docs/database/`, `docs/design/` e `docs/orchestration/`, retornando apenas os trechos mais relevantes (*top-K* com caminho, linha e economia estimada de tokens) para compor a Memória de Tarefa (Nível 3).
+  - Script `.agents/skills/agente-knowledge-rag/scripts/build-knowledge-index.ps1` gera `docs/knowledge/knowledge-index.json` com hash SHA-256 (cache incremental) e estimativa de tokens.
 - **Fase 2 — RAG Semântico e Híbrido com `pgvector` (Infra preparada / Evolução):**
   - **Motor pronto no ambiente local:** `infra/docker/docker-compose.local.yml` já utiliza `pgvector/pgvector:pg16`, pronto para `CREATE EXTENSION IF NOT EXISTS vector;` e busca híbrida (`tsvector` + `pgvector` HNSW + RRF) coordenada entre `agente-knowledge-rag` e `agente-database`.

@@ -67,7 +67,7 @@ flowchart LR
 - **Responsabilidade:** transformar necessidades de negócio em requisitos funcionais e não funcionais, definir histórias de usuário, critérios de aceite, regras de negócio, prioridades de negócio e dependências funcionais.
 - **Entregáveis:** PRD, histórias de usuário, backlog priorizado, critérios de aceite, regras de negócio e especificações funcionais pré-implementação.
 - **Stack:** Gemini, Antigravity, GitHub Issues, GitHub Projects, Markdown, Mermaid, JSON, YAML.
-- **Skill ativa:** [.agents/skills/agente-po/SKILL.md](../../.agents/skills/agente-po/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-po/SKILL.md`
 - **Fronteira clara:** define *o quê* e *por quê* em `requirements/`; não prescreve arquitetura interna nem edita código de produção; a documentação funcional pós-entrega pertence ao `agente-doc`.
 
 ---
@@ -76,7 +76,7 @@ flowchart LR
 - **Responsabilidade:** interpretar requisitos formalizados pelo `agente-po`, definir a arquitetura macro e produzir especificação técnica, diagramas C4/Mermaid e ADRs.
 - **Entregáveis:** Especificação técnica, diagramas (Structurizr DSL C1/C2/C3 + Mermaid comportamental) e ADRs.
 - **Stack:** Antigravity, Gemini, Serena, Context7, Mermaid, Structurizr DSL.
-- **Skill ativa:** [.agents/skills/agente-arquiteto/SKILL.md](../../.agents/skills/agente-arquiteto/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-arquiteto/SKILL.md`
 - **Fronteira clara:** define decisões macro de persistência em ADR e delega modelagem física/Prisma ao `agente-database`.
 
 ---
@@ -85,7 +85,7 @@ flowchart LR
 - **Responsabilidade:** coordenar o trabalho de todos os demais agentes (planejamento técnico, delegação inteligente, paralelismo seguro, validação de gates e rastreabilidade ponta a ponta).
 - **Entregáveis:** planos de execução, delegação via handoffs, coordenação, validação consolidada e matriz de rastreabilidade.
 - **Stack:** GitHub Actions, Turborepo, MCP.
-- **Skill ativa:** [.agents/skills/agente-orc/SKILL.md](../../.agents/skills/agente-orc/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-orc/SKILL.md`
 - **Fronteira clara:** converte prioridades de negócio (`agente-po`) em execução técnica; consome o contexto mínimo e a memória gerenciados pelo `agente-knowledge-rag`.
 
 ---
@@ -94,7 +94,7 @@ flowchart LR
 - **Responsabilidade:** gerenciar a memória técnica compartilhada (3 níveis), organizar e recuperar conhecimento, indexar/preservar decisões arquiteturais (somente leitura em ADRs) e otimizar o consumo de tokens dos agentes.
 - **Entregáveis:** base de conhecimento estruturada (`docs/knowledge/`), memória persistente (`docs/memory/`, `.serena/memories/`), índices de documentação (`knowledge-index.json`), busca semântica e híbrida (`pgvector` + embeddings locais), cache e relatórios de otimização de tokens.
 - **Stack:** Gemini, Antigravity, MCP, PostgreSQL, `pgvector`, RAG, Embeddings locais, Markdown, Git, JSON.
-- **Skill ativa:** [.agents/skills/agente-knowledge-rag/SKILL.md](../../.agents/skills/agente-knowledge-rag/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-knowledge-rag/SKILL.md`
 - **Fronteira clara:** conhecimento *agent-first* (diferente do portal humano MkDocs do `agente-doc`); somente leitura em ADRs e código de produção.
 
 ---
@@ -103,7 +103,7 @@ flowchart LR
 - **Responsabilidade:** projetar, implementar e otimizar a arquitetura de persistência de dados, garantindo integridade, consistência, segurança, desempenho e escalabilidade.
 - **Entregáveis:** modelos de dados, `apps/api/prisma/schema.prisma`, migrations, DER (Mermaid), índices, scripts SQL, relatórios `EXPLAIN ANALYZE`, estratégias de backup e documentação em `docs/database/`.
 - **Stack:** Serena, Context7, PostgreSQL, Prisma ORM, Prisma Migrate, SQL, Docker, Docker Compose, pgAdmin, `EXPLAIN ANALYZE`.
-- **Skill ativa:** [.agents/skills/agente-database/SKILL.md](../../.agents/skills/agente-database/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-database/SKILL.md`
 - **Fronteira clara:** dono único de `schema.prisma`, `migrations/` e SQL; `agente-dev-back` consome `@prisma/client`; `agente-devsecops` gerencia `infra/docker/` e `infra/terraform/`.
 
 ---
@@ -112,7 +112,7 @@ flowchart LR
 - **Responsabilidade:** projetar interfaces e experiências de usuário, definir padrões visuais, fluxos de navegação, acessibilidade WCAG, responsividade e componentes visuais reutilizáveis.
 - **Entregáveis:** wireframes, protótipos, fluxos de navegação, Design System em `packages/ui/`, componentes visuais puros, tokens de design, especificações de interface (`docs/design/`), Storybook e diretrizes WCAG.
 - **Stack:** Gemini, Antigravity, React, TypeScript, Tailwind CSS, `shadcn/ui`, Radix UI, Storybook, WCAG, Mermaid.
-- **Skill ativa:** [.agents/skills/agente-ux-ui/SKILL.md](../../.agents/skills/agente-ux-ui/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-ux-ui/SKILL.md`
 - **Fronteira clara:** dono de `docs/design/` e `packages/ui/`; `agente-dev-front` consome `packages/ui/` em `apps/web/src/`.
 
 ---
@@ -121,7 +121,7 @@ flowchart LR
 - **Responsabilidade:** desenvolver e implementar funcionalidades backend e testes unitários iniciais consumindo `@prisma/client` e seguindo Spec/ADRs/contratos aprovados.
 - **Entregáveis:** código-fonte backend (`apps/api/src/`) e testes unitários iniciais.
 - **Stack:** Serena, Context7, Node.js, NestJS, TypeScript, Prisma Client, JWT, RBAC, ESLint, Prettier, REST + OpenAPI/Swagger, GraphQL, `class-validator`, `class-transformer`.
-- **Skill ativa:** [.agents/skills/agente-dev-back/SKILL.md](../../.agents/skills/agente-dev-back/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-dev-back/SKILL.md`
 - **Fronteira clara:** não edita `prisma/schema.prisma` ou `migrations/` diretamente após a Onda 7 (solicita evolução ao `agente-database` via `agente-orc`).
 
 ---
@@ -130,7 +130,7 @@ flowchart LR
 - **Responsabilidade:** desenvolver e implementar páginas, fluxos, estado, formulários (Zod + React Hook Form) e consumo tipado de APIs em `apps/web/src/` utilizando os componentes de `packages/ui/`.
 - **Entregáveis:** código-fonte frontend (`apps/web/src/`).
 - **Stack:** Serena, Context7, React, TypeScript, Vite, Tailwind CSS, `shadcn/ui` (consumo via `packages/ui/`), ESLint, Prettier, Zod, React Hook Form.
-- **Skill ativa:** [.agents/skills/agente-dev-front/SKILL.md](../../.agents/skills/agente-dev-front/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-dev-front/SKILL.md`
 - **Fronteira clara:** não redefine tokens nem primitivos do Design System em `packages/ui/` (solicita ao `agente-ux-ui`).
 
 ---
@@ -139,7 +139,7 @@ flowchart LR
 - **Responsabilidade:** criar e executar testes automatizados (unitário, componente, contrato de API, acessibilidade automatizada e E2E) e identificar defeitos.
 - **Entregáveis:** suítes automatizadas e relatório de testes e cobertura em `docs/qa/`.
 - **Stack:** Vitest, React Testing Library, MSW, `jest-dom`, Jest, Playwright, Newman.
-- **Skill ativa:** [.agents/skills/agente-qa/SKILL.md](../../.agents/skills/agente-qa/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-qa/SKILL.md`
 
 ---
 
@@ -147,7 +147,7 @@ flowchart LR
 - **Responsabilidade:** avaliar qualidade, segurança, aderência arquitetural e padrões de código (somente leitura em código de produção).
 - **Entregáveis:** relatório de revisão e lista priorizada de correções solicitadas em `docs/review/`.
 - **Stack:** Serena, Context7, ESLint, SonarQube Community Build.
-- **Skill ativa:** [.agents/skills/agente-review/SKILL.md](../../.agents/skills/agente-review/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-review/SKILL.md`
 
 ---
 
@@ -155,7 +155,7 @@ flowchart LR
 - **Responsabilidade:** consolidar a documentação técnica publicada e a documentação funcional pós-entrega da implementação.
 - **Entregáveis:** portal técnico publicado (MkDocs Material + Mermaid) e guias funcionais em `docs/functional/`.
 - **Stack:** Mermaid, MkDocs Material.
-- **Skill ativa:** [.agents/skills/agente-doc/SKILL.md](../../.agents/skills/agente-doc/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-doc/SKILL.md`
 
 ---
 
@@ -163,7 +163,7 @@ flowchart LR
 - **Responsabilidade:** gerenciar contêineres, infraestrutura como código, CI/CD, automação, segurança, ambiente local de desenvolvimento e evolução para Cloud.
 - **Entregáveis:** pipelines automatizados, SAST/SCA, imagens Docker verificadas, detecção e proteção de credenciais, IaC Terraform e relatórios em `docs/security/`.
 - **Stack:** Docker, `npm audit`, ESLint, GitHub Actions, Terraform, Docker Compose.
-- **Skill ativa:** [.agents/skills/agente-devsecops/SKILL.md](../../.agents/skills/agente-devsecops/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-devsecops/SKILL.md`
 
 ---
 
@@ -171,7 +171,7 @@ flowchart LR
 - **Responsabilidade:** monitorar continuamente a saúde tecnológica, identificar CVEs, dependências desatualizadas e tecnologias depreciadas ou em fim de suporte (EOL), avaliar riscos e recomendar atualizações priorizadas ao `agente-po`.
 - **Entregáveis:** inventário de dependências (`docs/tech-health/dependencies-inventory.json`), relatórios de vulnerabilidades, calendário EOL (`docs/tech-health/eol-calendar.md`), matriz de riscos, análise de impacto, planos de mitigação e evidências de resolução.
 - **Stack:** Gemini, Antigravity, MCP, Dependabot, `npm audit`, OSV-Scanner, Trivy, Renovate, GitHub Security Advisories, GitHub Actions, Markdown, JSON.
-- **Skill ativa:** [.agents/skills/agente-tech-health/SKILL.md](../../.agents/skills/agente-tech-health/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-tech-health/SKILL.md`
 - **Fronteira clara:** somente leitura em `apps/`, `packages/`, `infra/` e `.github/workflows/`; recomenda ações via `ADVISORY` ao `agente-po` e coordena automação com `agente-devsecops`.
 
 ---
@@ -180,7 +180,7 @@ flowchart LR
 - **Responsabilidade:** garantir governança do ciclo de vida, SemVer 2.0, Conventional Commits (`commitlint`), Changesets, rastreabilidade requisito↔código, conformidade documental/arquitetural, auditoria dos 4 guardrails de aprendizagem e checklists Go/No-Go de release.
 - **Entregáveis:** relatórios de governança (`docs/governance/`), `CHANGELOG.md`, histórico de versões, matrizes de auditoria, checklists de release e registros de aprovação.
 - **Stack:** Gemini, Antigravity, Git, GitHub, GitHub Actions, Conventional Commits, Semantic Versioning, Changesets, `commitlint`, Turborepo, Markdown, OpenAPI/Swagger, JSON, YAML.
-- **Skill ativa:** [.agents/skills/agente-governance/SKILL.md](../../.agents/skills/agente-governance/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-governance/SKILL.md`
 - **Fronteira clara:** somente leitura em código de negócio (`apps/`, `packages/`); distinto de `agente-orc` (coordenação tática), `agente-review` (code review de PR) e `agente-doc` (portal MkDocs).
 
 ---
@@ -189,7 +189,7 @@ flowchart LR
 - **Responsabilidade:** analisar, monitorar e otimizar desempenho, escalabilidade e consumo de recursos (frontend, backend, banco de dados e infraestrutura), encaminhando correções via `ADVISORY` e validando melhorias antes/depois.
 - **Entregáveis:** budgets (`docs/performance/performance-budgets.json`), benchmarks, testes de carga (`tests/performance/`), relatórios k6/Lighthouse/DevTools, diagnósticos `EXPLAIN ANALYZE`/`pg_stat_statements` e métricas de recursos.
 - **Stack:** Lighthouse, Chrome DevTools, k6 OSS, OpenTelemetry, PostgreSQL `EXPLAIN ANALYZE`, `pg_stat_statements`, Prometheus, Grafana OSS, Docker Compose.
-- **Skill ativa:** [.agents/skills/agente-performance/SKILL.md](../../.agents/skills/agente-performance/SKILL.md)
+- **Skill ativa:** `.agents/skills/agente-performance/SKILL.md`
 - **Fronteira clara:** somente leitura em `apps/`, `packages/`, `apps/api/prisma/` e `infra/`; encaminha índices ao `agente-database`, ajustes de API/UI aos `agente-dev-*`/`agente-ux-ui` e stack Prometheus/Grafana/OTel ao `agente-devsecops`.
 
 ---

@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 
 Write-Host "=== Validacao de Mensagens e Handoffs (validate-messages) ==="
 
-$schemaPath = Join-Path $RepoRoot ".agents\schemas\agent-message.schema.json"
+$schemaPath = Join-Path $RepoRoot ".agents/schemas/agent-message.schema.json"
 if (-not (Test-Path -LiteralPath $schemaPath)) {
     Write-Host "[FAIL] Schema ausente: .agents/schemas/agent-message.schema.json"
     exit 1
@@ -24,8 +24,8 @@ $requiredKeys = @($schema.required)
 Write-Host "[OK]   Schema carregado (.agents/schemas/agent-message.schema.json; $($validAgents.Count) participantes validos)."
 
 $dirs = @(
-    (Join-Path $RepoRoot "docs\orchestration\handoffs"),
-    (Join-Path $RepoRoot "docs\architecture\handoff")
+    (Join-Path $RepoRoot "docs/orchestration/handoffs"),
+    (Join-Path $RepoRoot "docs/architecture/handoff")
 )
 
 $msgFiles = @()
@@ -44,7 +44,7 @@ if ($msgFiles.Count -eq 0) {
 $errors = @()
 
 foreach ($f in $msgFiles) {
-    $rel = $f.FullName.Replace($RepoRoot + "\", "").Replace("\", "/")
+    $rel = [regex]::Replace($f.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
     $raw = Get-Content -LiteralPath $f.FullName -Raw
     if ($raw -notmatch '(?s)^---\r?\n(.*?)\r?\n---') {
         $errors += "${rel}: frontmatter YAML obrigatorio ausente"
@@ -67,7 +67,7 @@ foreach ($f in $msgFiles) {
         $currentListKey = $null
         if ($l -match '^([a-zA-Z0-9_]+):\s*(.*)$') {
             $k = $Matches[1].Trim()
-            $v = $Matches[2].Trim().Trim('"').Trim("'")
+            $v = ($Matches[2].Trim() -replace '\s+#.*$', '').Trim().Trim('"').Trim("'")
             if ([string]::IsNullOrEmpty($v)) {
                 $currentListKey = $k
             } else {

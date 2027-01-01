@@ -2,7 +2,7 @@
 param(
     [switch]$WriteReport,
     [switch]$Strict,
-    [string]$ReportPath = "docs\knowledge\token-optimization-report.md",
+    [string]$ReportPath = "docs/knowledge/token-optimization-report.md",
     [string]$RepoRoot = (Get-Location).Path
 )
 
@@ -23,7 +23,7 @@ $alwaysOnFiles = @()
 if (Test-Path -LiteralPath (Join-Path $RepoRoot "AGENTS.md")) {
     $alwaysOnFiles += Get-Item -LiteralPath (Join-Path $RepoRoot "AGENTS.md")
 }
-$alwaysOnFiles += Get-ChildItem -Path (Join-Path $RepoRoot ".agents\rules") -Filter "*.md" -ErrorAction SilentlyContinue
+$alwaysOnFiles += Get-ChildItem -Path (Join-Path $RepoRoot ".agents/rules") -Filter "*.md" -ErrorAction SilentlyContinue
 $aoLines = 0; $aoTokens = 0
 foreach ($f in $alwaysOnFiles) {
     $m = Measure-MdFile $f.FullName
@@ -31,10 +31,10 @@ foreach ($f in $alwaysOnFiles) {
 }
 
 # 2. Memoria Nivel 1 (Global)
-$l1 = Measure-MdFile (Join-Path $RepoRoot "docs\memory\global-memory.md")
+$l1 = Measure-MdFile (Join-Path $RepoRoot "docs/memory/global-memory.md")
 
 # 3. Skills e Memorias Nivel 2
-$skillsDir = Join-Path $RepoRoot ".agents\skills"
+$skillsDir = Join-Path $RepoRoot ".agents/skills"
 $skills = Get-ChildItem -Path $skillsDir -Directory -ErrorAction SilentlyContinue | Where-Object {
     Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md")
 } | Sort-Object Name
@@ -46,7 +46,7 @@ $warnings = @()
 
 foreach ($s in $skills) {
     $skM = Measure-MdFile (Join-Path $s.FullName "SKILL.md")
-    $l2M = Measure-MdFile (Join-Path $s.FullName "references\agent-memory.md")
+    $l2M = Measure-MdFile (Join-Path $s.FullName "references/agent-memory.md")
     $skillTotalTokens += $skM.Tokens
     $l2TotalTokens += $l2M.Tokens
     if ($skM.Tokens -gt 1800) { $warnings += "SKILL.md de '$($s.Name)' excede 1800 tokens (~$($skM.Tokens))." }
@@ -67,7 +67,7 @@ if ($aoTokens -gt 3500) { $warnings += "Camada always_on excede meta de 3500 tok
 if ($l1.Tokens -gt 1200) { $warnings += "Memoria Nivel 1 excede meta de 1200 tokens (~$($l1.Tokens))." }
 
 # 4. Indice da Base de Conhecimento
-$kbPath = Join-Path $RepoRoot "docs\knowledge\knowledge-index.json"
+$kbPath = Join-Path $RepoRoot "docs/knowledge/knowledge-index.json"
 $kbDocs = 0; $kbTokens = 0
 if (Test-Path -LiteralPath $kbPath) {
     $kb = Get-Content -LiteralPath $kbPath -Raw | ConvertFrom-Json

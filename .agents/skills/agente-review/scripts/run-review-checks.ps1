@@ -31,9 +31,12 @@ function Invoke-RevCmd {
     return $code
 }
 
+$isWin = ($PSVersionTable.PSEdition -eq "Desktop") -or ($IsWindows -eq $true)
+$npmExe = if ($isWin) { "npm.cmd" } else { "npm" }
+
 function Run-EnvCheck {
     Write-Host "=== Review: Ambiente e Ferramentas (env) ==="
-    foreach ($t in @("git", "node", "npm.cmd", "eslint", "sonar-scanner")) {
+    foreach ($t in @("git", "node", $npmExe, "eslint", "sonar-scanner")) {
         $cmd = Get-Command $t -ErrorAction SilentlyContinue
         if ($cmd) {
             Write-Host "[OK]   $t : disponivel ($($cmd.Source))"
@@ -58,7 +61,7 @@ function Run-DiffCheck {
 
 function Run-LintCheck {
     Write-Host "=== Review: Analise Estatica (ESLint - somente leitura) ==="
-    $targets = @(".", "apps\api", "apps\web")
+    $targets = @(".", "apps/api", "apps/web")
     $ranAny = $false
     $failed = $false
 
@@ -70,7 +73,7 @@ function Run-LintCheck {
         $scripts = if ($pkg.scripts) { $pkg.scripts.PSObject.Properties.Name } else { @() }
         if ($scripts -contains "lint") {
             $ranAny = $true
-            $c = Invoke-RevCmd -Label "$rel -> npm run lint" -Exe "npm.cmd" -CmdArgs @("run", "lint") -WorkDir $dir
+            $c = Invoke-RevCmd -Label "$rel -> npm run lint" -Exe $npmExe -CmdArgs @("run", "lint") -WorkDir $dir
             if ($c -ne 0) { $failed = $true }
         }
     }

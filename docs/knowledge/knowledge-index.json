@@ -1,9 +1,9 @@
 ﻿{
     "schemaVersion":  "1.0",
-    "generatedAtUtc":  "2026-12-31T13:46:56Z",
+    "generatedAtUtc":  "2027-01-01T12:14:46Z",
     "generator":  "agente-knowledge-rag/scripts/build-knowledge-index.ps1",
     "documentCount":  30,
-    "totalEstTokens":  28503,
+    "totalEstTokens":  28214,
     "cacheStrategy":  "sha256-content-hash",
     "ragLayers":  [
                       "context7-external-docs",
@@ -31,9 +31,9 @@
                           "path":  "docs/agents/catalogo-agentes.md",
                           "domain":  "agents",
                           "lines":  214,
-                          "chars":  17648,
-                          "estimatedTokens":  4412,
-                          "sha256":  "1a6d9a3d7e57ef413d98a407f141f9bdab6784df8009215cd885e4d84dd49a69",
+                          "chars":  16954,
+                          "estimatedTokens":  4239,
+                          "sha256":  "b9e3001b2c82bbc3a11550e2b781b1378b98ccbef1b0f0f3b21e1e653b95e685",
                           "headings":  [
                                            "Catálogo da Plataforma Multiagente (15 Agentes)",
                                            "1. Visão Geral do Ecossistema",
@@ -44,15 +44,15 @@
                                            "3.3 `agente-orc` — Agente Orquestrador *(Ativo)*",
                                            "3.4 `agente-knowledge-rag` — Agente Knowledge \u0026 RAG *(Ativo)*"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:46:37Z"
+                          "lastModifiedUtc":  "2027-01-01T12:12:05Z"
                       },
                       {
                           "path":  "docs/agents/estrategia-contexto-memoria-rag.md",
                           "domain":  "agents",
                           "lines":  91,
-                          "chars":  7033,
-                          "estimatedTokens":  1759,
-                          "sha256":  "075a812f86c654012aa0b52a54a5d5eb5dc5d41b915e7c8a0329f477bb57ff86",
+                          "chars":  6939,
+                          "estimatedTokens":  1735,
+                          "sha256":  "3cc086b9cc7f672fd07e72483024dda19dd371a7aa23d624d9ca181462e008f3",
                           "headings":  [
                                            "Estratégia de Otimização do Ambiente Multiagente (Contexto, Memória e RAG)",
                                            "1. Contexto Mínimo",
@@ -63,7 +63,7 @@
                                            "5. Delegação Inteligente",
                                            "6. Arquitetura de Memória em 3 Níveis"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T12:47:06Z"
+                          "lastModifiedUtc":  "2027-01-01T12:12:05Z"
                       },
                       {
                           "path":  "docs/agents/mcp-base-policy.md",
@@ -84,9 +84,9 @@
                           "path":  "docs/agents/protocolo-comunicacao.md",
                           "domain":  "agents",
                           "lines":  60,
-                          "chars":  3238,
-                          "estimatedTokens":  810,
-                          "sha256":  "ec5bd259d542bb55cff9b024146fbbcbd7f97997c2ee49dc05b8f8a2c02c108f",
+                          "chars":  3189,
+                          "estimatedTokens":  798,
+                          "sha256":  "35b0251c1813a027e614ec2c82e1bcdd746ac3a4daa1dce13a48398e610d3d06",
                           "headings":  [
                                            "Protocolo Formal de Comunicação Entre Agentes",
                                            "1. Taxonomia Oficial de Mensagens (5 Tipos)",
@@ -94,15 +94,15 @@
                                            "3. Regras e Guardrails de Comunicação",
                                            "4. Validação Determinística"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:29:05Z"
+                          "lastModifiedUtc":  "2027-01-01T12:12:05Z"
                       },
                       {
                           "path":  "docs/agents/protocolo-handoff.md",
                           "domain":  "agents",
                           "lines":  48,
-                          "chars":  4584,
-                          "estimatedTokens":  1146,
-                          "sha256":  "0af4ecbfecb0031691ece7c1286643302eb4854b1e4dd386e9d3a27df1934fe1",
+                          "chars":  4474,
+                          "estimatedTokens":  1119,
+                          "sha256":  "2ba24a06ece12524239007da3d2176a25f3cddbff469a41a0741d4ff4ce3cf0e",
                           "headings":  [
                                            "Protocolo de Handoff Entre Agentes",
                                            "1. Princípios",
@@ -110,7 +110,7 @@
                                            "Estados Permitidos",
                                            "3. Contratos de Transição (Matriz de Gates — 12 Agentes)"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:29:05Z"
+                          "lastModifiedUtc":  "2027-01-01T12:12:05Z"
                       },
                       {
                           "path":  "docs/architecture/adr/ADR-001-estilo-arquitetural-monolito-modular.md",
@@ -154,9 +154,9 @@
                           "path":  "docs/architecture/adr/ADR-003-padrao-api-rest-rfc9457-e-idempotencia.md",
                           "domain":  "architecture",
                           "lines":  66,
-                          "chars":  3993,
+                          "chars":  3996,
                           "estimatedTokens":  999,
-                          "sha256":  "b657bdddb7ebc2ee78e0669adf0e240bbb3f5f0665188e535c8ac17c43c626e1",
+                          "sha256":  "b18816a75fe2b7820380969bf4b65dca1352fd4ef64d8f4fb948e9aeed4d5311",
                           "headings":  [
                                            "ADR-003: Padrão de API REST, Respostas de Erro RFC 9457 e Idempotência",
                                            "Contexto",
@@ -167,15 +167,15 @@
                                            "Alternativa B: Não implementar chave de idempotência na API (confiar apenas no cliente)",
                                            "Alternativa C: Versionamento por cabeçalho HTTP (`Accept` / Media Type)"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T09:44:14Z"
+                          "lastModifiedUtc":  "2027-01-01T12:12:05Z"
                       },
                       {
                           "path":  "docs/architecture/adr/ADR-004-comunicacao-interna-eventos-transacionais-spring-modulith.md",
                           "domain":  "architecture",
                           "lines":  63,
-                          "chars":  4481,
+                          "chars":  4484,
                           "estimatedTokens":  1121,
-                          "sha256":  "5fe338cf27064bfeabf2a33913e958e8fb3c773832ef8d8b843168adbd6d92b8",
+                          "sha256":  "f424058bf3a8e5444e8b48fbd4d3f742f41e304bbdaaf87f01b7dfe9c60278df",
                           "headings":  [
                                            "ADR-004: Comunicação Interna e Integrações via Eventos Transacionais (Spring Modulith) e `RestClient`",
                                            "Contexto",
@@ -186,7 +186,7 @@
                                            "Alternativa B: Introduzir um broker de mensageria externo (Kafka / RabbitMQ) desde o primeiro dia",
                                            "Vantagens e Desvantagens"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T09:44:14Z"
+                          "lastModifiedUtc":  "2027-01-01T12:12:05Z"
                       },
                       {
                           "path":  "docs/architecture/diagrams/c4/workspace.dsl",
@@ -214,9 +214,9 @@
                           "path":  "docs/architecture/specifications/especificacao-arquitetura-pedidos.md",
                           "domain":  "architecture",
                           "lines":  174,
-                          "chars":  19252,
-                          "estimatedTokens":  4813,
-                          "sha256":  "7e76666b16ca8828429e0284cf366aca76090072ce576d39986fafabde478832",
+                          "chars":  19235,
+                          "estimatedTokens":  4809,
+                          "sha256":  "8660add14da292db5348fdfcc99735d100b3eafcfedafc1be1d054862ef52f34",
                           "headings":  [
                                            "Especificação Técnica de Arquitetura — Sistema de Gerenciamento de Pedidos",
                                            "1. Contexto e Análise do Estado Atual",
@@ -227,7 +227,7 @@
                                            "2.2 Requisitos Funcionais Assumidos (a confirmar com stakeholders)",
                                            "2.3 Requisitos Não Funcionais a Esclarecer (Pendências Críticas)"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T10:34:59Z"
+                          "lastModifiedUtc":  "2027-01-01T12:12:05Z"
                       },
                       {
                           "path":  "docs/database/README.md",
@@ -264,9 +264,9 @@
                           "path":  "docs/evals/README.md",
                           "domain":  "evals",
                           "lines":  36,
-                          "chars":  2109,
-                          "estimatedTokens":  528,
-                          "sha256":  "bd6e299a96b2aab64874ef00a29be01d1592e446d34ecfb9b50774de109d6069",
+                          "chars":  2021,
+                          "estimatedTokens":  506,
+                          "sha256":  "33affd6bb91ed32a4b3c3b541d7048857a86b34baf395b7951fa7c0276342a14",
                           "headings":  [
                                            "Sistema de Avaliação dos Agentes (`docs/evals/`)",
                                            "1. Rubrica Oficial (0–100 Pontos)",
@@ -274,7 +274,7 @@
                                            "Avaliar prontidão estrutural de todos os agentes ativos e gerar scorecard",
                                            "Auditar fronteira de arquivos alterados por um agente específico"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:34:02Z"
+                          "lastModifiedUtc":  "2027-01-01T12:12:06Z"
                       },
                       {
                           "path":  "docs/evals/scorecards/EVAL-baseline.md",
@@ -303,9 +303,9 @@
                           "path":  "docs/governance/quality-gates.md",
                           "domain":  "governance",
                           "lines":  41,
-                          "chars":  3333,
-                          "estimatedTokens":  834,
-                          "sha256":  "3f7ed6a2f1f0a8599477361c97e18a71dc3ed5303b02fae2643f8b8c8e19f132",
+                          "chars":  3253,
+                          "estimatedTokens":  814,
+                          "sha256":  "bec04c1b03ef6ade2453fc2c336e1233c65f25b861d5bf37448944c13adfa0fe",
                           "headings":  [
                                            "Catálogo de Quality Gates Automatizados (QG-01 a QG-08)",
                                            "1. Matriz de Quality Gates",
@@ -314,7 +314,7 @@
                                            "Rodar todos os Quality Gates e gerar relatório JSON",
                                            "Rodar apenas gates específicos"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:33:27Z"
+                          "lastModifiedUtc":  "2027-01-01T12:12:06Z"
                       },
                       {
                           "path":  "docs/governance/README.md",
@@ -353,10 +353,10 @@
                       {
                           "path":  "docs/knowledge/token-optimization-report.md",
                           "domain":  "knowledge",
-                          "lines":  47,
-                          "chars":  2095,
-                          "estimatedTokens":  524,
-                          "sha256":  "d3fb97f84fd1d074c89366c3497f32bce5f97fb1c0297ef9df44feb63b003e2b",
+                          "lines":  48,
+                          "chars":  2146,
+                          "estimatedTokens":  537,
+                          "sha256":  "c5cd8b0050f1ca41ec7610e34c21d61c61b8e6d07deeb64daee29b3dcd108840",
                           "headings":  [
                                            "Relatório de Otimização de Tokens e Conhecimento",
                                            "1. Consumo Medido por Camada",
@@ -364,7 +364,7 @@
                                            "3. Ganho com Recuperação Seletiva (RAG Local)",
                                            "4. Alertas e Recomendações"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:43:49Z"
+                          "lastModifiedUtc":  "2026-12-31T13:46:57Z"
                       },
                       {
                           "path":  "docs/memory/decisions-log.md",
@@ -407,16 +407,16 @@
                           "path":  "docs/memory/learning/README.md",
                           "domain":  "memory",
                           "lines":  34,
-                          "chars":  2434,
-                          "estimatedTokens":  609,
-                          "sha256":  "21640f31cd4552e0deceef5e88bd1f3fff9ea376eb9b69642086ee20175a9d58",
+                          "chars":  2353,
+                          "estimatedTokens":  589,
+                          "sha256":  "655a5e312e81826745e94879d4a7e861a561ef779a73875b47c89f9e71f4975f",
                           "headings":  [
                                            "Aprendizagem Contínua Controlada (`docs/memory/learning/`)",
                                            "Os 4 Guardrails Inegociáveis",
                                            "Fluxo e Diretórios",
                                            "Validar todas as propostas pendentes contra os 4 guardrails"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:34:28Z"
+                          "lastModifiedUtc":  "2027-01-01T12:12:06Z"
                       },
                       {
                           "path":  "docs/orchestration/monorepo-blueprint.md",

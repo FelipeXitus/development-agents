@@ -31,9 +31,13 @@ function Invoke-DbCmd {
     return $code
 }
 
+$isWin = ($PSVersionTable.PSEdition -eq "Desktop") -or ($IsWindows -eq $true)
+$npmExe = if ($isWin) { "npm.cmd" } else { "npm" }
+$npxExe = if ($isWin) { "npx.cmd" } else { "npx" }
+
 function Run-EnvCheck {
     Write-Host "=== Database: Ambiente e Ferramentas (env) ==="
-    foreach ($t in @("node", "npm.cmd", "npx.cmd", "docker", "psql")) {
+    foreach ($t in @("node", $npmExe, $npxExe, "docker", "psql")) {
         $cmd = Get-Command $t -ErrorAction SilentlyContinue
         if ($cmd) {
             Write-Host "[OK]   $t : disponivel ($($cmd.Source))"
@@ -41,7 +45,7 @@ function Run-EnvCheck {
             Write-Host "[INFO] $t : nao encontrado no PATH (pode ser executado via container Docker postgres)"
         }
     }
-    $compose = Join-Path $RepoRoot "infra\docker\docker-compose.local.yml"
+    $compose = Join-Path $RepoRoot "infra/docker/docker-compose.local.yml"
     if (Test-Path -LiteralPath $compose) {
         $hasPgVector = Select-String -Path $compose -Pattern "pgvector/pgvector" -Quiet
         $hasPgAdmin = Select-String -Path $compose -Pattern "pgadmin" -Quiet
@@ -55,7 +59,7 @@ function Run-EnvCheck {
 
 function Run-PrismaCheck {
     Write-Host "=== Database: Schema Prisma e Migrations (prisma) ==="
-    $schemaPath = Join-Path $RepoRoot "apps\api\prisma\schema.prisma"
+    $schemaPath = Join-Path $RepoRoot "apps/api/prisma/schema.prisma"
     if (-not (Test-Path -LiteralPath $schemaPath)) {
         Write-Host "[N/A]  apps/api/prisma/schema.prisma ausente (pre-codigo)."
         Write-Host ""
@@ -71,9 +75,10 @@ function Run-PrismaCheck {
         Write-Host "[OK]   Nenhuma string de conexao hardcoded detectada em schema.prisma."
     }
 
-    $apiDir = Join-Path $RepoRoot "apps\api"
-    $localPrisma = Join-Path $RepoRoot "node_modules\.bin\prisma.cmd"
-    $apiPrisma = Join-Path $apiDir "node_modules\.bin\prisma.cmd"
+    $apiDir = Join-Path $RepoRoot "apps/api"
+    $prismaName = if ($isWin) { "prisma.cmd" } else { "prisma" }
+    $localPrisma = Join-Path $RepoRoot "node_modules/.bin/$prismaName"
+    $apiPrisma = Join-Path $apiDir "node_modules/.bin/$prismaName"
     $prismaBin = if (Test-Path -LiteralPath $apiPrisma) { $apiPrisma } elseif (Test-Path -LiteralPath $localPrisma) { $localPrisma } else { $null }
 
     if ($prismaBin) {
@@ -91,7 +96,7 @@ function Run-PrismaCheck {
 
 function Run-DocsCheck {
     Write-Host "=== Database: Documentacao e DERs em docs/database/ (docs) ==="
-    $dbDocs = Join-Path $RepoRoot "docs\database"
+    $dbDocs = Join-Path $RepoRoot "docs/database"
     if (-not (Test-Path -LiteralPath $dbDocs)) {
         Write-Host "[FAIL] Diretorio docs/database/ nao encontrado."
         Write-Host ""
@@ -106,7 +111,7 @@ function Run-DocsCheck {
 function Run-SqlCheck {
     Write-Host "=== Database: Auditoria de Scripts SQL (sql) ==="
     $sqlFiles = @()
-    foreach ($dir in @("apps\api\prisma", "docs\database")) {
+    foreach ($dir in @("apps/api/prisma", "docs/database")) {
         $full = Join-Path $RepoRoot $dir
         if (Test-Path -LiteralPath $full) {
             $sqlFiles += Get-ChildItem -Path $full -Recurse -Filter "*.sql" -ErrorAction SilentlyContinue

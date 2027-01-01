@@ -1,6 +1,6 @@
 # Catálogo de Quality Gates Automatizados (QG-01 a QG-08)
 
-Este documento define os **Quality Gates determinísticos** da plataforma `development-agents`, executáveis localmente via [scripts/run-quality-gates.ps1](../../scripts/run-quality-gates.ps1) e automaticamente no GitHub Actions via [.github/workflows/quality-gates.yml](../../.github/workflows/quality-gates.yml).
+Este documento define os **Quality Gates determinísticos** da plataforma `development-agents`, executáveis localmente via `scripts/run-quality-gates.ps1` e automaticamente no GitHub Actions via `.github/workflows/quality-gates.yml`.
 
 ---
 

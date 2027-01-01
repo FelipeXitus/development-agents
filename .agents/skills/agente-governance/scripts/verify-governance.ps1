@@ -132,7 +132,7 @@ function Run-SemverCheck {
 function Run-DocsSyncCheck {
     Write-Host "=== Governance: Conformidade Documental e Guardrails de Aprendizagem (docs-sync) ==="
     $failed = $false
-    foreach ($req in @("docs\governance\quality-gates.md", "docs\knowledge\knowledge-index.json", "docs\evals\scorecards\EVAL-baseline.json")) {
+    foreach ($req in @("docs/governance/quality-gates.md", "docs/knowledge/knowledge-index.json", "docs/evals/scorecards/EVAL-baseline.json")) {
         if (Test-Path -LiteralPath (Join-Path $RepoRoot $req)) {
             Write-Host "[OK]   Artefato de auditoria presente: $req"
         } else {
@@ -141,10 +141,12 @@ function Run-DocsSyncCheck {
         }
     }
 
-    $guardScript = Join-Path $RepoRoot ".agents\skills\agente-knowledge-rag\scripts\validate-learning-proposal.ps1"
+    $guardScript = Join-Path $RepoRoot ".agents/skills/agente-knowledge-rag/scripts/validate-learning-proposal.ps1"
     if (Test-Path -LiteralPath $guardScript) {
+        $isWin = ($PSVersionTable.PSEdition -eq "Desktop") -or ($IsWindows -eq $true)
         $psExe = if ($PSVersionTable.PSEdition -eq "Core") { "pwsh" } else { "powershell" }
-        $res = Invoke-GovTool $psExe @("-ExecutionPolicy", "Bypass", "-File", $guardScript)
+        $gArgs = if ($isWin) { @("-ExecutionPolicy", "Bypass", "-File", $guardScript) } else { @("-File", $guardScript) }
+        $res = Invoke-GovTool $psExe $gArgs
         if ($res.Code -eq 0) {
             Write-Host "[OK]   Guardrails de aprendizagem continua validados (0 propostas bloqueadas)."
         } else {
@@ -158,7 +160,7 @@ function Run-DocsSyncCheck {
 
 function Run-ReleaseReadyCheck {
     Write-Host "=== Governance: Prontidao de Release (release-ready) ==="
-    $qgReport = Join-Path $RepoRoot "docs\governance\quality-gates-report.json"
+    $qgReport = Join-Path $RepoRoot "docs/governance/quality-gates-report.json"
     if (-not (Test-Path -LiteralPath $qgReport)) {
         Write-Host "[PEND] docs/governance/quality-gates-report.json ausente; execute scripts/run-quality-gates.ps1 -WriteReport."
         Write-Host ""

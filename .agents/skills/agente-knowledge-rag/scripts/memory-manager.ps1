@@ -16,9 +16,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$activeDir = Join-Path $RepoRoot "docs\memory\tasks\active"
-$archiveDir = Join-Path $RepoRoot "docs\memory\tasks\archive"
-$templatePath = Join-Path $RepoRoot ".agents\templates\skill-blueprint\task-memory.template.md"
+$activeDir = Join-Path $RepoRoot "docs/memory/tasks/active"
+$archiveDir = Join-Path $RepoRoot "docs/memory/tasks/archive"
+$templatePath = Join-Path $RepoRoot ".agents/templates/skill-blueprint/task-memory.template.md"
 
 function Get-Slug {
     param([string]$Text)
@@ -107,16 +107,16 @@ switch ($Action) {
         Write-Host "=== Auditoria de Memoria — 3 Niveis (agente-knowledge-rag) ==="
         $failed = $false
 
-        $skillsDir = Join-Path $RepoRoot ".agents\skills"
+        $skillsDir = Join-Path $RepoRoot ".agents/skills"
         $skills = Get-ChildItem -Path $skillsDir -Directory -ErrorAction SilentlyContinue | Where-Object {
             Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md")
         } | Sort-Object Name
 
         # Nivel 1 — Memoria Global
-        $globalMem = Join-Path $RepoRoot "docs\memory\global-memory.md"
-        $decisionsLog = Join-Path $RepoRoot "docs\memory\decisions-log.md"
-        $serenaMem = Join-Path $RepoRoot ".serena\memories\global_context.md"
-        $kbIndex = Join-Path $RepoRoot "docs\knowledge\knowledge-index.json"
+        $globalMem = Join-Path $RepoRoot "docs/memory/global-memory.md"
+        $decisionsLog = Join-Path $RepoRoot "docs/memory/decisions-log.md"
+        $serenaMem = Join-Path $RepoRoot ".serena/memories/global_context.md"
+        $kbIndex = Join-Path $RepoRoot "docs/knowledge/knowledge-index.json"
 
         if (Test-Path -LiteralPath $globalMem) {
             $lines = (Get-Content -LiteralPath $globalMem).Count
@@ -163,7 +163,7 @@ switch ($Action) {
         Write-Host ""
         Write-Host "Nivel 2 (Especializada por Agente Ativo):"
         foreach ($s in $skills) {
-            $am = Join-Path $s.FullName "references\agent-memory.md"
+            $am = Join-Path $s.FullName "references/agent-memory.md"
             if (Test-Path -LiteralPath $am) {
                 $cnt = (Get-Content -LiteralPath $am).Count
                 $warnL2 = if ($cnt -gt 40) { " [WARN: >40 linhas]" } else { "" }

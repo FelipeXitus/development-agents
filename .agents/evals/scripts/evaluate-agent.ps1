@@ -8,8 +8,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$rubricPath = Join-Path $RepoRoot ".agents\evals\rubric.json"
-$scenariosPath = Join-Path $RepoRoot ".agents\evals\scenarios\baseline-scenarios.json"
+$rubricPath = Join-Path $RepoRoot ".agents/evals/rubric.json"
+$scenariosPath = Join-Path $RepoRoot ".agents/evals/scenarios/baseline-scenarios.json"
 if (-not (Test-Path -LiteralPath $rubricPath)) {
     Write-Error "Rubrica nao encontrada em: $rubricPath"
     exit 1
@@ -20,7 +20,7 @@ $scenarios = if (Test-Path -LiteralPath $scenariosPath) {
     (Get-Content -LiteralPath $scenariosPath -Raw | ConvertFrom-Json).scenarios
 } else { @() }
 
-$skillsDir = Join-Path $RepoRoot ".agents\skills"
+$skillsDir = Join-Path $RepoRoot ".agents/skills"
 $skillDirs = Get-ChildItem -Path $skillsDir -Directory -ErrorAction SilentlyContinue | Where-Object {
     Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md")
 } | Sort-Object Name
@@ -43,9 +43,9 @@ $anyFailed = $false
 foreach ($sd in $skillDirs) {
     $name = $sd.Name
     $skillFile = Join-Path $sd.FullName "SKILL.md"
-    $memFile = Join-Path $sd.FullName "references\agent-memory.md"
+    $memFile = Join-Path $sd.FullName "references/agent-memory.md"
     $refsDir = Join-Path $sd.FullName "references"
-    $tplDir = Join-Path $sd.FullName "resources\templates"
+    $tplDir = Join-Path $sd.FullName "resources/templates"
     $scrDir = Join-Path $sd.FullName "scripts"
 
     $skillRaw = Get-Content -LiteralPath $skillFile -Raw
@@ -141,7 +141,7 @@ Write-Host "Media geral: $avgScore/100 | Falhas: $(if ($anyFailed) { 'SIM' } els
 
 if ($WriteScorecard) {
     $today = Get-Date -Format "yyyy-MM-dd"
-    $outDir = Join-Path $RepoRoot "docs\evals\scorecards"
+    $outDir = Join-Path $RepoRoot "docs/evals/scorecards"
     New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 
     $jsonPath = Join-Path $outDir "EVAL-baseline.json"

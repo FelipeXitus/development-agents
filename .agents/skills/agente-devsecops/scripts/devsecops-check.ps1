@@ -21,12 +21,15 @@ function Invoke-NativeQuiet {
     return @{ Code = [int]$code; Output = $output.Trim() }
 }
 
+$isWin = ($PSVersionTable.PSEdition -eq "Desktop") -or ($IsWindows -eq $true)
+$npmExe = if ($isWin) { "npm.cmd" } else { "npm" }
+
 function Run-EnvCheck {
     Write-Host "=== DevSecOps: Ambiente e Ferramentas (env) ==="
     $checks = @(
         @{ Name = "git"; Exe = "git"; Args = @("--version") },
         @{ Name = "node"; Exe = "node"; Args = @("-v") },
-        @{ Name = "npm"; Exe = "npm.cmd"; Args = @("-v") },
+        @{ Name = "npm"; Exe = $npmExe; Args = @("-v") },
         @{ Name = "docker"; Exe = "docker"; Args = @("--version") },
         @{ Name = "terraform"; Exe = "terraform"; Args = @("version") }
     )
@@ -78,10 +81,10 @@ function Run-SecretsCheck {
     )
 
     $scanFiles = Get-ChildItem -Path $RepoRoot -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object {
-        $_.FullName -notmatch '\\\.git\\' -and
-        $_.FullName -notmatch '\\node_modules\\' -and
-        $_.FullName -notmatch '\\\.venv\\' -and
-        $_.FullName -notmatch '\\dist\\' -and
+        $_.FullName -notmatch '[\\/]\.git[\\/]' -and
+        $_.FullName -notmatch '[\\/]node_modules[\\/]' -and
+        $_.FullName -notmatch '[\\/]\.venv[\\/]' -and
+        $_.FullName -notmatch '[\\/]dist[\\/]' -and
         $_.Name -ne "devsecops-check.ps1" -and
         $_.Extension -in @(".md", ".yml", ".yaml", ".json", ".ts", ".tsx", ".js", ".jsx", ".ps1", ".sh", ".tf", ".tfvars", ".dsl", ".env", ".example")
     }
@@ -94,7 +97,7 @@ function Run-SecretsCheck {
             if ($line -match 'CHANGE_ME|REPLACE_ME|example|placeholder|\$\{') { continue }
             foreach ($p in $patterns) {
                 if ($line -match $p.Regex) {
-                    $rel = $file.FullName.Replace($RepoRoot + "\", "")
+                    $rel = [regex]::Replace($file.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
                     $findings += "$($p.Name) em ${rel}:$($i + 1)"
                 }
             }
@@ -126,13 +129,13 @@ function Run-DepsCheck {
         Write-Host ""
         return 0
     }
-    if (-not (Get-Command npm.cmd -ErrorAction SilentlyContinue)) {
-        Write-Host "[MISS] npm.cmd nao encontrado; npm audit Pendente."
+    if (-not (Get-Command $npmExe -ErrorAction SilentlyContinue)) {
+        Write-Host "[MISS] $npmExe nao encontrado; npm audit Pendente."
         Write-Host ""
         return 0
     }
 
-    $res = Invoke-NativeQuiet -Exe "npm.cmd" -CmdArgs @("audit", "--audit-level=high", "--prefix", $RepoRoot)
+    $res = Invoke-NativeQuiet -Exe $npmExe -CmdArgs @("audit", "--audit-level=high", "--prefix", $RepoRoot)
     if ($res.Code -eq 0) {
         Write-Host "[OK]   npm audit (--audit-level=high) aprovado."
     } else {
@@ -145,13 +148,13 @@ function Run-DepsCheck {
 
 function Run-DockerCheck {
     Write-Host "=== DevSecOps: Conteineres e Compose (docker) ==="
-    $dockerfiles = Get-ChildItem -Path $RepoRoot -Recurse -File -Filter "Dockerfile*" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\\.git\\|\\node_modules\\' }
-    $composes = Get-ChildItem -Path $RepoRoot -Recurse -File -Filter "docker-compose*.yml" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\\.git\\|\\node_modules\\' }
+    $dockerfiles = Get-ChildItem -Path $RepoRoot -Recurse -File -Filter "Dockerfile*" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]|[\\/]node_modules[\\/]' }
+    $composes = Get-ChildItem -Path $RepoRoot -Recurse -File -Filter "docker-compose*.yml" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]|[\\/]node_modules[\\/]' }
 
     Write-Host "[INFO] Dockerfiles encontrados: $($dockerfiles.Count)"
-    $dockerfiles | ForEach-Object { Write-Host "  - $($_.FullName.Replace($RepoRoot + '\', ''))" }
+    $dockerfiles | ForEach-Object { Write-Host "  - $([regex]::Replace($_.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/'))" }
     Write-Host "[INFO] Arquivos Docker Compose encontrados: $($composes.Count)"
-    $composes | ForEach-Object { Write-Host "  - $($_.FullName.Replace($RepoRoot + '\', ''))" }
+    $composes | ForEach-Object { Write-Host "  - $([regex]::Replace($_.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/'))" }
 
     if ($composes.Count -gt 0 -and (Get-Command docker -ErrorAction SilentlyContinue)) {
         foreach ($cf in $composes) {
@@ -180,7 +183,7 @@ function Run-DockerCheck {
 
 function Run-TerraformCheck {
     Write-Host "=== DevSecOps: Infraestrutura como Codigo (terraform) ==="
-    $tfDir = Join-Path $RepoRoot "infra\terraform"
+    $tfDir = Join-Path $RepoRoot "infra/terraform"
     $tfFiles = if (Test-Path -LiteralPath $tfDir) {
         Get-ChildItem -Path $tfDir -Recurse -Filter "*.tf" -ErrorAction SilentlyContinue
     } else { @() }

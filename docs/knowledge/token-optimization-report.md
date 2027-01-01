@@ -1,6 +1,6 @@
 ﻿# Relatório de Otimização de Tokens e Conhecimento
 
-- **Data da Medição:** 2026-12-31
+- **Data da Medição:** 2027-01-01
 - **Responsável:** `agente-knowledge-rag`
 - **Método:** Estimativa determinística `ceil(caracteres / 4)` via `token-budget-report.ps1`
 
@@ -14,7 +14,7 @@
 | Memória Nível 1 (`global-memory.md`) | 1 | 37 | ~586 | <= 1.200 | Dentro da Meta |
 | Skills ativas (média `SKILL.md`) | 15 | — | ~1395 / skill | <= 1.800 | Dentro da Meta |
 | Memórias Nível 2 (média `agent-memory.md`) | 15 | — | ~382 / agente | <= 500 | Dentro da Meta |
-| Base indexada total (`knowledge-index.json`) | 30 | — | ~28503 | Sob demanda (RAG) | Validado |
+| Base indexada total (`knowledge-index.json`) | 30 | — | ~28214 | Sob demanda (RAG) | Validado |
 
 ## 2. Detalhamento por Agente Ativo (Progressive Disclosure)
 
@@ -38,7 +38,7 @@
 
 ## 3. Ganho com Recuperação Seletiva (RAG Local)
 
-- **Leitura completa da base documental:** ~28503 tokens (30 documentos ativos).
+- **Leitura completa da base documental:** ~28214 tokens (30 documentos ativos).
 - **Pacote seletivo típico via `retrieve-context.ps1` (top-5 trechos):** ~450 tokens.
 - **Economia estimada por delegação:** **~98.4%** de tokens de contexto documental.
 

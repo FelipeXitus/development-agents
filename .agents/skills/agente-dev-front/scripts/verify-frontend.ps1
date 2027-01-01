@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$AppDir = "apps\web",
+    [string]$AppDir = "apps/web",
     [string]$RepoRoot = (Get-Location).Path
 )
 
@@ -31,13 +31,16 @@ function Invoke-Step {
 
 Write-Host "=== Verificacao Frontend (agente-dev-front) ==="
 
+$isWin = ($PSVersionTable.PSEdition -eq "Desktop") -or ($IsWindows -eq $true)
+$npmExe = if ($isWin) { "npm.cmd" } else { "npm" }
+
 # 1. Ambiente Node / npm
-if (-not (Get-Command node -ErrorAction SilentlyContinue) -or -not (Get-Command npm.cmd -ErrorAction SilentlyContinue)) {
-    Write-Error "Node.js ou npm.cmd nao encontrado no PATH."
+if (-not (Get-Command node -ErrorAction SilentlyContinue) -or -not (Get-Command $npmExe -ErrorAction SilentlyContinue)) {
+    Write-Error "Node.js ou $npmExe nao encontrado no PATH."
     exit 2
 }
 $nodeVer = (& node -v)
-$npmVer = (& npm.cmd -v)
+$npmVer = (& $npmExe -v)
 Write-Host "[OK]   Ambiente: Node $nodeVer | npm $npmVer"
 
 $fullAppDir = Join-Path $RepoRoot $AppDir
@@ -53,13 +56,13 @@ $failed = $false
 
 # 2. Verificacao de seguranca: nenhum segredo exposto em variaveis VITE_*
 $srcFiles = Get-ChildItem -Path $fullAppDir -Recurse -File -Include "*.ts", "*.tsx", "*.js", "*.jsx", ".env*" -ErrorAction SilentlyContinue | Where-Object {
-    $_.FullName -notmatch '\\node_modules\\|\\dist\\'
+    $_.FullName -notmatch '[\\/]node_modules[\\/]|[\\/]dist[\\/]'
 }
 $badViteVars = @()
 foreach ($f in $srcFiles) {
     $hits = Select-String -Path $f.FullName -Pattern 'VITE_[A-Z0-9_]*(SECRET|PASSWORD|PRIVATE_KEY|JWT_SECRET|DB_PASSWORD)' -ErrorAction SilentlyContinue
     foreach ($h in $hits) {
-        $rel = $f.FullName.Replace($RepoRoot + "\", "")
+        $rel = [regex]::Replace($f.FullName, '^' + [regex]::Escape($RepoRoot) + '[\\/]', '').Replace('\', '/')
         $badViteVars += "${rel}:$($h.LineNumber)"
     }
 }
@@ -77,7 +80,7 @@ $scripts = if ($pkg.scripts) { $pkg.scripts.PSObject.Properties.Name } else { @(
 
 foreach ($step in @("lint", "typecheck", "build")) {
     if ($scripts -contains $step) {
-        $c = Invoke-Step -Label "npm run $step" -Exe "npm.cmd" -CmdArgs @("run", $step) -WorkDir $fullAppDir
+        $c = Invoke-Step -Label "npm run $step" -Exe $npmExe -CmdArgs @("run", $step) -WorkDir $fullAppDir
         if ($c -ne 0) { $failed = $true }
     } else {
         Write-Host "[PEND] Script '$step' nao definido em $AppDir\package.json."

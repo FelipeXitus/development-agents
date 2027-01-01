@@ -6,7 +6,7 @@ Este subsistema permite que a plataforma evolua regras e memórias especializada
 
 ## Os 4 Guardrails Inegociáveis
 
-Toda proposta de nova regra (`LPROP-NNN-*.md` baseada em [learning-proposal.template.md](../../../.agents/templates/skill-blueprint/learning-proposal.template.md)) só pode ser promovida se satisfizer **todos** os 4 guardrails validados por [validate-learning-proposal.ps1](../../../.agents/skills/agente-knowledge-rag/scripts/validate-learning-proposal.ps1):
+Toda proposta de nova regra (`LPROP-NNN-*.md` baseada em `.agents/templates/skill-blueprint/learning-proposal.template.md`) só pode ser promovida se satisfizer **todos** os 4 guardrails validados por `.agents/skills/agente-knowledge-rag/scripts/validate-learning-proposal.ps1`:
 
 1. **Guardrail 1 — Evidência de Funcionamento da Solução:**
    - Exige `evidence_refs` não vazio apontando para arquivos/evidências reais existentes no repositório (relatório de QA, Review, Performance, Quality Gates ou PR/diff validado). Hipóteses teóricas são rejeitadas.

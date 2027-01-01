@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  "1.0",
-    "generatedAtUtc":  "2026-12-31T13:47:48Z",
+    "generatedAtUtc":  "2027-01-01T12:15:29Z",
     "overallStatus":  "passed",
     "blockingFailures":  0,
     "gates":  [
@@ -51,14 +51,14 @@
                       "name":  "Documentacao e Portal MkDocs",
                       "policy":  "blocking",
                       "status":  "passed",
-                      "summary":  "nav e blocos Mermaid validados (mkdocs build --strict pendente localmente)"
+                      "summary":  "nav, links e blocos Mermaid validados (mkdocs build --strict pendente localmente)"
                   },
                   {
                       "gate":  "QG-08",
                       "name":  "Governanca de Release e Performance",
                       "policy":  "advisory",
                       "status":  "passed",
-                      "summary":  "Checks de governanca/performance aprovados"
+                      "summary":  "Checks de governanca e performance aprovados"
                   }
               ]
 }
