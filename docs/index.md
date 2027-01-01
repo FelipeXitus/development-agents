@@ -6,6 +6,7 @@ Bem-vindo à documentação técnica e funcional consolidada da plataforma multi
 
 ## Mapa do Portal
 
+- **Manual Prático de Uso (Comece por Aqui):** guia passo a passo para criar novas aplicações de ponta a ponta com os 15 agentes em [Manual Prático de Uso](agents/manual-de-uso-multiagente.md).
 - **Plataforma Multiagente (15 Agentes Ativos):** conheça os 15 papéis em [Catálogo de Agentes](agents/catalogo-agentes.md), o [Protocolo de Comunicação](agents/protocolo-comunicacao.md), o [Protocolo de Handoff](agents/protocolo-handoff.md) e a [Estratégia de Contexto, Memória e RAG](agents/estrategia-contexto-memoria-rag.md).
 - **Memória Persistente, RAG e Aprendizagem Controlada:** consulte [Memória Global (Nível 1)](memory/global-memory.md), [Aprendizagem Controlada (4 Guardrails)](memory/learning/README.md), [Base de Conhecimento (RAG)](knowledge/README.md) e [Relatório de Otimização de Tokens](knowledge/token-optimization-report.md).
 - **Arquitetura, Dados e Design:** especificações/ADRs/C4 (`docs/architecture/`), [Persistência e Banco de Dados](database/README.md) e [UX/UI e Design System](design/README.md).

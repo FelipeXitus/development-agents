@@ -1,9 +1,9 @@
 ﻿{
     "schemaVersion":  "1.0",
-    "generatedAtUtc":  "2027-01-01T12:14:46Z",
+    "generatedAtUtc":  "2027-01-01T12:24:41Z",
     "generator":  "agente-knowledge-rag/scripts/build-knowledge-index.ps1",
-    "documentCount":  30,
-    "totalEstTokens":  28214,
+    "documentCount":  31,
+    "totalEstTokens":  34903,
     "cacheStrategy":  "sha256-content-hash",
     "ragLayers":  [
                       "context7-external-docs",
@@ -64,6 +64,25 @@
                                            "6. Arquitetura de Memória em 3 Níveis"
                                        ],
                           "lastModifiedUtc":  "2027-01-01T12:12:05Z"
+                      },
+                      {
+                          "path":  "docs/agents/manual-de-uso-multiagente.md",
+                          "domain":  "agents",
+                          "lines":  443,
+                          "chars":  26756,
+                          "estimatedTokens":  6689,
+                          "sha256":  "d7b947e519e2f4d8cc97a707bd6fc3f92c45ea75969a945b09ef23cc6581ed3a",
+                          "headings":  [
+                                           "Manual Prático de Uso — Plataforma Multiagente (15 Agentes)",
+                                           "1. Visão Geral do que Já Está Pronto",
+                                           "2. Pré-Requisitos e Preparação do Ambiente Local",
+                                           "2.1 Ferramentas Locais (Windows)",
+                                           "2.2 Subindo a Infraestrutura Local (PostgreSQL + `pgvector`)",
+                                           "2.3 Preview Local do Portal de Documentação (Opcional)",
+                                           "3. Como Iniciar uma Nova Aplicação (2 Formas de Usar Este Repositório)",
+                                           "Opção A — Desenvolver o Produto Diretamente Neste Monorepo"
+                                       ],
+                          "lastModifiedUtc":  "2027-01-01T12:23:50Z"
                       },
                       {
                           "path":  "docs/agents/mcp-base-policy.md",
@@ -356,7 +375,7 @@
                           "lines":  48,
                           "chars":  2146,
                           "estimatedTokens":  537,
-                          "sha256":  "c5cd8b0050f1ca41ec7610e34c21d61c61b8e6d07deeb64daee29b3dcd108840",
+                          "sha256":  "18ad541e16da49465892fda4c2b78b212c4471516d03d6afb5ca7fe26ba6f537",
                           "headings":  [
                                            "Relatório de Otimização de Tokens e Conhecimento",
                                            "1. Consumo Medido por Camada",
@@ -364,7 +383,7 @@
                                            "3. Ganho com Recuperação Seletiva (RAG Local)",
                                            "4. Alertas e Recomendações"
                                        ],
-                          "lastModifiedUtc":  "2026-12-31T13:46:57Z"
+                          "lastModifiedUtc":  "2027-01-01T12:14:47Z"
                       },
                       {
                           "path":  "docs/memory/decisions-log.md",
